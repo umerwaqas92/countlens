@@ -109,6 +109,16 @@ Flutter 3.41.x (Dart >=3.11.4 <4.0.0)
 countlens_flutter.zip
 ```
 
+**Inline Preview Image (590×300 JPEG):**
+
+```
+packaging/inline-preview-590x300.jpg
+```
+
+Also copied to `dist/inline-preview-590x300.jpg` for convenient uploading.
+It is 590×300 px, RGB JPEG (about 68 KB) and is not bundled inside the
+release ZIP — upload it in the CodeCanyon form's **Inline Preview Image** field.
+
 Built by `packaging/build-package.sh` into `dist/countlens_flutter.zip`.
 
 ZIP top-level structure:

@@ -66,6 +66,36 @@ Future<PreparedImage> prepareImage(
   return compute(_prepareSync, args);
 }
 
+/// Mean brightness (0–255) of a JPEG, sampled on a coarse grid. Used by the
+/// live camera to decide when the scene is dark enough for the auto flash.
+int _averageLuminanceSync(Uint8List bytes) {
+  final img.Image? decoded;
+  try {
+    decoded = img.decodeImage(bytes);
+  } catch (_) {
+    return 128;
+  }
+  if (decoded == null || decoded.width == 0 || decoded.height == 0) {
+    return 128;
+  }
+  final stepX = math.max(1, decoded.width ~/ 32);
+  final stepY = math.max(1, decoded.height ~/ 32);
+  var sum = 0.0;
+  var n = 0;
+  for (var y = 0; y < decoded.height; y += stepY) {
+    for (var x = 0; x < decoded.width; x += stepX) {
+      final p = decoded.getPixel(x, y);
+      sum += 0.299 * p.r + 0.587 * p.g + 0.114 * p.b;
+      n++;
+    }
+  }
+  return n == 0 ? 128 : (sum / n).round();
+}
+
+/// Decodes a small image in a background isolate (where supported) and
+/// returns its average brightness between 0 (black) and 255 (white).
+Future<int> averageLuminance(Uint8List bytes) => compute(_averageLuminanceSync, bytes);
+
 /// Renders a clean, share-ready annotated report PNG: numbered markers over the
 /// photo plus a compact dark footer with brand, total, notes and timestamp.
 class AnnotatedImageRenderer {

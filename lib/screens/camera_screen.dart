@@ -19,6 +19,7 @@ import '../services/settings_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/count_result_ui.dart';
 import '../widgets/marker_painter.dart';
+import '../widgets/scan_tips.dart';
 import '../widgets/ui_kit.dart';
 import 'model_picker.dart';
 
@@ -36,6 +37,10 @@ class CameraScreen extends StatefulWidget {
 
 enum _Stage { live, counting, result }
 
+/// Flash button cycles Auto → On → Off. Auto lights the torch by itself in
+/// low light so photos taken in the dark still count well.
+enum _FlashPref { auto, on, off }
+
 class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver {
   late CountModel _model;
   final ImagePicker _picker = ImagePicker();
@@ -48,8 +53,19 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   bool _cameraReady = false;
   bool _cameraTried = false;
   String? _cameraIssue;
-  FlashMode _flashMode = FlashMode.off;
+  _FlashPref _flashPref = _FlashPref.auto;
+  bool _torchOn = false;
   bool _flashSupported = false;
+
+  // ── live count (on-device, while framing) ──
+  bool _liveCountOn = true;
+  bool _liveBusy = false;
+  Timer? _liveTimer;
+  int _liveToken = 0;
+  List<Detection> _liveMarkers = [];
+  int _liveW = 0;
+  int _liveH = 0;
+  bool _liveHasResult = false;
 
   // ── flow ──
   _Stage _stage = _Stage.live;
@@ -105,6 +121,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _hintTimer?.cancel();
+    _stopLiveLoop();
     _controller?.dispose();
     _zoom.dispose();
     super.dispose();
@@ -116,6 +133,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
+      _stopLiveLoop();
       final controller = _controller;
       _controller = null;
       if (controller != null) {
@@ -193,8 +211,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         _cameraTried = true;
         _flashSupported = flashOk;
         _cameraIssue = null;
-        _flashMode = FlashMode.off;
+        _torchOn = false;
       });
+      _restartLiveLoop(clearMarkers: true);
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -233,6 +252,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   Future<void> _retryCamera() async {
     if (!_supportsLiveCamera) return;
     HapticFeedback.selectionClick();
+    _stopLiveLoop();
     final old = _controller;
     setState(() {
       _controller = null;
@@ -251,6 +271,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   Future<void> _flipCamera() async {
     if (_cameras.length < 2 || _stage != _Stage.live) return;
     HapticFeedback.selectionClick();
+    _stopLiveLoop();
     final next = (_cameraIndex + 1) % _cameras.length;
     final old = _controller;
     setState(() {
@@ -259,7 +280,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       _cameraTried = false;
       _flashSupported = false;
       _cameraIssue = null;
-      _flashMode = FlashMode.off;
+      _torchOn = false;
+      _liveMarkers = [];
+      _liveHasResult = false;
     });
     if (old != null) {
       try {
@@ -269,20 +292,159 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     await _initCamera(preferredIndex: next);
   }
 
-  Future<void> _toggleFlash() async {
+  Future<void> _cycleFlash() async {
+    if (!_cameraReady || !_flashSupported) return;
+    HapticFeedback.selectionClick();
+    final next = switch (_flashPref) {
+      _FlashPref.auto => _FlashPref.on,
+      _FlashPref.on => _FlashPref.off,
+      _FlashPref.off => _FlashPref.auto,
+    };
+    setState(() => _flashPref = next);
+    await _applyTorch(next == _FlashPref.on);
+    if (!mounted) return;
+    _showSnack(
+      switch (next) {
+        _FlashPref.auto => 'Flash: Auto — turns on by itself in low light',
+        _FlashPref.on => 'Flash: On',
+        _FlashPref.off => 'Flash: Off',
+      },
+      duration: const Duration(seconds: 2),
+    );
+  }
+
+  // ───────────────────────────── live count & auto flash ─────────────────────────────
+
+  Future<void> _applyTorch(bool on) async {
     final controller = _controller;
-    if (controller == null || !_cameraReady) return;
-    final next =
-        _flashMode == FlashMode.torch ? FlashMode.off : FlashMode.torch;
+    if (controller == null || !_cameraReady || !_flashSupported) return;
+    if (_torchOn == on) return;
     try {
-      await controller.setFlashMode(next);
+      await controller.setFlashMode(on ? FlashMode.torch : FlashMode.off);
       if (!mounted) return;
-      setState(() => _flashMode = next);
-      HapticFeedback.selectionClick();
+      setState(() => _torchOn = on);
     } catch (_) {
       if (!mounted) return;
-      _showSnack('Flash is not available on this camera.');
+      setState(() {
+        _flashSupported = false;
+        _torchOn = false;
+      });
     }
+  }
+
+  /// Auto flash: switches the torch on when the scene is dark. It then stays
+  /// on for the rest of this live session so brightness cannot flicker.
+  void _updateAutoTorch(int luma) {
+    if (!_flashSupported) return;
+    switch (_flashPref) {
+      case _FlashPref.on:
+        _applyTorch(true);
+      case _FlashPref.off:
+        _applyTorch(false);
+      case _FlashPref.auto:
+        if (!_torchOn && luma < 64) _applyTorch(true);
+    }
+  }
+
+  void _stopLiveLoop() {
+    _liveTimer?.cancel();
+    _liveTimer = null;
+    _liveToken++;
+  }
+
+  /// (Re)starts the live loop. Each tick grabs a small frame, measures its
+  /// brightness (for auto flash) and — while Live count is on — refreshes the
+  /// markers over the viewfinder using the fast on-device engine.
+  void _restartLiveLoop({bool clearMarkers = false}) {
+    _liveTimer?.cancel();
+    _liveTimer = null;
+    final token = ++_liveToken;
+    if ((clearMarkers || !_liveCountOn) &&
+        (_liveMarkers.isNotEmpty || _liveHasResult) &&
+        mounted) {
+      setState(() {
+        _liveMarkers = [];
+        _liveHasResult = false;
+        _liveW = 0;
+        _liveH = 0;
+      });
+    }
+    if (!mounted ||
+        _stage != _Stage.live ||
+        !_cameraReady ||
+        _controller == null) {
+      return;
+    }
+    _liveTimer = Timer(const Duration(milliseconds: 550), () => _liveTick(token));
+  }
+
+  Future<void> _liveTick(int token) async {
+    if (token != _liveToken) return;
+    final controller = _controller;
+    if (!mounted ||
+        _stage != _Stage.live ||
+        !_cameraReady ||
+        controller == null) {
+      return;
+    }
+    if (_picking || _liveBusy) {
+      _liveTimer = Timer(const Duration(milliseconds: 300), () => _liveTick(token));
+      return;
+    }
+    _liveBusy = true;
+    try {
+      final file = await controller.takePicture();
+      final raw = await file.readAsBytes();
+      if (!mounted || token != _liveToken) return;
+      final model = _model;
+      final prepared = await prepareImage(raw, maxSide: 512, quality: 74);
+      if (!mounted || token != _liveToken) return;
+      final luma = await averageLuminance(prepared.bytes);
+      if (!mounted || token != _liveToken) return;
+      _updateAutoTorch(luma);
+      if (!_liveCountOn) return;
+      final run = await CountingService.run(CountRequest(
+        bytes: prepared.bytes,
+        model: model,
+        engine: CountingEngine.smart,
+        apiKey: '',
+        crop: const Rect.fromLTRB(0, 0, 1, 1),
+        masks: const [],
+      ));
+      if (!mounted || token != _liveToken || _stage != _Stage.live) return;
+      setState(() {
+        _liveMarkers = List<Detection>.from(run.outcome.detections);
+        _liveW = run.imageWidth;
+        _liveH = run.imageHeight;
+        _liveHasResult = true;
+      });
+    } catch (_) {
+      // A dropped frame is harmless — the loop simply tries again.
+    } finally {
+      _liveBusy = false;
+      if (mounted && token == _liveToken && _stage == _Stage.live) {
+        _liveTimer = Timer(const Duration(milliseconds: 120), () => _liveTick(token));
+      }
+    }
+  }
+
+  Future<void> _waitLiveIdle() async {
+    var waited = 0;
+    while (_liveBusy && waited < 4000) {
+      await Future<void>.delayed(const Duration(milliseconds: 25));
+      waited += 25;
+    }
+  }
+
+  void _toggleLiveCount() {
+    if (_stage != _Stage.live) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _liveCountOn = !_liveCountOn;
+      _liveMarkers = [];
+      _liveHasResult = false;
+    });
+    _restartLiveLoop();
   }
 
   Future<void> _pickModel() async {
@@ -294,6 +456,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     );
     if (picked == null || !mounted) return;
     setState(() => _model = picked);
+    _restartLiveLoop(clearMarkers: true);
     await context.read<SettingsController>().setLastModel(picked.id);
   }
 
@@ -302,6 +465,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   Future<void> _capture() async {
     if (_picking || _stage != _Stage.live) return;
     HapticFeedback.mediumImpact();
+    _stopLiveLoop();
+    await _waitLiveIdle();
+    if (!mounted || _stage != _Stage.live) return;
     final controller = _controller;
     if (controller != null && _cameraReady) {
       setState(() => _picking = true);
@@ -324,6 +490,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   Future<void> _pickFromSource(ImageSource source) async {
     if (_picking || _stage != _Stage.live) return;
     HapticFeedback.selectionClick();
+    _stopLiveLoop();
+    await _waitLiveIdle();
+    if (!mounted || _stage != _Stage.live) return;
     setState(() => _picking = true);
     try {
       final file = await _picker.pickImage(
@@ -334,13 +503,17 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       );
       if (!mounted) return;
       setState(() => _picking = false);
-      if (file == null) return;
+      if (file == null) {
+        _restartLiveLoop();
+        return;
+      }
       final bytes = await file.readAsBytes();
       if (!mounted) return;
       await _startCount(bytes);
     } catch (_) {
       if (!mounted) return;
       setState(() => _picking = false);
+      _restartLiveLoop();
       _showSnack('Could not open that photo. Please try again.');
     }
   }
@@ -350,10 +523,12 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     final settings = context.read<SettingsController>();
     final token = ++_runToken;
     _hintTimer?.cancel();
+    _stopLiveLoop();
     HapticFeedback.selectionClick();
 
     final controller = _controller;
     if (controller != null && _cameraReady) {
+      await _applyTorch(false);
       try {
         await controller.pausePreview();
       } catch (_) {}
@@ -425,6 +600,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   }
 
   void _abortCount(String message) {
+    _stopLiveLoop();
     setState(() {
       _stage = _Stage.live;
       _shotBytes = null;
@@ -439,6 +615,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   void _backToLive() {
     _runToken++;
     _hintTimer?.cancel();
+    _stopLiveLoop();
     HapticFeedback.selectionClick();
     setState(() {
       _stage = _Stage.live;
@@ -469,6 +646,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     }
     try {
       await controller.resumePreview();
+      _restartLiveLoop(clearMarkers: true);
     } catch (_) {
       if (_supportsLiveCamera && mounted) {
         await _initCamera(preferredIndex: _cameraIndex);
@@ -736,7 +914,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                       child: (_showHint || _markers.isEmpty)
                           ? _StageHintPill(
                               text: _markers.isEmpty
-                                  ? 'No clear items found — tap the photo to add markers.'
+                                  ? 'No clear items found — tap to add markers, or retake on a plain background in good light'
                                   : 'Tap photo to add · tap a marker to remove',
                               onClose: _markers.isEmpty ? null : _dismissHint,
                             )
@@ -749,7 +927,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                     child: _buildStageBody(engineShort),
                   ),
                 ),
-                _buildBottom(engineShort, useGemini),
+                _buildBottom(engineShort),
               ],
             ),
           ),
@@ -813,18 +991,24 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
             ),
             const SizedBox(width: 10),
             GlassIconButton(
-              icon: _flashMode == FlashMode.torch
-                  ? Icons.flash_on_rounded
-                  : Icons.flash_off_rounded,
+              icon: switch (_flashPref) {
+                _FlashPref.auto => Icons.flash_auto_rounded,
+                _FlashPref.on => Icons.flash_on_rounded,
+                _FlashPref.off => Icons.flash_off_rounded,
+              },
               size: 44,
               onDark: true,
-              tooltip: 'Toggle flash',
-              iconColor: _flashMode == FlashMode.torch
-                  ? AppPalette.amber
-                  : (_cameraReady && _flashSupported
-                      ? Colors.white
-                      : Colors.white.withValues(alpha: 0.35)),
-              onTap: (_cameraReady && _flashSupported) ? _toggleFlash : null,
+              tooltip: switch (_flashPref) {
+                _FlashPref.auto => 'Flash: Auto (on in low light)',
+                _FlashPref.on => 'Flash: On',
+                _FlashPref.off => 'Flash: Off',
+              },
+              iconColor: !(_cameraReady && _flashSupported)
+                  ? Colors.white.withValues(alpha: 0.35)
+                  : (_torchOn || _flashPref == _FlashPref.on
+                      ? AppPalette.amber
+                      : Colors.white),
+              onTap: (_cameraReady && _flashSupported) ? _cycleFlash : null,
             ),
           ],
         ),
@@ -985,6 +1169,23 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           IgnorePointer(
             child: CustomPaint(painter: _FocusGuidePainter(showGrid: ready)),
           ),
+          // Live-count markers, aligned with the cover-cropped preview.
+          if (ready &&
+              _liveCountOn &&
+              _liveMarkers.isNotEmpty &&
+              _liveW > 0 &&
+              _liveH > 0)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: _LiveMarkerOverlay(
+                    markers: _liveMarkers,
+                    imageWidth: _liveW,
+                    imageHeight: _liveH,
+                  ),
+                ),
+              ),
+            ),
           // Top-left status chip.
           Positioned(
             left: 12,
@@ -1009,11 +1210,15 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    ready
-                        ? 'Live · Ready to scan'
-                        : (_cameraIssue != null
+                    !ready
+                        ? (_cameraIssue != null
                             ? 'Camera off · photo mode'
-                            : 'Starting camera…'),
+                            : 'Starting camera…')
+                        : !_liveCountOn
+                            ? 'Live · Ready to scan'
+                            : _liveHasResult
+                                ? 'Live · ${_liveMarkers.length} counted'
+                                : 'Live · finding items…',
                     style: const TextStyle(
                       fontFamily: kBodyFont,
                       color: Colors.white,
@@ -1025,6 +1230,35 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
               ),
             ),
           ),
+          // Top-right chip: makes the automatic torch obvious.
+          if (ready && _torchOn && _flashPref == _FlashPref.auto)
+            Positioned(
+              right: 12,
+              top: 12,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: AppPalette.amber.withValues(alpha: 0.92),
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.flash_on_rounded, color: AppPalette.ink, size: 12),
+                    SizedBox(width: 4),
+                    Text(
+                      'Auto flash · low light',
+                      style: TextStyle(
+                        fontFamily: kBodyFont,
+                        color: AppPalette.ink,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 10.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           // Bottom-left engine chip.
           Positioned(
             left: 12,
@@ -1054,6 +1288,55 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
               ),
             ),
           ),
+          // Bottom-right: Live count on/off.
+          if (ready)
+            Positioned(
+              right: 12,
+              bottom: 12,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _toggleLiveCount,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: _liveCountOn
+                        ? AppPalette.indigo.withValues(alpha: 0.88)
+                        : Colors.black.withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(100),
+                    border: Border.all(
+                      color: Colors.white
+                          .withValues(alpha: _liveCountOn ? 0.28 : 0.14),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        _liveCountOn
+                            ? Icons.motion_photos_on_rounded
+                            : Icons.motion_photos_off_rounded,
+                        color: _liveCountOn
+                            ? Colors.white
+                            : Colors.white.withValues(alpha: 0.7),
+                        size: 13,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        _liveCountOn ? 'Live count ON' : 'Live count off',
+                        style: TextStyle(
+                          fontFamily: kBodyFont,
+                          color: _liveCountOn
+                              ? Colors.white
+                              : Colors.white.withValues(alpha: 0.75),
+                          fontWeight: FontWeight.w700,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           if (_picking)
             Positioned.fill(
               child: ColoredBox(
@@ -1147,7 +1430,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     );
   }
 
-  Widget _buildBottom(String engineShort, bool useGemini) {
+  Widget _buildBottom(String engineShort) {
     if (_stage == _Stage.result) {
       return CountResultPanel(
         count: _count,
@@ -1215,18 +1498,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
             ],
           ),
           const SizedBox(height: 12),
-          Text(
-            useGemini
-                ? 'Frame items clearly · AI Vision will count them'
-                : 'Frame items clearly · counted on-device with Smart Count',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: kBodyFont,
-              color: Colors.white.withValues(alpha: 0.48),
-              fontWeight: FontWeight.w500,
-              fontSize: 11.5,
-            ),
-          ),
+          const ScanTipTicker(),
         ],
       ),
     );
@@ -1794,4 +2066,48 @@ class _StageHintPill extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Paints live-count markers over the viewfinder. Markers are normalised to
+/// the captured frame (4:3 or 16:9), while the preview crops it with
+/// BoxFit.cover — so the same cover transform is applied here to line the
+/// markers up with the preview. Front-camera mirroring is already baked into
+/// web captures; native back-camera frames need no mirroring either.
+class _LiveMarkerOverlay extends CustomPainter {
+  _LiveMarkerOverlay({
+    required this.markers,
+    required this.imageWidth,
+    required this.imageHeight,
+  });
+
+  final List<Detection> markers;
+  final int imageWidth;
+  final int imageHeight;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (markers.isEmpty ||
+        size.isEmpty ||
+        imageWidth <= 0 ||
+        imageHeight <= 0) {
+      return;
+    }
+    final iw = imageWidth.toDouble();
+    final ih = imageHeight.toDouble();
+    final scale = math.max(size.width / iw, size.height / ih);
+    final dx = (size.width - iw * scale) / 2;
+    final dy = (size.height - ih * scale) / 2;
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    canvas.translate(dx, dy);
+    canvas.scale(scale);
+    MarkerPainter(markers: markers).paint(canvas, Size(iw, ih));
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _LiveMarkerOverlay oldDelegate) =>
+      oldDelegate.markers != markers ||
+      oldDelegate.imageWidth != imageWidth ||
+      oldDelegate.imageHeight != imageHeight;
 }

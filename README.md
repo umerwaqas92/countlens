@@ -24,6 +24,19 @@ paywall, no sign-up, every feature included.
   4. **Notes, save, share, retake** — add a per-item length for automatic metre
      totals plus company/batch and a note; save to History; export a clean
      annotated PNG report via the system share sheet; or retake immediately.
+- **Live count while framing** — Live count (on by default) runs the fast
+  on-device Smart Count engine on small camera frames about once a second and
+  draws numbered markers plus a running total right over the live viewfinder.
+  Toggle it with the pill at the bottom-right of the frame; the shutter still
+  takes a full-resolution photo for the final editable result.
+- **Auto flash in low light** — the flash button cycles Auto → On → Off. In
+  Auto, frame brightness is measured continuously and the torch switches on by
+  itself when the scene is dark ("Auto flash · low light" chip on the
+  viewfinder). Torch is available on phones; the browser build leaves it off.
+- **Guidance built in** — a "For a perfect count" card on Home, a rotating tip
+  under the viewfinder and a full "Scan tips" sheet cover the things that
+  matter most for an accurate count: a plain contrasting background, even
+  light, items kept apart, filling the frame and how Live count works.
 - **Two counting engines**
   - **Smart Count (default, on-device):** pure Dart image analysis — gradient
     Hough circles for round objects (pipe ends, coins, bottle caps, tires) and
@@ -67,7 +80,8 @@ lib/
     history_controller.dart      # saved counts + image store
   screens/                       # onboarding, home, camera (single-screen flow), history…
   theme/app_theme.dart           # palette, fonts, component themes
-  widgets/                       # ui kit, marker painter, count result panel, model artwork…
+  widgets/                       # ui kit, marker painter, count result panel, scan tips, model artwork…
+  serve.sh (repo root)           # one-command local HTTP + HTTPS server launcher
 assets/
   models/                        # 38 model card photos
   branding/                      # app icon
@@ -87,6 +101,13 @@ flutter build web --release    # web build in build/web
 
 Android permissions (`CAMERA`, `INTERNET`) and iOS usage strings (camera,
 photo library) are already configured. No other setup is required.
+
+### Serve the web build to phones on your network
+
+`./serve.sh` starts the HTTP server (port 53317) and an HTTPS server (port
+53318, needed for the live camera on phone browsers). It detects the Mac's
+current LAN IP, re-issues the self-signed certificate whenever DHCP changes
+that IP, restarts both servers and prints the links (plus the APK download).
 
 ### Smart Count accuracy on the test fixtures (`test/fixtures/`)
 

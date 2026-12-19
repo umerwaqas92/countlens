@@ -8,6 +8,7 @@ import '../services/settings_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/brand_logo.dart';
 import '../widgets/model_art.dart';
+import '../widgets/scan_tips.dart';
 import '../widgets/ui_kit.dart';
 import 'camera_screen.dart';
 import 'model_manager_screen.dart';
@@ -110,7 +111,9 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 _HeroBanner(onTap: () => _pickAndOpen(context)),
-                const SizedBox(height: 24),
+                const SizedBox(height: 12),
+                const ScanTipsCard(),
+                const SizedBox(height: 22),
                 if (recents.isNotEmpty) ...[
                   const SectionHeader(
                     title: 'Continue counting',

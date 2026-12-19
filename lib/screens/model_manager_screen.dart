@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Umer Waqas. All rights reserved.
+// Author: Umer Waqas
+
 import 'package:flutter/material.dart';
 
 import '../data/model_catalog.dart';

@@ -1,11 +1,14 @@
+// Copyright (c) 2026 Umer Waqas. All rights reserved.
+// Author: Umer Waqas
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:scan_count_ai/app.dart';
-import 'package:scan_count_ai/services/history_controller.dart';
-import 'package:scan_count_ai/services/image_store.dart';
-import 'package:scan_count_ai/services/settings_controller.dart';
+import 'package:countlens/app.dart';
+import 'package:countlens/services/history_controller.dart';
+import 'package:countlens/services/image_store.dart';
+import 'package:countlens/services/settings_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Umer Waqas. All rights reserved.
+// Author: Umer Waqas
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -6,8 +9,8 @@ plugins {
 }
 
 android {
-    namespace = "com.countlens.scan_count_ai"
-    compileSdk = flutter.compileSdkVersion
+    namespace = "com.countlens.app"
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -20,20 +23,18 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.countlens.scan_count_ai"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        applicationId = "com.countlens.app"
+        minSdk = 24
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Debug signing keeps `flutter build apk --release` working out of the
+            // box. Configure your own keystore / signingConfig before publishing to
+            // Google Play (see documentation/index.html).
             signingConfig = signingConfigs.getByName("debug")
         }
     }

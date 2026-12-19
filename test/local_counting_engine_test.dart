@@ -1,9 +1,12 @@
+// Copyright (c) 2026 Umer Waqas. All rights reserved.
+// Author: Umer Waqas
+
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scan_count_ai/models/count_model.dart';
-import 'package:scan_count_ai/services/local_counting_engine.dart';
+import 'package:countlens/models/count_model.dart';
+import 'package:countlens/services/local_counting_engine.dart';
 
 void main() {
   Future<List<dynamic>> countSample(String name, CountingStrategy strategy) async {

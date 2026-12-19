@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CountLens — Flutter Object Counting App | Camera Object Counter</title>
+<meta name="description" content="CountLens is a Flutter object counting app for Android, iOS & Web. Count coins, steel pipes, inventory and stock live with your camera. Full source code + buyer docs — $18 one-time, no paywall, no ads." />
+<meta name="keywords" content="flutter object counting app, camera object counter, inventory counter app, coin counter, pipe counter, stock taking app, flutter source code, object counting" />
+<meta name="author" content="CountLens" />
+<link rel="canonical" href="https://umerwaqas92.github.io/countlens/landing/" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="product" />
+<meta property="og:site_name" content="CountLens" />
+<meta property="og:title" content="CountLens — Flutter Object Counting App | Camera Object Counter" />
+<meta property="og:description" content="Count coins, steel pipes, inventory and stock live with your camera. Flutter source code for Android, iOS & Web — $18 one-time, no paywall, no ads." />
+<meta property="og:url" content="https://umerwaqas92.github.io/countlens/landing/" />
+<meta property="og:image" content="https://umerwaqas92.github.io/countlens/landing/assets/cover.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CountLens — Flutter Object Counting App" />
+<meta name="twitter:description" content="Count coins, steel pipes, inventory and stock live with your camera. Full Flutter source code for Android, iOS & Web." />
+<meta name="twitter:image" content="https://umerwaqas92.github.io/countlens/landing/assets/cover.png" />
+<link rel="icon" type="image/png" href="assets/icon.png" />
+<link rel="apple-touch-icon" href="assets/icon.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "CountLens | Flutter Object Counting App – Camera & Inventory Counter",
+  "description": "Flutter object counting app for Android, iOS & Web. Count coins, steel pipes, inventory and stock live with your camera — on-device AI count, editable markers, notes and annotated reports. Full source code + buyer documentation.",
+  "image": [
+    "https://umerwaqas92.github.io/countlens/landing/assets/cover.png",
+    "https://umerwaqas92.github.io/countlens/landing/assets/screenshots/04-live-camera-count.jpg",
+    "https://umerwaqas92.github.io/countlens/landing/assets/screenshots/05-result-edit-save.jpg"
+  ],
+  "brand": { "@type": "Brand", "name": "CountLens" },
+  "sku": "countlens-flutter-source",
+  "category": "DeveloperApplication > Mobile App Source Code",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app",
+    "price": "18",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is CountLens?","acceptedAnswer":{"@type":"Answer","text":"CountLens is a Flutter object counting app for Android, iOS and the web. It turns your camera into a live object counter, marks each item with a numbered pin and creates annotated reports."}},
+    {"@type":"Question","name":"Does CountLens work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The default Smart Count engine runs entirely on-device without an API key, account or internet connection. Optional AI Vision with Gemini lets you add your own API key for unusual objects."}},
+    {"@type":"Question","name":"Is there a paywall or subscription?","acceptedAnswer":{"@type":"Answer","text":"No. CountLens has no paywall, no subscription, no in-app purchase SDK and no ads. You buy the complete Flutter source code once for $18."}},
+    {"@type":"Question","name":"What is included in the download?","acceptedAnswer":{"@type":"Answer","text":"Complete Flutter source code for Android, iOS and Web, 38 model cover photos, bundled fonts, tests, offline HTML buyer documentation, eight annotated 1400x900 preview slides, a changelog and third-party licenses."}},
+    {"@type":"Question","name":"Which platforms are supported?","acceptedAnswer":{"@type":"Answer","text":"Android 7.0+ (API 24+, compileSdk 36, targetSdk 36), iOS 13.0+ and modern web browsers from one Flutter codebase. Requires Flutter 3.41.0+ and Dart >=3.11.4 <4.0.0."}}
+  ]
+}
+</script>
+<style>
+  @font-face { font-family: 'PJS'; src: url('assets/fonts/PlusJakartaSans.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: 'SG'; src: url('assets/fonts/SpaceGrotesk.ttf') format('truetype'); font-weight: 300 700; font-display: swap; }
+  :root {
+    --ink: #0b1220; --text: #46566f; --muted: #5f708a; --line: #dbe4f6;
+    --blue: #2F6BFF; --blue-dark: #1d4ed8; --amber: #FFB020; --green: #10b981;
+    --bg: #ffffff; --soft: #f4f8ff; --radius: 22px;
+    --shadow: 0 22px 55px rgba(15, 30, 70, .10);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'PJS', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; font-weight: 800; font-size: 11.5px; letter-spacing: 1.1px; text-transform: uppercase; box-shadow: 0 8px 18px rgba(47, 107, 255, .25); }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #FFD166; box-shadow: 0 0 8px rgba(255,209,102,.9); }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(219,228,246,.8); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: 'SG', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -.4px; }
+  .brand img { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 7px 16px rgba(47,107,255,.25); }
+  .navlinks { display: flex; align-items: center; gap: 26px; font-weight: 700; font-size: 14px; color: #3c4c65; }
+  .navlinks a:hover { color: var(--blue-dark); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 21px; border-radius: 14px; font-weight: 800; font-size: 15px; line-height: 1.1; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { color: #fff; background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); box-shadow: 0 12px 24px rgba(47,107,255,.30), inset 0 1px 0 rgba(255,255,255,.25); }
+  .btn-amber { color: #251302; background: linear-gradient(140deg, #FFD166, #FFA51F); box-shadow: 0 12px 24px rgba(255,165,31,.28), inset 0 1px 0 rgba(255,255,255,.6); }
+  .btn-ghost { color: var(--ink); background: #fff; border-color: var(--line); box-shadow: 0 8px 18px rgba(15,30,70,.06); }
+  .nav .btn { padding: 11px 17px; font-size: 14px; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 64px 0 54px; background:
+      radial-gradient(46% 82% at 92% 8%, rgba(47,107,255,.20), rgba(47,107,255,0) 62%),
+      radial-gradient(36% 58% at 98% 94%, rgba(34,211,238,.22), rgba(34,211,238,0) 62%),
+      radial-gradient(42% 66% at 0% 100%, rgba(255,176,32,.16), rgba(255,176,32,0) 62%),
+      linear-gradient(125deg, #ffffff 0%, #f8faff 48%, #eef4ff 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(15,23,42,.10) 1.3px, transparent 1.3px); background-size: 28px 28px; -webkit-mask-image: linear-gradient(118deg, rgba(0,0,0,.7), rgba(0,0,0,.15) 55%, rgba(0,0,0,.32)); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.04fr .96fr; gap: 46px; align-items: center; }
+  h1 { margin: 18px 0 0; font-family: 'SG', sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 74px); line-height: .98; letter-spacing: -3px; }
+  h1 .grad { background: linear-gradient(94deg, #2F6BFF 0%, #1D4ED8 42%, #0EA5E9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { margin: 18px 0 0; font-size: 18.5px; font-weight: 500; line-height: 1.55; color: var(--text); max-width: 540px; }
+  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .hero .cta-note { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .hero .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; padding: 0; list-style: none; font-size: 13.5px; font-weight: 700; color: #24324a; }
+  .hero .trust li { display: flex; align-items: center; gap: 7px; }
+  .check { width: 19px; height: 19px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; background: linear-gradient(145deg, #34d399, #059669); box-shadow: 0 3px 8px rgba(5,150,105,.25); }
+  .check svg { width: 11px; height: 11px; }
+  .hero-card { position: relative; }
+  .hero-card .shot { border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 34px 70px rgba(15,30,70,.22), 0 0 0 1px rgba(47,107,255,.08); transform: rotate(1.2deg); background: #fff; }
+  .hero-card .chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(15,30,70,.18); }
+  .hero-card .chip.live { left: -18px; top: 26px; transform: rotate(-3deg); }
+  .hero-card .chip.live .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(16,185,129,.18); }
+  .hero-card .chip.price { right: -12px; bottom: 20px; transform: rotate(2deg); background: #0c1425; color: #fff; border-color: rgba(255,255,255,.15); }
+  .hero-card .chip.price strong { color: #FFD166; }
+
+  /* Stats */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+  .stats .wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 22px 0; }
+  .stat { text-align: center; }
+  .stat b { display: block; font-family: 'SG', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -1px; color: var(--ink); }
+  .stat span { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+
+  /* Sections */
+  section { padding: 76px 0; }
+  .section-head { max-width: 680px; margin: 0 auto 40px; text-align: center; }
+  .section-head h2 { margin: 14px 0 0; font-family: 'SG', sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 44px); letter-spacing: -1.6px; line-height: 1.08; }
+  .section-head p { margin: 14px 0 0; color: var(--text); font-size: 17px; font-weight: 500; }
+  .soft { background: linear-gradient(180deg, #f8faff, #f2f7ff); }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature { padding: 24px 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 14px 34px rgba(15,30,70,.06); }
+  .feature .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(145deg, #dbe8ff, #b8cfff); box-shadow: 0 8px 16px rgba(47,107,255,.18); margin-bottom: 14px; }
+  .feature:nth-child(2n) .ico { background: linear-gradient(145deg, #ffe7ad, #ffc357); box-shadow: 0 8px 16px rgba(255,165,31,.22); }
+  .feature:nth-child(3n) .ico { background: linear-gradient(145deg, #b9f5df, #58d7a8); box-shadow: 0 8px 16px rgba(16,185,129,.20); }
+  .feature h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: -.2px; }
+  .feature p { margin: 0; color: var(--text); font-size: 14.5px; font-weight: 500; }
+
+  /* Screenshots */
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .shotcard { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 16px 36px rgba(15,30,70,.08); cursor: zoom-in; }
+  .shotcard img { width: 100%; height: auto; aspect-ratio: 14 / 9; object-fit: cover; }
+  .shotcard figcaption { padding: 11px 15px; font-size: 13.5px; font-weight: 700; color: #33435e; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .shotcard figcaption span { color: var(--blue-dark); font-weight: 800; font-size: 12px; white-space: nowrap; }
+  dialog.lightbox { border: none; padding: 0; background: transparent; max-width: min(1200px, 94vw); max-height: 92vh; }
+  dialog.lightbox::backdrop { background: rgba(5, 10, 22, .82); }
+  dialog.lightbox img { width: 100%; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+
+  /* What's inside + pricing */
+  .buy-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 26px; align-items: stretch; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 30px 30px 28px; box-shadow: var(--shadow); }
+  .panel h3 { margin: 0 0 14px; font-family: 'SG', sans-serif; font-size: 24px; letter-spacing: -.7px; }
+  .included { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+  .included li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.8px; font-weight: 600; color: #26364f; }
+  .included li strong { color: var(--ink); }
+  .price-panel { position: relative; overflow: hidden; color: #fff; background: linear-gradient(155deg, #0c1425 0%, #122344 58%, #0b3b7a 100%); border-color: rgba(255,255,255,.12); }
+  .price-panel::after { content: ''; position: absolute; width: 360px; height: 360px; right: -150px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(47,107,255,.55), rgba(47,107,255,0) 70%); pointer-events: none; }
+  .price-panel .eyebrow { background: rgba(255,255,255,.12); box-shadow: none; border: 1px solid rgba(255,255,255,.18); }
+  .price-row { display: flex; align-items: flex-end; gap: 12px; margin: 14px 0 2px; }
+  .price-row .amt { font-family: 'SG', sans-serif; font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -3px; color: #FFD166; }
+  .price-row .per { padding-bottom: 8px; font-weight: 700; font-size: 14px; color: #c9d8f5; }
+  .price-panel p { color: #c9d8f5; font-weight: 500; font-size: 14.5px; }
+  .price-panel ul { list-style: none; padding: 0; margin: 16px 0 22px; display: grid; gap: 8px; font-size: 14.3px; font-weight: 600; color: #e7efff; }
+  .price-panel ul li { display: flex; gap: 9px; align-items: flex-start; }
+  .price-panel .btn { width: 100%; padding: 16px 20px; font-size: 16px; }
+  .price-panel .small { margin: 12px 0 0; font-size: 12.5px; color: #9fb6dd; text-align: center; }
+  .price-panel a.inline { color: #FFD166; text-decoration: underline; text-underline-offset: 2px; }
+  .platform-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .ppill { padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); font-weight: 700; font-size: 12.5px; color: #eaf2ff; }
+
+  /* FAQ */
+  .faq { max-width: 840px; margin: 0 auto; display: grid; gap: 12px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; box-shadow: 0 10px 24px rgba(15,30,70,.05); }
+  summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 800; font-size: 16.5px; color: var(--ink); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: #eef4ff; color: var(--blue-dark); font-size: 19px; font-weight: 700; }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 12px 0 0; color: var(--text); font-weight: 500; font-size: 14.8px; }
+
+  /* Final CTA + footer */
+  .final { padding: 0 0 76px; }
+  .final .box { position: relative; overflow: hidden; border-radius: 28px; padding: 48px 42px; text-align: center; background:
+      radial-gradient(50% 90% at 90% 10%, rgba(47,107,255,.22), rgba(47,107,255,0) 64%),
+      radial-gradient(40% 70% at 6% 100%, rgba(255,176,32,.18), rgba(255,176,32,0) 64%),
+      linear-gradient(135deg, #f7faff, #e9f2ff); border: 1px solid var(--line); }
+  .final h2 { margin: 12px 0 8px; font-family: 'SG', sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.7px; line-height: 1.05; }
+  .final p { margin: 0 auto 22px; max-width: 560px; color: var(--text); font-weight: 500; font-size: 16.5px; }
+  .final .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 34px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a:hover { color: var(--blue-dark); }
+
+  @media (max-width: 980px) {
+    .navlinks { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 34px; }
+    .hero-card { max-width: 620px; margin: 0 auto; width: 100%; }
+    .grid3 { grid-template-columns: 1fr 1fr; }
+    .buy-grid { grid-template-columns: 1fr; }
+    .stats .wrap { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 56px 0; }
+    .hero { padding: 44px 0 42px; }
+    .grid3, .shots { grid-template-columns: 1fr; }
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    h1 { letter-spacing: -2px; }
+    .panel { padding: 24px 22px; }
+    .hero-card .chip.live { left: 6px; top: 12px; }
+    .hero-card .chip.price { right: 6px; bottom: 12px; }
+    .nav .btn span.long { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="CountLens home">
+      <img src="assets/icon.png" alt="CountLens app icon" width="40" height="40" />
+      CountLens
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#included">What's included</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-amber" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Get CountLens <span class="long">— $18</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Flutter object counting app · Android · iOS · Web</span>
+        <h1 id="hero-title">Count anything<br /><span class="grad">in one shot.</span></h1>
+        <p class="sub">CountLens turns your camera into a live object counter. Point it at coins, steel pipes, inventory stock, pills or blueberries — see the numbered count live, refine markers, add notes and share an annotated report.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Buy source code — $18</a>
+          <a class="btn btn-ghost" href="../" target="_blank" rel="noopener">Try live web demo →</a>
+        </div>
+        <p class="cta-note">One-time purchase · Instant download · Full Flutter source code + buyer docs · <a href="https://github.com/umerwaqas92/countlens/releases/latest/download/CountLens.apk" style="color:var(--blue-dark);text-decoration:underline;text-underline-offset:2px" target="_blank" rel="noopener">Download Android APK</a></p>
+        <ul class="trust">
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Live camera count</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>38 tuned presets</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Works offline</li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No paywall · No ads</li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <span class="chip live"><span class="pulse"></span>Live · 45 counted</span>
+        <div class="shot"><img src="assets/cover.png" alt="CountLens Flutter object counting app — live camera count with numbered markers on Android, iOS and Web" width="1280" height="720" /></div>
+        <span class="chip price">Full source code <strong>$18</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="CountLens at a glance">
+    <div class="wrap">
+      <div class="stat"><b>38</b><span>Counting presets</span></div>
+      <div class="stat"><b>2</b><span>Counting engines</span></div>
+      <div class="stat"><b>3</b><span>Platforms</span></div>
+      <div class="stat"><b>8</b><span>Annotated slides</span></div>
+      <div class="stat"><b>0</b><span>Paywalls or ads</span></div>
+    </div>
+  </div>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span>Everything you need</span>
+        <h2 id="features-title">Built for fast, accurate counting</h2>
+        <p>A complete Flutter app with on-device counting, an optional Gemini vision engine, editable results and annotated reports — ready to publish or customize.</p>
+      </div>
+      <div class="grid3">
+        <article class="feature"><div class="ico">◎</div><h3>Live camera count</h3><p>Numbered markers and a running total update over the viewfinder about once a second. Toggle live count on or off anytime.</p></article>
+        <article class="feature"><div class="ico">⚡</div><h3>Auto flash in low light</h3><p>The torch switches on automatically when the scene is dark. Cycle Auto → On → Off with one tap.</p></article>
+        <article class="feature"><div class="ico">▦</div><h3>38 tuned presets</h3><p>Steel pipes, rebar, bricks, coins, blueberries, pills, vials, screws, tires, timber and more across 7 categories.</p></article>
+        <article class="feature"><div class="ico">✎</div><h3>Editable numbered markers</h3><p>Tap the photo to add a missed item, tap a marker to remove an extra, pinch-zoom up to 5× or reset to the AI result.</p></article>
+        <article class="feature"><div class="ico">≡</div><h3>Notes &amp; metre totals</h3><p>Add company, batch, location and custom notes. Enter a single length to calculate total metres automatically.</p></article>
+        <article class="feature"><div class="ico">➤</div><h3>Saved history &amp; PNG reports</h3><p>Counts stay on-device with thumbnails, dates, engines and notes. Reopen, search, re-share or export an annotated PNG.</p></article>
+        <article class="feature"><div class="ico">◈</div><h3>On-device Smart Count</h3><p>Pure Dart image analysis runs offline with no API key, no account and no uploads. Fast enough for live viewfinder counting.</p></article>
+        <article class="feature"><div class="ico">✦</div><h3>Optional Gemini AI Vision</h3><p>Bring your own Google AI Studio key for unusual or mixed objects. Falls back to Smart Count automatically if the key is missing.</p></article>
+        <article class="feature"><div class="ico">⌘</div><h3>Full source code included</h3><p>Clean Flutter project for Android, iOS and Web with tests, 38 model photos, fonts, offline docs and 8 annotated slides.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="soft" aria-labelledby="screenshots-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span>See it in action</span>
+        <h2 id="screenshots-title">Every screen, annotated</h2>
+        <p>Eight high-resolution 1400×900 slides walk through onboarding, the model library, live camera, result editing, notes, history and engines.</p>
+      </div>
+      <div class="shots">
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/04-live-camera-count.jpg" alt="CountLens live camera counting steel pipes with numbered markers and live count overlay" width="1400" height="900" /><figcaption>Live camera with live count <span>01</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/05-result-edit-save.jpg" alt="CountLens result screen with editable numbered markers, total count, notes and save buttons" width="1400" height="900" /><figcaption>Instant result &amp; marker editing <span>02</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/03-model-library.jpg" alt="CountLens searchable model library with 38 counting presets and categories" width="1400" height="900" /><figcaption>Searchable model library <span>03</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/02-home-dashboard.jpg" alt="CountLens home dashboard with model categories, start counting button and tips" width="1400" height="900" /><figcaption>Home dashboard &amp; guidance <span>04</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/06-count-notes.jpg" alt="CountLens count notes sheet with single length, company batch and custom notes for metre totals" width="1400" height="900" /><figcaption>Count notes &amp; metre totals <span>05</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/07-history-reports.jpg" alt="CountLens saved counts history with annotated thumbnails, search and report actions" width="1400" height="900" /><figcaption>Saved counts &amp; reports <span>06</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/08-settings-engines.jpg" alt="CountLens settings with appearance themes, Smart Count and AI Vision Gemini engine options" width="1400" height="900" /><figcaption>Settings &amp; counting engines <span>07</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/01-onboarding.jpg" alt="CountLens first-run onboarding tour introducing scanning, models and saving reports" width="1400" height="900" /><figcaption>First-run onboarding tour <span>08</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="included" aria-labelledby="included-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span>What you get</span>
+        <h2 id="included-title">Full Flutter source code &amp; documentation</h2>
+        <p>One clean download with everything needed to build, brand and launch CountLens on Android, iOS and the web.</p>
+      </div>
+      <div class="buy-grid">
+        <div class="panel">
+          <h3>Included in the download</h3>
+          <ul class="included">
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Complete Flutter source code</strong> — <code>lib/</code>, <code>android/</code>, <code>ios/</code>, <code>web/</code>, <code>assets/</code> and <code>test/</code></span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>38 tuned counting presets</strong> with 38 model cover photos and 7 categories</span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Two counting engines</strong> — offline Smart Count + optional AI Vision · Gemini</span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Offline HTML buyer documentation</strong> with setup, customization, licensing and FAQ</span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Eight annotated 1400×900 slides</strong>, <code>Changelog.html</code> and <code>LICENSES.md</code></span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Unit &amp; widget tests</strong> — analyzed clean with Flutter 3.41.x</span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>All future 1.x fixes</strong> for this version, plus friendly email support</span></li>
+          </ul>
+        </div>
+        <div class="panel price-panel" id="pricing">
+          <span class="eyebrow"><span class="dot"></span>One-time purchase</span>
+          <div class="price-row"><span class="amt">$18</span><span class="per">USD · lifetime source code</span></div>
+          <p>No subscription. No paywall. No ads. Download the complete source ZIP instantly after checkout.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Full Flutter source code (Android · iOS · Web)</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>38 presets, 38 photos, fonts &amp; tests included</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Offline HTML docs + 8 annotated slides</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Use in unlimited personal or commercial apps</li>
+          </ul>
+          <a class="btn btn-amber" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Get CountLens on Gumroad →</a>
+          <p class="small">Secure checkout by Gumroad · Instant download · Also available on <a class="inline" href="https://codecanyon.net/" target="_blank" rel="noopener">CodeCanyon</a></p>
+          <div class="platform-row" aria-label="Supported platforms">
+            <span class="ppill">Flutter 3.41+</span>
+            <span class="ppill">Android API 24+</span>
+            <span class="ppill">iOS 13+</span>
+            <span class="ppill">Web</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="soft" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span>Questions</span>
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>What is CountLens?</summary>
+          <p>CountLens is a Flutter object counting app for Android, iOS and the web. It turns your camera into a live object counter, marks every item with a numbered pin and lets you edit markers, add notes, save counts to history and share annotated PNG reports.</p>
+        </details>
+        <details>
+          <summary>What can I count with it?</summary>
+          <p>Use the 38 built-in presets to count steel pipes, rebar, bricks, coins, blueberries, pills, vials, screws, tires, timber, inventory stock and more — or choose an “Anything” preset and add your own photo. It works as an inventory counter, stock-taking tool, construction takeoff helper, pipe counter or coin counter.</p>
+        </details>
+        <details>
+          <summary>Does the object counter work offline?</summary>
+          <p>Yes. The default Smart Count engine runs entirely on-device with no API key, no account and no internet connection. Optional AI Vision · Gemini lets you add your own Google AI Studio API key for unusual or mixed objects and falls back to Smart Count automatically if the key is missing or a request fails.</p>
+        </details>
+        <details>
+          <summary>Is there a subscription, paywall or in-app purchase?</summary>
+          <p>No. CountLens has no paywall, no subscription, no in-app purchase SDK and no ads. You buy the complete Flutter source code once for $18 and receive all 38 presets, live viewfinder counting, auto flash, editable markers, count notes with metre totals, saved history and annotated PNG report sharing.</p>
+        </details>
+        <details>
+          <summary>Which platforms and Flutter versions are supported?</summary>
+          <p>Android (API 24+, compileSdk 36, targetSdk 36), iOS 13.0+ and modern web browsers from one Flutter codebase. Requires Flutter 3.41.0 or higher with Dart SDK constraint &gt;=3.11.4 &lt;4.0.0.</p>
+        </details>
+        <details>
+          <summary>What is included in the download?</summary>
+          <p>The complete Flutter source code, 38 model cover photos, bundled Plus Jakarta Sans and Space Grotesk fonts, tests, offline HTML buyer documentation, eight annotated 1400×900 preview slides, Changelog.html and LICENSES.md.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="box">
+        <span class="eyebrow"><span class="dot"></span>Start counting in one shot</span>
+        <h2>Launch your own object counting app</h2>
+        <p>Get the complete CountLens Flutter source code, docs and annotated slides for $18 — or test the live camera demo first.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Buy source code — $18</a>
+          <a class="btn btn-ghost" href="../" target="_blank" rel="noopener">Try the live web demo →</a>
+          <a class="btn btn-ghost" href="https://github.com/umerwaqas92/countlens/releases/latest/download/CountLens.apk" target="_blank" rel="noopener">Download Android APK</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 CountLens · Built with Flutter for Android, iOS &amp; Web</span>
+    <nav aria-label="Footer links">
+      <a href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Gumroad</a>
+      <a href="../" target="_blank" rel="noopener">Web demo</a>
+      <a href="https://github.com/umerwaqas92/countlens" target="_blank" rel="noopener">GitHub</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:vovokhan@gmail.com">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+  <img src="" alt="" />
+</dialog>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shotcard').forEach(card => {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.showModal();
+    });
+  });
+  lb.addEventListener('click', () => lb.close());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.open) lb.close(); });
+</script>
+</body>
+</html>

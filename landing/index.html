@@ -23,6 +23,7 @@
 <meta name="twitter:image" content="https://umerwaqas92.github.io/countlens/landing/assets/cover.png" />
 <link rel="icon" type="image/png" href="assets/icon.png" />
 <link rel="apple-touch-icon" href="assets/icon.png" />
+<link rel="preload" as="image" href="assets/hero.png" fetchpriority="high" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -110,12 +111,8 @@
   .check { width: 19px; height: 19px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; background: linear-gradient(145deg, #34d399, #059669); box-shadow: 0 3px 8px rgba(5,150,105,.25); }
   .check svg { width: 11px; height: 11px; }
   .hero-card { position: relative; }
-  .hero-card .shot { border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 34px 70px rgba(15,30,70,.22), 0 0 0 1px rgba(47,107,255,.08); transform: rotate(1.2deg); background: #fff; }
-  .hero-card .chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(15,30,70,.18); }
-  .hero-card .chip.live { left: -18px; top: 26px; transform: rotate(-3deg); }
-  .hero-card .chip.live .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(16,185,129,.18); }
-  .hero-card .chip.price { right: -12px; bottom: 20px; transform: rotate(2deg); background: #0c1425; color: #fff; border-color: rgba(255,255,255,.15); }
-  .hero-card .chip.price strong { color: #FFD166; }
+  .hero-card .shot { border-radius: 26px; overflow: hidden; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 34px 70px rgba(15,30,70,.18), 0 0 0 1px rgba(47,107,255,.08); background: #fff; }
+  .hero-card .shot img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
   /* Stats */
   .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
@@ -200,17 +197,17 @@
     .hero-card { max-width: 620px; margin: 0 auto; width: 100%; }
     .grid3 { grid-template-columns: 1fr 1fr; }
     .buy-grid { grid-template-columns: 1fr; }
-    .stats .wrap { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; }
   }
   @media (max-width: 640px) {
     section { padding: 56px 0; }
     .hero { padding: 44px 0 42px; }
     .grid3, .shots { grid-template-columns: 1fr; }
-    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    .stats .wrap { gap: 10px 4px; padding: 18px 0; }
+    .stat b { font-size: 24px; }
+    .stat span { font-size: 9.5px; letter-spacing: .25px; line-height: 1.25; }
     h1 { letter-spacing: -2px; }
     .panel { padding: 24px 22px; }
-    .hero-card .chip.live { left: 6px; top: 12px; }
-    .hero-card .chip.price { right: 6px; bottom: 12px; }
+    .hero-card .shot { border-radius: 20px; }
     .nav .btn span.long { display: none; }
   }
 </style>
@@ -254,20 +251,18 @@
         </ul>
       </div>
       <div class="hero-card">
-        <span class="chip live"><span class="pulse"></span>Live · 45 counted</span>
-        <div class="shot"><img src="assets/cover.png" alt="CountLens Flutter object counting app — live camera count with numbered markers on Android, iOS and Web" width="1280" height="720" /></div>
-        <span class="chip price">Full source code <strong>$18</strong></span>
+        <div class="shot"><img src="assets/hero.png" alt="CountLens live camera counter showing 45 coins counted with numbered markers, alongside the editable result screen with total 45 items" width="1200" height="900" fetchpriority="high" /></div>
       </div>
     </div>
   </section>
 
   <div class="stats" aria-label="CountLens at a glance">
     <div class="wrap">
-      <div class="stat"><b>38</b><span>Counting presets</span></div>
-      <div class="stat"><b>2</b><span>Counting engines</span></div>
+      <div class="stat"><b>38</b><span>Presets</span></div>
+      <div class="stat"><b>2</b><span>Engines</span></div>
       <div class="stat"><b>3</b><span>Platforms</span></div>
-      <div class="stat"><b>8</b><span>Annotated slides</span></div>
-      <div class="stat"><b>0</b><span>Paywalls or ads</span></div>
+      <div class="stat"><b>8</b><span>Slides</span></div>
+      <div class="stat"><b>0</b><span>Paywalls</span></div>
     </div>
   </div>
 

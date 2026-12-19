@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CountLens — Changelog</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 16px; color: #1b2130; line-height: 1.62; }
+    h1 { color: #1d4ed8; margin-bottom: 4px; }
+    h2 { margin-top: 28px; border-bottom: 1px solid #d6deeb; padding-bottom: 6px; color: #0f172a; }
+    code { background: #f1f5fb; padding: 2px 6px; border-radius: 6px; font-family: monospace; font-size: 13px; }
+    .muted { color: #5a657a; }
+    ul { margin-top: 6px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <h1>CountLens | Flutter Object Counting App — Changelog</h1>
+  <p class="muted">Version history for the CountLens Flutter source package.</p>
+
+  <h2>v1.0.0 — 19 December 2026 <span class="muted">(build 1 · version 1.0.0+1)</span></h2>
+  <ul>
+    <li><strong>Initial CodeCanyon release</strong> of CountLens — a complete Flutter object counting app for Android, iOS and Web.</li>
+    <li><strong>38 tuned counting models</strong> across 7 categories: Construction, Everyday, Food &amp; Produce, Industrial, Medical, Nature and Anything.</li>
+    <li><strong>One-screen camera flow:</strong> live inline camera, gallery import, full-resolution shutter capture, in-place counting, editable numbered markers, pinch-to-zoom and reset to AI result.</li>
+    <li><strong>Live count on the viewfinder</strong> (on by default, ~1 pass per second with the on-device Smart Count engine) with numbered live markers and a running total chip; toggleable ON/OFF.</li>
+    <li><strong>Auto flash in low light:</strong> flash button cycles Auto → On → Off; in Auto mode, frame brightness is measured continuously and the torch switches on automatically on phones with a flash.</li>
+    <li><strong>Built-in scan guidance:</strong> "For a perfect count" card on Home, rotating tip ticker under the viewfinder, and the full "Scan tips for a perfect count" sheet.</li>
+    <li><strong>Two counting engines:</strong> Smart Count (on-device, offline, pure Dart — gradient Hough circles + Otsu/distance-transform blob peaks, automatic fallback) and optional AI Vision · Gemini (buyer supplies their own Google AI Studio API key; automatic fallback to Smart Count on error).</li>
+    <li><strong>Count notes &amp; metre totals:</strong> optional single-item length with live total-metre summary, company/batch/location field and custom note; printed on saved and shared reports.</li>
+    <li><strong>Local History:</strong> saved annotated reports stored on-device, searchable by model/notes/batch, re-openable, re-shareable and deletable.</li>
+    <li><strong>Annotated PNG export</strong> via the system share sheet (clean full-resolution report with numbered markers, totals, notes and summary).</li>
+    <li><strong>Settings:</strong> System / Light / Dark theme, counting engine selector, Gemini API key field stored only on-device, haptic feedback toggle, clear saved history, replay intro.</li>
+    <li><strong>First-run onboarding tour</strong> (3 pages, replayable from Settings) and the electric-blue design system with Plus Jakarta Sans + Space Grotesk fonts.</li>
+    <li><strong>No paywall, no in-app purchases, no sign-up, no ads, no demo data</strong> — every feature works out of the box. Optional AI Vision is the only external service and uses the buyer's own key.</li>
+    <li><strong>CodeCanyon-ready project hygiene:</strong> explicit Android SDK levels (compileSdk 36, targetSdk 36, minSdk 24), empty iOS DEVELOPMENT_TEAM, synchronized Dart SDK constraint (<code>&gt;=3.11.4 &lt;4.0.0</code>), zero <code>flutter analyze</code> issues, clean package layout and full offline documentation.</li>
+  </ul>
+</body>
+</html>

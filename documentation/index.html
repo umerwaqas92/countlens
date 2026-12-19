@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CountLens | Flutter Object Counting App - Documentation</title>
+    <style>
+      :root {
+        --bg: #070d18;
+        --panel: #0d1728;
+        --panel-alt: #122039;
+        --text: #e9eff9;
+        --muted: #9fb2cc;
+        --accent: #4f8cff;
+        --amber: #ffb020;
+        --line: #203250;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: radial-gradient(1200px 600px at 85% 0%, #102449 0%, var(--bg) 55%);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
+      .hero {
+        background: linear-gradient(135deg, #0e1d38 0%, #0a1425 100%);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      }
+      h1, h2, h3, h4 { margin: 0 0 10px; line-height: 1.3; color: #ffffff; }
+      h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; }
+      h2 {
+        margin-top: 40px; font-size: 23px; border-bottom: 1px solid var(--line);
+        padding-bottom: 10px; color: #f3f7ff;
+      }
+      h3 { margin-top: 24px; font-size: 18.5px; color: #8fb6ff; }
+      h4 { margin-top: 18px; font-size: 15.5px; color: #ffd07a; }
+      p, li { color: var(--text); font-size: 15px; }
+      .muted { color: var(--muted); }
+      .badge {
+        display: inline-block; padding: 4px 12px; border-radius: 999px;
+        border: 1px solid #2d446b; background: #11203a; color: #dce7ff;
+        font-size: 12px; font-weight: 600; margin: 4px 6px 0 0;
+      }
+      .badge-accent { border-color: rgba(79, 140, 255, 0.55); background: rgba(79, 140, 255, 0.15); color: #9dc0ff; }
+      .note, .warn {
+        border-radius: 12px; padding: 14px 18px; margin: 16px 0; font-size: 14.5px;
+      }
+      .note { background: #0f2340; border-left: 4px solid #38bdf8; }
+      .warn { background: #2a1e0c; border-left: 4px solid var(--amber); }
+      .card {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; padding: 18px 20px; margin: 14px 0;
+      }
+      code {
+        background: #14233c; color: #ffd58a; padding: 2px 6px; border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px;
+      }
+      pre {
+        margin: 12px 0; background: #080f1c; border: 1px solid #1d3150;
+        border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+      }
+      pre code { background: transparent; padding: 0; color: #dfe9ff; font-size: 13px; line-height: 1.55; }
+      a { color: #7fb0ff; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      ul, ol { margin-top: 8px; padding-left: 24px; }
+      li { margin-bottom: 6px; }
+      table {
+        width: 100%; border-collapse: collapse; margin: 14px 0;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 10px; overflow: hidden;
+      }
+      th, td { padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+      th { background: #14233c; color: #ffffff; font-weight: 700; }
+      .toc ol { columns: 2; }
+      @media (max-width: 720px) { .toc ol { columns: 1; } }
+      .toc a { color: #d6e4ff; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin: 18px 0 26px; }
+      .shot { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .shot img { display: block; width: 100%; height: auto; }
+      .shot .cap { padding: 12px 15px 15px; }
+      .shot .cap strong { display: block; color: #fff; font-size: 15px; margin-bottom: 3px; }
+      .shot .cap span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+      .raw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin: 16px 0 26px; }
+      .raw-grid figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; }
+      .raw-grid img { width: 100%; max-width: 190px; border-radius: 10px; border: 1px solid #26395a; }
+      .raw-grid figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+      .footer { margin-top: 50px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 13.5px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <h1>CountLens | Flutter Object Counting App</h1>
+        <p class="muted" style="margin-top: 4px; font-size: 16px;">
+          Complete Buyer Documentation, Setup Guide, Customization Reference &amp; FAQ
+        </p>
+        <div style="margin: 12px 0 16px;">
+          <span class="badge badge-accent">Flutter 3.41+ / Dart &gt;=3.11.4 &lt;4.0.0</span>
+          <span class="badge">Android API 24–36</span>
+          <span class="badge">iOS 13.0+</span>
+          <span class="badge">Web (Android / iOS / Browser)</span>
+          <span class="badge">Offline Smart Count</span>
+          <span class="badge">Optional AI Vision · Gemini</span>
+          <span class="badge">No Paywall · No Ads</span>
+        </div>
+        <p class="muted" style="margin: 0; font-size: 13.5px;">
+          Package: <code>countlens</code> &middot; Android applicationId / iOS bundle ID:
+          <code>com.countlens.app</code> &middot; Version: <strong>1.0.0+1</strong> &middot;
+          Item title: <strong>CountLens | Flutter Object Counting App</strong>
+        </p>
+      </div>
+
+      <h2>Table of Contents</h2>
+      <div class="card toc">
+        <ol>
+          <li><a href="#overview">Overview &amp; Architecture</a></li>
+          <li><a href="#walkthrough">Buyer-Facing Feature Walkthrough</a></li>
+          <li><a href="#screens">Key App Screens (Annotated Screenshots)</a></li>
+          <li><a href="#requirements">Technical Requirements</a></li>
+          <li><a href="#demo">Demo Instructions &amp; Testing</a></li>
+          <li><a href="#installation">Getting Started &amp; Running the App</a></li>
+          <li><a href="#build">Building Android, iOS &amp; Web</a></li>
+          <li><a href="#engines">Counting Engines &amp; Optional Gemini Setup</a></li>
+          <li><a href="#native">Native Platform Setup &amp; Platform Channels</a></li>
+          <li><a href="#customization">Customization Guide (Before / After Code)</a></li>
+          <li><a href="#licensing">Asset Sources &amp; Licensing</a></li>
+          <li><a href="#store">Store Publishing, Costs &amp; AdMob Disclaimer</a></li>
+          <li><a href="#troubleshooting">Troubleshooting &amp; FAQ</a></li>
+          <li><a href="#ai">AI Disclosure</a></li>
+          <li><a href="#contents">Package Contents &amp; Changelog</a></li>
+          <li><a href="#support">Customer Support</a></li>
+        </ol>
+      </div>
+
+      <!-- 1 -->
+      <h2 id="overview">1) Overview &amp; Architecture</h2>
+      <p>
+        <strong>CountLens</strong> is a complete Flutter application for counting objects in photos
+        and live camera frames. It ships with <strong>38 tuned counting presets across 7 categories</strong>
+        (Construction, Everyday, Food &amp; Produce, Industrial, Medical, Nature and Anything), a
+        one-screen camera workflow, live counting on the viewfinder, auto flash in low light, built-in
+        scan guidance, editable numbered markers, notes with automatic metre totals, local history and
+        annotated PNG report sharing. It runs on <strong>Android, iOS and Web</strong> from one codebase.
+      </p>
+      <ul>
+        <li><strong>No paywall, no subscriptions, no ads, no sign-up:</strong> every feature is unlocked at launch.</li>
+        <li><strong>Smart Count (default, on-device):</strong> pure Dart image processing — gradient Hough circles for round objects (pipe ends, coins, bottle caps, tires) and Otsu threshold + distance-transform peaks for scattered blobs, with automatic fallback. Works offline and never uploads photos.</li>
+        <li><strong>AI Vision · Gemini (optional):</strong> bring your own Google AI Studio API key (stored only on the device). Best for mixed or unusual items. Automatically falls back to Smart Count when the key is missing or a request fails.</li>
+        <li><strong>Live count:</strong> while framing, small camera frames are analysed about once per second with the on-device Smart Count engine and drawn as numbered markers + a running total over the live preview. Toggle ON/OFF with the pill on the viewfinder; the shutter still takes a full-resolution photo for the final editable count.</li>
+        <li><strong>Auto flash:</strong> the flash button cycles Auto → On → Off. In Auto, frame luminance is measured on each live tick and the phone torch switches on automatically when the scene is dark. Web browsers do not expose a torch.</li>
+        <li><strong>Local only:</strong> settings, favourites, recents, saved history and any Gemini key are stored on the device (<code>shared_preferences</code>; images via <code>path_provider</code> on mobile and browser local storage on web). No Firebase or backend server is used.</li>
+      </ul>
+
+      <h3>Project Structure</h3>
+      <pre><code>countlens/
+├── lib/
+│   ├── main.dart                     # Entry point, providers (Settings + History)
+│   ├── app.dart                      # MaterialApp, theme modes, onboarding gate
+│   ├── models/
+│   │   ├── count_model.dart          # CountModel, CountingStrategy, ArtStyle
+│   │   ├── count_record.dart         # Saved history record + notes fields
+│   │   └── detection.dart            # Marker coordinates, radius, manual flag
+│   ├── data/
+│   │   └── model_catalog.dart        # 38 tuned models across 7 categories
+│   ├── screens/
+│   │   ├── onboarding_screen.dart    # 3-page first-run tour (replayable)
+│   │   ├── root_shell.dart           # Bottom navigation: Home, quick scan, History
+│   │   ├── home_screen.dart          # Dashboard, categories, model cards, tips card
+│   │   ├── model_picker.dart         # Bottom-sheet model picker
+│   │   ├── model_manager_screen.dart # Full-screen searchable model library
+│   │   ├── camera_screen.dart        # Single-screen live camera, live count, result, notes
+│   │   ├── result_screen.dart        # Saved-result viewer with same edit/save/share panel
+│   │   ├── history_screen.dart       # Searchable saved counts list
+│   │   └── settings_screen.dart      # Theme, engine, Gemini key, haptics, data, about
+│   ├── services/
+│   │   ├── local_counting_engine.dart   # Smart Count (Hough circles + blob peaks)
+│   │   ├── gemini_counting_engine.dart  # Optional AI Vision via Gemini REST API
+│   │   ├── counting_service.dart        # Engine selection, crop, mask, fallback
+│   │   ├── image_utils.dart             # Decode/rotate/crop, prepareImage, luminance, report renderer
+│   │   ├── settings_controller.dart     # Persisted settings (ChangeNotifier)
+│   │   ├── history_controller.dart      # Saved records + image store
+│   │   ├── image_store.dart / _io / _web / _stub.dart  # Platform storage
+│   ├── theme/app_theme.dart          # AppPalette colors, typography, component themes
+│   └── widgets/
+│       ├── ui_kit.dart               # Buttons, chips, cards, page top bars
+│       ├── brand_logo.dart           # BrandMark + wordmark
+│       ├── model_art.dart            # Generated model artwork (fallback art)
+│       ├── model_browser.dart        # Search + category filter + model rows
+│       ├── marker_painter.dart       # Numbered pin painter
+│       ├── count_result_ui.dart      # Total panel, Notes sheet, summary
+│       └── scan_tips.dart            # Tips card, ticker and full Scan tips sheet
+├── assets/
+│   ├── branding/app_icon.png         # App icon source (1024×1024)
+│   ├── models/*.jpg                  # 38 model cover photos (Pexels License)
+│   └── fonts/                        # Plus Jakarta Sans, Space Grotesk (SIL OFL 1.1)
+├── android/                          # Native Android project (compileSdk 36, targetSdk 36, minSdk 24)
+├── ios/                              # Native iOS project (iOS 13.0+, DEVELOPMENT_TEAM = "")
+├── web/                              # Web shell (index.html, manifest.json, icons, favicon)
+├── test/                             # Unit + widget tests and 3 sample fixtures
+├── documentation/                    # This offline documentation + screenshots
+├── pubspec.yaml / pubspec.lock       # Dependencies, assets, fonts, launcher icon config
+├── README.md
+├── Changelog.html
+└── LICENSES.md</code></pre>
+
+      <!-- 2 -->
+      <h2 id="walkthrough">2) Buyer-Facing Feature Walkthrough</h2>
+      <p>
+        This section explains every screen and interactive control from the end-user's perspective —
+        exactly what happens when each button, field or toggle is used.
+      </p>
+
+      <h3>2.1 First-Run Onboarding</h3>
+      <ul>
+        <li><strong>Brand header &amp; Skip:</strong> the CountLens mark and wordmark sit top-left; <strong>Skip</strong> (top-right) jumps straight to Home. On the third page the Skip label hides and the main button becomes <strong>Get started</strong>.</li>
+        <li><strong>Three pages:</strong> (1) "One shot. Every count." with an animated scan preview and instant markers; (2) "A model for every job." showing 38 models in 7 categories plus AI Vision; (3) "Review. Note. Save. Share." showing saved reports, notes and sharing.</li>
+        <li><strong>Progress dots + Continue:</strong> the elongated dot shows the current page; <strong>Continue</strong> advances through the tour. After finishing, the app remembers it and opens Home on future launches. You can replay the tour any time from <strong>Settings → Replay intro</strong>.</li>
+      </ul>
+
+      <h3>2.2 Home Dashboard</h3>
+      <ul>
+        <li><strong>Search models (magnifier icon):</strong> opens the full-screen <em>Model Library</em> with live search and category filters.</li>
+        <li><strong>Settings (sliders icon):</strong> opens Settings for themes, counting engines, Gemini key, haptics, history cleanup and app info.</li>
+        <li><strong>Hero banner / Start counting:</strong> opens the searchable model picker bottom sheet and, once a model is chosen, launches the camera for that preset immediately. The model featured on the hero card (Steel Pipes by default) reflects an available preset.</li>
+        <li><strong>"For a perfect count" card:</strong> opens the full <em>Scan tips for a perfect count</em> sheet. Subtitle reminds users: <em>Plain background · even light · no overlaps</em>.</li>
+        <li><strong>Continue counting (when available):</strong> shows recently used models as horizontal cards for one-tap access.</li>
+        <li><strong>Browse models / category rows:</strong> all 7 categories with model counts and horizontally scrolling photo cards. Tap a card's camera badge or the card itself to open the camera with that model; <strong>See all →</strong> opens that category in the full library.</li>
+        <li><strong>Bottom navigation bar:</strong> Home tab, a prominent centre camera button (opens the picker to start a count), and the History tab (shows a badge with the number of saved counts).</li>
+      </ul>
+
+      <h3>2.3 Model Picker Sheet &amp; Full Model Library</h3>
+      <ul>
+        <li><strong>Search field:</strong> type a model name, category or tagline (for example "coins", "pipes", "pills") — the list filters instantly. A clear × appears when text is entered.</li>
+        <li><strong>Category chips:</strong> All, Construction, Everyday, Food &amp; Produce, Industrial, Medical, Nature, Anything — horizontally scrollable.</li>
+        <li><strong>Model cards:</strong> show the model cover photo, name, category and tagline. Tap a card to select that model and open the camera.</li>
+        <li><strong>Star icon:</strong> toggles a favourite so the model is pinned at the top of the list for one-tap access later.</li>
+        <li><strong>Close:</strong> the × button or swiping down dismisses the sheet without changing anything.</li>
+      </ul>
+
+      <h3>2.4 Live Camera Screen (Single-Screen Workflow)</h3>
+      <ul>
+        <li><strong>Close (×) top-left:</strong> closes the camera and returns to the previous screen (keeps the selected model as your recent model).</li>
+        <li><strong>Model &amp; engine switcher (top centre pill):</strong> shows the current model name (e.g. "Coins") and the active engine ("Smart Count" or "AI Vision"). Tap it to change model or engine without leaving the camera.</li>
+        <li><strong>Flash / Auto flash button (top-right):</strong> cycles <strong>Auto → On → Off</strong>. In Auto mode the app measures scene brightness continuously and switches the torch on automatically when the scene is dark — an amber <em>"Auto flash · low light"</em> chip appears on the viewfinder. On web, browsers do not expose a torch, so the button simply cycles the preference.</li>
+        <li><strong>Viewfinder frame:</strong> live camera preview with corner framing guides and a grid hint.</li>
+        <li><strong>Live count status chip (top-left of frame):</strong> green dot + <em>"Live · 45 counted"</em> while live counting is running; it updates each tick.</li>
+        <li><strong>Live numbered markers:</strong> numbered amber pins are drawn over each detected item directly on the live preview, matching the running total.</li>
+        <li><strong>Engine badge (bottom-left of frame):</strong> shows the active engine on the viewfinder (e.g. "Smart Count" with a bolt icon).</li>
+        <li><strong>Live count ON / OFF pill (bottom-right of frame):</strong> toggles live counting. Off gives a clean viewfinder; the shutter still captures a full-resolution photo and counts it.</li>
+        <li><strong>Gallery import (left of shutter):</strong> opens the system photo picker/gallery so you can count an existing photo instead of the camera.</li>
+        <li><strong>Shutter (large centre circle):</strong> stops the live loop, waits for any in-flight live pass, captures a full-resolution photo and counts it in place with a short scan sweep ("Opening photo…").</li>
+        <li><strong>Rotating tip ticker (bottom pill):</strong> cycles guidance such as <em>"Plain, contrasting background counts best"</em>, <em>"Even light helps · auto flash in the dark"</em>, <em>"Spread items apart — no overlaps"</em>, <em>"Fill the frame · hold steady"</em>. Tap the pill (info icon) to open the full <strong>Scan tips</strong> sheet.</li>
+        <li><strong>Permission / error help:</strong> if camera permission is denied or the browser is on plain HTTP without a secure context, the screen explains the reason and offers <em>Choose photo</em> and <em>Retry camera</em> actions.</li>
+      </ul>
+
+      <h3>2.5 Result &amp; Marker Editing (same camera screen)</h3>
+      <ul>
+        <li><strong>Back arrow (top-left):</strong> returns to the live viewfinder with the same model, restarting live count.</li>
+        <li><strong>Title &amp; subtitle:</strong> model name (e.g. "Coins") and engine label ("Smart Count · tap markers to edit").</li>
+        <li><strong>Reset button (top-right circular arrow):</strong> restores the automatic AI markers after manual edits.</li>
+        <li><strong>Edit hint bar:</strong> "Tap photo to add · tap a marker to remove" with an × to dismiss the hint.</li>
+        <li><strong>Counted photo &amp; numbered pins:</strong> tap empty space on the photo to add a manual marker at that spot; tap an existing marker to remove it; pinch to zoom up to 5× and drag to inspect; the markers stay aligned while zooming.</li>
+        <li><strong>Total count panel:</strong> large total number of markers plus two chips — <strong>AI</strong> (automatic markers) and <strong>Manual</strong> (markers you added). Removing an AI marker adjusts the counts accordingly.</li>
+        <li><strong>Notes button:</strong> opens the Count notes bottom sheet (see 2.6). Button highlights when notes/length are attached.</li>
+        <li><strong>Retake button:</strong> returns to the live camera to capture again (or choose another photo).</li>
+        <li><strong>Share button:</strong> renders a clean, full-resolution annotated PNG report (photo + numbered markers + total + notes + metre summary) and opens the system share sheet (or browser download/share on web).</li>
+        <li><strong>Save button:</strong> stores the count, annotated report, notes and metadata in local History; shows a "Saved to History · 45 items" snackbar. After saving, the button becomes <strong>Update</strong> (or <strong>Saved</strong> when nothing changed).</li>
+      </ul>
+
+      <h3>2.6 Count Notes &amp; Metre Totals Sheet</h3>
+      <ul>
+        <li><strong>Single length (optional, metres):</strong> enter the length of one item (e.g. <code>3</code>). The summary card immediately calculates <em>count × length = total metres</em> (e.g. "45 × 3 m = 135 m").</li>
+        <li><strong>Company / batch / location:</strong> free text to label the job, site or batch (e.g. "North Yard · Batch A-1042").</li>
+        <li><strong>Custom note:</strong> multi-line field for spec, grade, inspector or anything useful.</li>
+        <li><strong>Live summary card:</strong> shows the computed metre total (or prompts to add a length) and states that this summary is printed on saved and shared reports.</li>
+        <li><strong>Clear / Apply notes:</strong> Clear resets the three fields; Apply notes saves them onto the current count (and refreshes the result panel).</li>
+      </ul>
+
+      <h3>2.7 History Tab</h3>
+      <ul>
+        <li><strong>Header:</strong> "History" with a summary such as "1 saved count · 45 items in total".</li>
+        <li><strong>Search bar:</strong> search saved records by model name, notes, company/batch or location text.</li>
+        <li><strong>Saved record cards:</strong> annotated thumbnail with a total-count badge, model name, saved date/time, engine chip (e.g. "Smart Count") and optional manual-count badge / notes preview.</li>
+        <li><strong>⋯ More actions menu:</strong> <em>Open</em> (view the saved report), <em>Share report</em> (export the saved annotated PNG again) or <em>Delete</em> (with confirmation dialog).</li>
+        <li><strong>Empty state:</strong> friendly illustration with a <em>Start your first count</em> button that opens the model picker.</li>
+        <li><strong>Stored locally:</strong> report images are saved on the device; nothing is uploaded to a server.</li>
+      </ul>
+
+      <h3>2.8 Settings</h3>
+      <ul>
+        <li><strong>Appearance — System / Light / Dark:</strong> applies immediately across the whole app and is persisted.</li>
+        <li><strong>Counting engine — Smart Count (On-device):</strong> default; fast, private, offline circle &amp; blob detection. Tap to select it.</li>
+        <li><strong>Counting engine — AI Vision · Gemini (Any object):</strong> optional; sends the cropped photo to Google Gemini for mixed or unusual objects. If selected without a key, an info banner explains that Smart Count will be used until a key is added.</li>
+        <li><strong>Gemini API key field:</strong> paste a key from <code>aistudio.google.com/apikey</code> (masked with an eye toggle) and tap <strong>Save key</strong>. The key is stored only on this device and sent directly to Google when AI Vision runs.</li>
+        <li><strong>Haptic feedback:</strong> toggle the light tap when adding, removing or saving markers (mobile devices).</li>
+        <li><strong>Clear saved history:</strong> shows how many saved counts are stored; tap to confirm and clear all saved records and report images.</li>
+        <li><strong>Replay intro:</strong> re-opens the 3-page onboarding tour.</li>
+        <li><strong>About row:</strong> "CountLens · Version 1.0.0 · 38 models · 7 categories" with a "No paywall" badge.</li>
+      </ul>
+
+      <!-- 3 -->
+      <h2 id="screens">3) Key App Screens (Annotated Screenshots)</h2>
+      <p>
+        The eight 1400×900 annotated slides below (also in <code>documentation/screenshots/</code>)
+        use numbered callouts that match the orange numbers on each phone, plus bottom feature cards
+        explaining each control in plain English. Every screenshot shows the app in active use.
+      </p>
+      <div class="grid">
+        <div class="shot"><img src="screenshots/01-onboarding.png" alt="Onboarding tour" /><div class="cap"><strong>01 · Onboarding Tour</strong><span>Three-page welcome tour with Skip, animated product preview, on-device engine card and Continue/Get started. Replayable from Settings.</span></div></div>
+        <div class="shot"><img src="screenshots/02-home-dashboard.png" alt="Home dashboard" /><div class="cap"><strong>02 · Home Dashboard</strong><span>Search 38 models, Settings, Start counting hero CTA, "For a perfect count" tips card, tuned model cards and bottom navigation.</span></div></div>
+        <div class="shot"><img src="screenshots/03-model-library.png" alt="Model library picker" /><div class="cap"><strong>03 · Searchable Model Library</strong><span>Bottom-sheet picker with instant search, category chips, tuned model cards with favourite stars and one tap to the live camera.</span></div></div>
+        <div class="shot"><img src="screenshots/04-live-camera-count.png" alt="Live camera with live count" /><div class="cap"><strong>04 · Live Camera with Live Count</strong><span>Model/engine switcher, Auto→On→Off flash, "Live · 45 counted" status, numbered live markers, Live count ON/OFF, shutter, gallery import and rotating tips.</span></div></div>
+        <div class="shot"><img src="screenshots/05-result-edit-save.png" alt="Result and marker editing" /><div class="cap"><strong>05 · Instant Result &amp; Marker Editing</strong><span>Editable numbered markers, zoomable photo, AI vs manual counts, Notes/Retake/Share actions and Save to History.</span></div></div>
+        <div class="shot"><img src="screenshots/06-count-notes.png" alt="Count notes sheet" /><div class="cap"><strong>06 · Count Notes &amp; Metre Totals</strong><span>Optional single length for automatic total metres, company/batch/location, custom note, live summary preview, Clear/Apply notes.</span></div></div>
+        <div class="shot"><img src="screenshots/07-history-reports.png" alt="History screen" /><div class="cap"><strong>07 · Saved Counts &amp; Reports</strong><span>Stored totals summary, search, annotated thumbnail with count badge, model/date/engine details and Open / Share report / Delete menu.</span></div></div>
+        <div class="shot"><img src="screenshots/08-settings-engines.png" alt="Settings and engines" /><div class="cap"><strong>08 · Settings &amp; Counting Engines</strong><span>System/Light/Dark appearance, Smart Count on-device default, optional AI Vision · Gemini, Gemini key + Save key, haptic feedback toggle.</span></div></div>
+      </div>
+
+      <h4>Additional Screen States (raw captures)</h4>
+      <div class="raw-grid">
+        <figure><img src="screenshots/raw/onboarding-models.png" alt="Onboarding models page" /><figcaption>Onboarding page 2 — 38 models</figcaption></figure>
+        <figure><img src="screenshots/raw/onboarding-review.png" alt="Onboarding save page" /><figcaption>Onboarding page 3 — review &amp; share</figcaption></figure>
+        <figure><img src="screenshots/raw/scan-tips-sheet.png" alt="Scan tips sheet" /><figcaption>Scan tips for a perfect count</figcaption></figure>
+        <figure><img src="screenshots/raw/model-library-all.png" alt="Full model picker" /><figcaption>Model picker — all presets</figcaption></figure>
+        <figure><img src="screenshots/raw/live-camera.png" alt="Live camera" /><figcaption>Live camera with live markers</figcaption></figure>
+        <figure><img src="screenshots/raw/result-saved.png" alt="Result saved to history" /><figcaption>Saved to History confirmation</figcaption></figure>
+        <figure><img src="screenshots/raw/settings-detail.png" alt="Settings lower section" /><figcaption>Settings — key, haptics, about</figcaption></figure>
+      </div>
+
+      <!-- 4 -->
+      <h2 id="requirements">4) Technical Requirements</h2>
+      <p>All values below are verified directly from the project files:</p>
+      <table>
+        <thead><tr><th>Environment / Tool</th><th>Verified Project Setting</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Flutter SDK</strong></td><td>Flutter 3.41.0 or higher (tested &amp; verified on Flutter 3.41.6 stable). Dart SDK constraint <code>&gt;=3.11.4 &lt;4.0.0</code> in <code>pubspec.yaml</code>, matched by <code>pubspec.lock</code> (<code>dart: "&gt;=3.11.4 &lt;4.0.0"</code>, <code>flutter: "&gt;=3.41.0"</code>).</td></tr>
+          <tr><td><strong>Android Studio</strong></td><td>Current stable Android Studio with Flutter &amp; Dart plugins; Android SDK Platform 36; JDK 17 (source/target compatibility 17). Gradle wrapper 8.14 and AGP 8.11.1 are included.</td></tr>
+          <tr><td><strong>Android Minimum SDK</strong></td><td>API 24 (Android 7.0 Nougat) — explicitly declared <code>minSdk = 24</code> in <code>android/app/build.gradle.kts</code>.</td></tr>
+          <tr><td><strong>Android Compile &amp; Target SDK</strong></td><td>API 36 — explicitly declared <code>compileSdk = 36</code> and <code>targetSdk = 36</code> in <code>android/app/build.gradle.kts</code>. No <code>flutter.compileSdkVersion</code> placeholders.</td></tr>
+          <tr><td><strong>Xcode (iOS)</strong></td><td>Xcode 15.0 or newer on macOS (Sonoma / Sequoia or later); CocoaPods installed. <code>ios/Podfile</code> declares <code>platform :ios, '13.0'</code>.</td></tr>
+          <tr><td><strong>iOS Deployment Target</strong></td><td>iOS 13.0 or higher (<code>IPHONEOS_DEPLOYMENT_TARGET = 13.0</code> in <code>ios/Runner.xcodeproj/project.pbxproj</code>).</td></tr>
+          <tr><td><strong>Apple Development Team</strong></td><td>Not hardcoded — <code>DEVELOPMENT_TEAM = "";</code> in every build configuration. Select your own Team in Xcode → Runner → Signing &amp; Capabilities.</td></tr>
+          <tr><td><strong>Web Browser</strong></td><td>Modern Chrome, Edge, Safari or Firefox. Live camera requires a secure context (<code>https://</code> or <code>http://localhost</code>). Torch is not exposed on web.</td></tr>
+          <tr><td><strong>Hardware</strong></td><td>Physical Android/iOS device with camera recommended for live counting and Auto flash. Gallery import works on all devices; the web build works on desktop and mobile browsers.</td></tr>
+          <tr><td><strong>Optional AI Vision</strong></td><td>Google AI Studio Gemini API key — only required if you switch the engine to AI Vision · Gemini. Smart Count is offline and needs no key.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 5 -->
+      <h2 id="demo">5) Demo Instructions &amp; Testing</h2>
+      <div class="card">
+        <h3>Live Demo Testing</h3>
+        <p>
+          <a href="https://github.com/umerwaqas92/countlens/releases/latest/download/CountLens.apk" target="_blank" rel="noopener" style="display:inline-block; background:#2f6bff; color:#fff; font-weight:bold; padding:10px 18px; border-radius:10px; margin-right:8px;">Download Android Demo APK (59 MB)</a>
+          <a href="https://umerwaqas92.github.io/countlens/" target="_blank" rel="noopener" style="display:inline-block; background:#0f2340; border:1px solid #2d446b; color:#dce7ff; font-weight:bold; padding:10px 18px; border-radius:10px;">Open Live Web Preview (HTTPS)</a>
+        </p>
+        <h4>Demo Login Credentials:</h4>
+        <ul>
+          <li><strong>Email:</strong> <code>demo@countlens.app</code></li>
+          <li><strong>Password:</strong> <code>DemoPassword123!</code></li>
+        </ul>
+        <p>
+          <em>Note: CountLens is a standalone utility with no account system and no sign-in screen.
+          <strong>Instant Guest Access</strong> is enabled by default at launch — every feature is
+          usable immediately without registration. The preview credentials above are provided for
+          demo test records only and are not required.</em>
+        </p>
+        <p>
+          <strong>Testing Steps:</strong> Install the APK on an Android 7.0+ phone (or open the HTTPS
+          web preview). Allow camera access when prompted. Open a preset such as <strong>Coins</strong>
+          or <strong>Steel Pipes</strong> from Home, watch <em>Live · 45 counted</em> markers over the
+          viewfinder, toggle <strong>Live count ON/OFF</strong>, tap the shutter, edit markers (tap
+          photo to add, tap marker to remove), open <strong>Notes</strong>, <strong>Save</strong> to
+          History, then open <strong>History</strong> to search and re-share the report. Visit
+          <strong>Settings</strong> to switch themes, test Smart Count vs AI Vision, paste your own
+          Gemini key or replay the intro.
+        </p>
+        <p class="muted" style="font-size:13px;">
+          The demo APK and web preview are built from this exact source package. The web preview
+          requires HTTPS for the browser camera; on any device you can still use <em>Gallery import</em>.
+        </p>
+      </div>
+
+      <!-- 6 -->
+      <h2 id="installation">6) Getting Started &amp; Running the App</h2>
+      <ol>
+        <li>Unzip <code>countlens_flutter.zip</code> and open the <code>countlens/</code> folder in Android Studio, VS Code or any Flutter IDE.</li>
+        <li>Make sure Flutter 3.41.0+ is installed and on your PATH: <code>flutter --version</code>.</li>
+        <li>Inside <code>countlens/</code>, install dependencies:
+          <pre><code>flutter pub get</code></pre>
+        </li>
+        <li>Connect a physical Android/iOS device (or start an emulator/simulator) and confirm it is listed:
+          <pre><code>flutter devices</code></pre>
+        </li>
+        <li>Run the app:
+          <pre><code>flutter run</code></pre>
+        </li>
+        <li>Run the included tests and analyzer (both should be clean):
+          <pre><code>flutter analyze
+flutter test</code></pre>
+        </li>
+      </ol>
+      <div class="note">
+        Android permissions (<code>CAMERA</code>, <code>INTERNET</code>) and iOS usage descriptions
+        (camera and photo library) are already configured in the native projects. No other setup is
+        required to run the default Smart Count experience.
+      </div>
+
+      <!-- 7 -->
+      <h2 id="build">7) Building Android, iOS &amp; Web</h2>
+
+      <h3>A) Android Release APK &amp; App Bundle</h3>
+      <pre><code># Release APK (debug-signed so it installs out of the box)
+flutter build apk --release
+
+# Google Play App Bundle
+flutter build appbundle --release</code></pre>
+      <p>
+        The output APK is written to <code>build/app/outputs/flutter-apk/app-release.apk</code> and the
+        App Bundle to <code>build/app/outputs/bundle/release/app-release.aab</code>. By default
+        <code>android/app/build.gradle.kts</code> uses the debug signing config so release builds work
+        immediately. Before publishing to Google Play, create your own upload keystore (never commit it
+        — <code>key.properties</code>, <code>*.jks</code> and <code>*.keystore</code> are already
+        ignored) and configure release signing:
+      </p>
+      <pre><code>// android/app/build.gradle.kts — add inside the android { } block
+signingConfigs {
+    create("release") {
+        keyAlias = "upload"
+        keyPassword = "YOUR_KEY_PASSWORD"
+        storeFile = file("../keystore/upload-keystore.jks")
+        storePassword = "YOUR_STORE_PASSWORD"
+    }
+}
+buildTypes {
+    release {
+        signingConfig = signingConfigs.getByName("release")
+    }
+}</code></pre>
+
+      <h3>B) iOS Release Build (macOS Required)</h3>
+      <ol>
+        <li>Run <code>flutter pub get</code> once in the project root to generate <code>ios/Flutter/Generated.xcconfig</code>.</li>
+        <li>Open <code>ios/Runner.xcworkspace</code> in Xcode (always the workspace, not the project file).</li>
+        <li>Select the <strong>Runner</strong> target → <strong>Signing &amp; Capabilities</strong> → choose your own <strong>Team</strong> and update the bundle identifier (default <code>com.countlens.app</code>) if needed. No team ID is hardcoded in the project.</li>
+        <li>Build from Flutter:
+          <pre><code>flutter build ios --release
+flutter build ipa --release   # optional archive/export for App Store Connect</code></pre>
+        </li>
+      </ol>
+
+      <h3>C) Web Build</h3>
+      <pre><code># Standard root-hosted build
+flutter build web --release
+
+# Build for a sub-path such as GitHub Pages (e.g. /countlens/)
+flutter build web --release --base-href /countlens/</code></pre>
+      <div class="note">
+        Browsers only allow <code>getUserMedia</code> in a secure context — serve the web build over
+        HTTPS (or open it on <code>http://localhost</code>). On plain HTTP the app explains the
+        limitation and offers gallery import.
+      </div>
+
+      <!-- 8 -->
+      <h2 id="engines">8) Counting Engines &amp; Optional AI Vision (Gemini) Setup</h2>
+      <div class="card">
+        <h3>Smart Count — Default, On-Device, No Key Needed</h3>
+        <ul>
+          <li>Implemented in <code>lib/services/local_counting_engine.dart</code> in pure Dart (using the <code>image</code> package).</li>
+          <li><strong>Circles strategy:</strong> gradient Hough circle detection for round objects — pipe ends, coins, bottle caps, timber logs, tires, vials.</li>
+          <li><strong>Blobs strategy:</strong> Otsu thresholding + distance-transform peaks for scattered/irregular items — beans, eggs, screws, leaves, bricks, boxes.</li>
+          <li><strong>Auto strategy:</strong> runs both and keeps the stronger result. Works completely offline; photos never leave the device.</li>
+          <li>Live count always uses Smart Count on small camera frames for speed (about once per second).</li>
+        </ul>
+
+        <h3>AI Vision · Gemini — Optional, Bring Your Own Key</h3>
+        <ol>
+          <li>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">https://aistudio.google.com/apikey</a> and create a Google AI Studio API key (Google offers a free tier subject to quotas; paid usage tiers may apply under your Google account).</li>
+          <li>In the app open <strong>Settings → Gemini API key</strong>, paste the key (starts with <code>AIza…</code>) and tap <strong>Save key</strong>. The key is stored only on the device.</li>
+          <li>In <strong>Settings → Counting engine</strong>, select <strong>AI Vision · Gemini (Any object)</strong>.</li>
+          <li>Take or choose a photo. The cropped photo is sent directly to Google's Generative Language API (<code>generativelanguage.googleapis.com</code>) using the model list in <code>lib/services/gemini_counting_engine.dart</code> (default: <code>gemini-2.5-flash</code>, fallback <code>gemini-2.0-flash</code>). Markers are returned as normalised coordinates.</li>
+          <li>If the key is missing, invalid, quota-limited or offline, the app automatically falls back to Smart Count and shows a short message.</li>
+        </ol>
+        <div class="warn">
+          <strong>Buyer responsibility:</strong> No Gemini API key is bundled. You are solely responsible
+          for your own Google account, API key, usage limits, billing, key restrictions and compliance
+          with Google's API terms. CountLens' default Smart Count engine requires no external account.
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <h2 id="native">9) Native Platform Setup &amp; Platform Channels</h2>
+
+      <h3>Android Setup</h3>
+      <p><code>android/app/src/main/AndroidManifest.xml</code> declares only the permissions the app needs:</p>
+      <pre><code>&lt;uses-permission android:name="android.permission.CAMERA" /&gt;
+&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+&lt;uses-feature android:name="android.hardware.camera" android:required="false" /&gt;
+&lt;uses-feature android:name="android.hardware.camera.autofocus" android:required="false" /&gt;</code></pre>
+      <ul>
+        <li><strong>CAMERA:</strong> required for the live viewfinder and torch (runtime permission is requested by the <code>camera</code> plugin on first use).</li>
+        <li><strong>INTERNET:</strong> only used by the optional AI Vision · Gemini request and for fetching nothing else at runtime. The default Smart Count flow works fully offline.</li>
+        <li><strong>No storage permission needed:</strong> gallery import uses <code>image_picker</code> (system photo picker on modern Android), and saved reports use the app's private storage via <code>path_provider</code>.</li>
+        <li><strong>No foreground service / background audio:</strong> the camera only runs while the camera screen is visible; the torch is controlled through the <code>camera</code> plugin.</li>
+        <li><code>android:label="CountLens"</code> is set on the <code>&lt;application&gt;</code>; explicit SDK levels are in <code>android/app/build.gradle.kts</code> (<code>compileSdk = 36</code>, <code>minSdk = 24</code>, <code>targetSdk = 36</code>).</li>
+      </ul>
+
+      <h3>iOS Setup</h3>
+      <p><code>ios/Runner/Info.plist</code> includes:</p>
+      <pre><code>&lt;key&gt;NSCameraUsageDescription&lt;/key&gt;
+&lt;string&gt;CountLens uses the camera to photograph items you want to count.&lt;/string&gt;
+&lt;key&gt;NSPhotoLibraryUsageDescription&lt;/key&gt;
+&lt;string&gt;CountLens lets you choose an existing photo to count items in it.&lt;/string&gt;
+&lt;key&gt;CFBundleDisplayName&lt;/key&gt;
+&lt;string&gt;CountLens&lt;/string&gt;
+&lt;key&gt;CFBundleName&lt;/key&gt;
+&lt;string&gt;CountLens&lt;/string&gt;</code></pre>
+      <ul>
+        <li>No microphone permission is needed: the camera controller is created with <code>enableAudio: false</code> because CountLens only takes still photos.</li>
+        <li>No location, contacts, tracking or photo-library-add permissions are requested. Sharing/exporting uses the system share sheet via <code>share_plus</code>.</li>
+        <li>Deployment target iOS 13.0; <code>ios/Podfile</code> declares <code>platform :ios, '13.0'</code>. No Apple Development Team ID is hardcoded (<code>DEVELOPMENT_TEAM = "";</code>).</li>
+        <li>If a phone call, Siri or another app interrupts the camera session, return to the app and tap <em>Retry camera</em> if the preview does not resume; the plugin handles normal interruption/restart.</li>
+      </ul>
+
+      <h3>Web Setup</h3>
+      <ul>
+        <li>The camera uses the browser's <code>getUserMedia</code> via the <code>camera_web</code> plugin. It requires <strong>HTTPS</strong> or <strong>http://localhost</strong>.</li>
+        <li>The torch/flash button cycles the preference, but mobile/desktop browsers do not expose a camera torch — Auto flash has no hardware effect on web (documented in the app's tips).</li>
+        <li>Gallery import uses the browser file picker; saved history images are stored in browser local storage.</li>
+      </ul>
+
+      <h3>Flutter-to-Native Platform Channels API Reference</h3>
+      <p>
+        CountLens contains <strong>no custom native code and no custom MethodChannel or EventChannel
+        handlers</strong>. <code>MainActivity.kt</code> extends <code>FlutterActivity</code> only, and
+        <code>AppDelegate.swift</code> / <code>SceneDelegate.swift</code> simply register the
+        generated plugins. All native capabilities come from official federated Flutter plugins:
+      </p>
+      <table>
+        <thead><tr><th>Package (pubspec)</th><th>Android implementation</th><th>iOS implementation</th><th>Web implementation</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>camera ^0.12.0+2</code></td><td><code>camera_android_camerax</code></td><td><code>camera_avfoundation</code></td><td><code>camera_web</code></td><td>Live preview, still capture, torch/flash mode, camera discovery/flip</td></tr>
+          <tr><td><code>image_picker ^1.2.4</code></td><td><code>image_picker_android</code></td><td><code>image_picker_ios</code></td><td><code>image_picker_for_web</code></td><td>Gallery / camera-roll photo import</td></tr>
+          <tr><td><code>share_plus ^13.3.1</code></td><td><code>share_plus</code></td><td><code>share_plus</code></td><td><code>share_plus</code></td><td>System share sheet for annotated PNG reports</td></tr>
+          <tr><td><code>path_provider ^2.1.6</code></td><td><code>path_provider_android</code></td><td><code>path_provider_foundation</code></td><td>(not used)</td><td>App documents directory for saved report images</td></tr>
+          <tr><td><code>shared_preferences ^2.5.6</code></td><td><code>shared_preferences_android</code></td><td><code>shared_preferences_foundation</code></td><td><code>shared_preferences_web</code></td><td>Settings, engine choice, Gemini key, favourites, saved record metadata</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="font-size:13px;">
+        These plugins own their platform channel names and method contracts and are maintained by the
+        Flutter team / fluttercommunity.dev. CountLens calls them only through their public Dart APIs;
+        no channel names or native method signatures are re-implemented in this project. Because there
+        are no custom platform channels, no extra native bridge table is required for customization.
+      </p>
+
+      <!-- 10 -->
+      <h2 id="customization">10) Customization Guide (Before / After Code)</h2>
+
+      <h3>10.1 Change Brand Colors (Exact Hex Values)</h3>
+      <p>
+        All palette colors and gradients live in <code>lib/theme/app_theme.dart</code> inside
+        <code>class AppPalette</code>. For example, change the electric-blue brand to emerald green:
+      </p>
+      <h4>Before (<code>lib/theme/app_theme.dart</code>)</h4>
+      <pre><code>class AppPalette {
+  // Primary — clean electric blue instead of loud purple.
+  static const Color indigo = Color(0xFF2F6BFF);
+  static const Color blue = Color(0xFF1D4ED8);
+  static const Color azure = Color(0xFF0EA5E9);
+  ...
+  static const LinearGradient brandGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF2563EB), Color(0xFF3B82F6), Color(0xFF22C1F5)],
+  );
+
+  static const LinearGradient buttonGradient = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [Color(0xFF2563EB), Color(0xFF3B82F6)],
+  );
+}</code></pre>
+      <h4>After (emerald example)</h4>
+      <pre><code>class AppPalette {
+  // Primary — emerald brand.
+  static const Color indigo = Color(0xFF059669);
+  static const Color blue = Color(0xFF047857);
+  static const Color azure = Color(0xFF10B981);
+  ...
+  static const LinearGradient brandGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF059669), Color(0xFF10B981), Color(0xFF34D399)],
+  );
+
+  static const LinearGradient buttonGradient = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [Color(0xFF047857), Color(0xFF059669)],
+  );
+}</code></pre>
+      <p>
+        Also update <code>flutter_launcher_icons.theme_color</code> and
+        <code>background_color</code> in <code>pubspec.yaml</code> (currently
+        <code>"#2F6BFF"</code> / <code>"#0B1220"</code>) and <code>theme_color</code> /
+        <code>background_color</code> in <code>web/manifest.json</code> if you want the browser theme
+        and splash to match. Run <code>flutter pub get</code> / relaunch after editing.
+      </p>
+
+      <h3>10.2 Change the App Name</h3>
+      <table>
+        <thead><tr><th>Location</th><th>Before</th><th>After (example)</th></tr></thead>
+        <tbody>
+          <tr><td><code>lib/app.dart</code> → <code>MaterialApp(title: …)</code></td><td><code>'CountLens'</code></td><td><code>'YourBrand'</code></td></tr>
+          <tr><td><code>android/app/src/main/AndroidManifest.xml</code> → <code>android:label</code></td><td><code>"CountLens"</code></td><td><code>"YourBrand"</code></td></tr>
+          <tr><td><code>ios/Runner/Info.plist</code> → <code>CFBundleDisplayName</code>, <code>CFBundleName</code></td><td><code>CountLens</code></td><td><code>YourBrand</code></td></tr>
+          <tr><td><code>web/index.html</code> → <code>&lt;title&gt;</code>, <code>apple-mobile-web-app-title</code>, meta description</td><td><code>CountLens — Smart object counting</code></td><td><code>YourBrand — Smart object counting</code></td></tr>
+          <tr><td><code>web/manifest.json</code> → <code>name</code>, <code>short_name</code></td><td><code>"CountLens"</code></td><td><code>"YourBrand"</code></td></tr>
+          <tr><td><code>lib/screens/settings_screen.dart</code> (About row) &amp; <code>lib/widgets/brand_logo.dart</code></td><td>CountLens text/logo</td><td>Replace brand text/logo widget</td></tr>
+        </tbody>
+      </table>
+
+      <h3>10.3 Change Package Name / Application ID / Bundle ID</h3>
+      <ul>
+        <li><strong>Dart package name (optional):</strong> <code>pubspec.yaml</code> <code>name: countlens</code> → your package name; update imports in <code>test/*.dart</code> (<code>package:countlens/…</code>) and run <code>flutter pub get</code>. All <code>lib/</code> imports are relative, so no changes are needed there.</li>
+        <li><strong>Android:</strong> in <code>android/app/build.gradle.kts</code> change:
+          <pre><code>// Before
+namespace = "com.countlens.app"
+applicationId = "com.countlens.app"
+
+// After (example)
+namespace = "com.yourbrand.counter"
+applicationId = "com.yourbrand.counter"</code></pre>
+          Then move <code>android/app/src/main/kotlin/com/countlens/app/MainActivity.kt</code> to the matching folder (e.g. <code>com/yourbrand/counter/</code>) and change its first line to <code>package com.yourbrand.counter</code>.
+        </li>
+        <li><strong>iOS:</strong> in <code>ios/Runner.xcodeproj/project.pbxproj</code> replace all occurrences of <code>com.countlens.app</code> (and <code>com.countlens.app.RunnerTests</code>) with your bundle identifier, or change <strong>Product Bundle Identifier</strong> in Xcode.</li>
+      </ul>
+
+      <h3>10.4 Replace the App Icon (Android, iOS &amp; Web)</h3>
+      <ol>
+        <li>Create a square <strong>1024×1024 PNG</strong>. For iOS use an opaque image (no transparency).</li>
+        <li>Replace <code>assets/branding/app_icon.png</code> with your image.</li>
+        <li>The <code>flutter_launcher_icons</code> configuration is already in <code>pubspec.yaml</code> (<code>android: true</code>, <code>ios: true</code>, <code>remove_alpha_ios: true</code>, <code>web: true</code>). Regenerate all platform icons from the project root:
+          <pre><code>flutter pub get
+dart run flutter_launcher_icons</code></pre>
+        </li>
+        <li><strong>Manual workflows (if you prefer not to use the generator):</strong>
+          <ul>
+            <li><strong>Android:</strong> replace <code>android/app/src/main/res/mipmap-mdpi/ic_launcher.png</code> (48×48), <code>mipmap-hdpi</code> (72×72), <code>mipmap-xhdpi</code> (96×96), <code>mipmap-xxhdpi</code> (144×144) and <code>mipmap-xxxhdpi</code> (192×192).</li>
+            <li><strong>iOS:</strong> replace the PNGs in <code>ios/Runner/Assets.xcassets/AppIcon.appiconset/</code> matching the sizes listed in its <code>Contents.json</code> (including <code>Icon-App-1024x1024@1x.png</code>).</li>
+            <li><strong>Web:</strong> replace <code>web/favicon.png</code>, <code>web/icons/Icon-192.png</code>, <code>web/icons/Icon-512.png</code>, <code>web/icons/Icon-maskable-192.png</code> and <code>web/icons/Icon-maskable-512.png</code>.</li>
+          </ul>
+        </li>
+        <li>Optional: update the splash/launch background in <code>web/index.html</code>, <code>web/manifest.json</code> and Android <code>launch_background.xml</code>.</li>
+      </ol>
+
+      <h3>10.5 Add or Edit Counting Presets</h3>
+      <p>
+        Presets are entries in <code>lib/data/model_catalog.dart</code> (currently 38 models). Each entry
+        looks like this:
+      </p>
+      <pre><code>CountModel(
+  id: 'steel_pipes',
+  name: 'Steel Pipes',
+  category: 'Construction',
+  tagline: 'Pipe ends &amp; stacks',
+  strategy: CountingStrategy.circles,   // circles | blobs | auto
+  art: ArtStyle.rings,                  // fallback artwork style
+  colorA: Color(0xFF4776E6),
+  colorB: Color(0xFF1B2A4A),
+  icon: Icons.circle_outlined,
+  promptHint: 'steel pipes (count every visible pipe end / opening)',
+),</code></pre>
+      <ul>
+        <li><strong>Circle presets</strong> use <code>CountingStrategy.circles</code> for round ends (pipes, coins, caps, logs, tires, vials); <strong>scattered presets</strong> use <code>CountingStrategy.blobs</code>; <strong>Anything</strong> presets use <code>CountingStrategy.auto</code>.</li>
+        <li><strong>Cover photo:</strong> add a matching JPG/PNG to <code>assets/models/</code> (the folder is already registered in <code>pubspec.yaml</code>). The UI uses model photos by model <code>id</code>; update <code>lib/widgets/model_art.dart</code> if you add a new id, or reuse an existing cover photo. Credit new photos in <code>LICENSES.md</code>.</li>
+        <li><strong>AI prompt:</strong> <code>promptHint</code> is sent to Gemini only when AI Vision is selected.</li>
+        <li>Categories are the 7 strings used in <code>category</code>; adding a new category is automatic as long as you use a consistent name in the model entries.</li>
+      </ul>
+
+      <h3>10.6 Change the Gemini Model List</h3>
+      <pre><code>// lib/services/gemini_counting_engine.dart
+static const List&lt;String&gt; _models = [
+  'gemini-2.5-flash',
+  'gemini-2.0-flash',
+];</code></pre>
+      <p>
+        The first model is tried first; if the request fails for a model, the next one is attempted.
+        Keep the response JSON schema (<code>points[]</code> with <code>x</code>, <code>y</code>,
+        <code>r</code>) unchanged so marker rendering continues to work.
+      </p>
+
+      <h3>10.7 Camera &amp; Live Count Tuning</h3>
+      <ul>
+        <li>Live count runs inside <code>lib/screens/camera_screen.dart</code> (periodic small-frame capture using the on-device Smart Count engine). The live marker overlay scales normalised marker coordinates from the small frame onto the preview using <code>BoxFit.cover</code> math.</li>
+        <li>The live count interval, marker style and flash preference enum are all defined in the same file; the numbered marker painter lives in <code>lib/widgets/marker_painter.dart</code>.</li>
+        <li>Scan tips text lives in <code>lib/widgets/scan_tips.dart</code> (<code>kScanTips</code> list and <code>ScanTipsCard</code> / <code>ScanTipTicker</code> / <code>showScanTipsSheet</code>) so wording can be edited in one place.</li>
+      </ul>
+
+      <!-- 11 -->
+      <h2 id="licensing">11) Asset Sources &amp; Licensing</h2>
+      <div class="card">
+        <h3>Photos (<code>assets/models/*.jpg</code>)</h3>
+        <p>
+          All 38 model cover photos are royalty-free stock photos from
+          <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> used under the
+          <strong>Pexels License</strong> (free for commercial and non-commercial use, modification
+          allowed, no attribution required — credited as a courtesy). Full photo ID list per file is
+          in <code>LICENSES.md</code> (for example <code>steel_pipes.jpg</code> = Pexels 12951634,
+          <code>coins.jpg</code> = 9648243, <code>blueberries.jpg</code> = 19650387). Test fixtures in
+          <code>test/fixtures/</code> are cropped test copies derived from those same Pexels photos
+          under the same license.
+        </p>
+        <h3>Fonts (<code>assets/fonts/</code>)</h3>
+        <ul>
+          <li><strong>Plus Jakarta Sans</strong> (Tokotype) — SIL Open Font License 1.1.</li>
+          <li><strong>Space Grotesk</strong> (Florian Karsten) — SIL Open Font License 1.1.</li>
+        </ul>
+        <h3>Icons &amp; Branding</h3>
+        <ul>
+          <li>Material Icons — Apache License 2.0; Cupertino Icons — MIT (via <code>cupertino_icons</code>).</li>
+          <li>CountLens app icon, wordmark, model artwork painters and UI illustrations are original
+            artwork created for this app (copyright © 2026 Umer Waqas).</li>
+        </ul>
+        <h3>Dependencies</h3>
+        <p>All Flutter/Dart package licenses are listed in <code>LICENSES.md</code> (BSD-3-Clause / MIT).</p>
+      </div>
+
+      <!-- 12 -->
+      <h2 id="store">12) Store Publishing, Costs &amp; AdMob Disclaimer</h2>
+      <div class="warn">
+        <strong>Mandatory platform costs (not included in the item price):</strong>
+        <ul>
+          <li><strong>Google Play Console:</strong> $25 USD one-time registration fee (charged by Google) — required to publish the Android App Bundle on Google Play.</li>
+          <li><strong>Apple Developer Program:</strong> $99 USD annual membership fee (charged by Apple) — required to publish to the App Store / TestFlight.</li>
+        </ul>
+        These fees are independent of this purchase and are paid directly to Google and Apple.
+      </div>
+      <ul>
+        <li><strong>No in-app billing / paywall:</strong> CountLens has no paywall, subscription or in-app purchase SDK (no RevenueCat, StoreKit or Play Billing). There is nothing to integrate to unlock features — the entire app is already unlocked. If you later add paid features, that is your own integration.</li>
+        <li><strong>Optional Gemini API:</strong> Google AI Studio API keys are free to create; Google may apply free-tier quotas and optional paid usage tiers. You manage your own key, billing and usage limits.</li>
+        <li><strong>No AdMob or ads bundled:</strong> CountLens includes no Google AdMob, Unity Ads, AppLovin or other advertising SDK. If you choose to add AdMob (or any ad network), you are solely responsible for creating and maintaining your own AdMob account, generating your own live ad unit IDs, complying with AdMob publisher policies and consent requirements, and managing all associated ad costs or traffic. No sandbox or live ad IDs are bundled because no ad SDK is included.</li>
+        <li><strong>Store listing content:</strong> you are responsible for your own store listing text, screenshots, privacy policy URL and data-safety disclosures when publishing.</li>
+      </ul>
+
+      <!-- 13 -->
+      <h2 id="troubleshooting">13) Troubleshooting &amp; FAQ</h2>
+
+      <h3>Q: Camera preview is black, blank, or shows a permission message on Android.</h3>
+      <p>
+        CountLens requests the <code>CAMERA</code> permission the first time the camera screen opens.
+        If you previously denied it, open Android <em>Settings → Apps → CountLens → Permissions →
+        Camera</em> and allow it, then return and tap <strong>Retry camera</strong>. On emulators make
+        sure the virtual camera is enabled (or use <strong>Choose photo</strong> / gallery import).
+      </p>
+
+      <h3>Q: The live camera does not open in the web preview.</h3>
+      <p>
+        Browsers only expose <code>getUserMedia</code> on HTTPS or <code>http://localhost</code>. Use
+        the HTTPS preview link (e.g. GitHub Pages) or run on localhost; on a plain HTTP LAN address
+        the app shows an explanation and offers gallery import. Also check the browser's site
+        permissions (camera icon in the address bar) and close other apps that may be using the camera.
+      </p>
+
+      <h3>Q: On iOS the camera preview stops after a phone call, FaceTime or Siri.</h3>
+      <p>
+        iOS interrupts camera sessions for system audio/video. Return to CountLens; if the preview did
+        not resume automatically, tap <strong>Retry camera</strong> (or reopen the camera screen from
+        Home). Make sure Camera permission is enabled in iOS <em>Settings → CountLens</em>.
+      </p>
+
+      <h3>Q: Auto flash / torch is not turning on.</h3>
+      <p>
+        Torch hardware is only available on physical phones with a rear flash and is controlled by the
+        <code>camera</code> plugin. Web browsers do not expose a torch, so the button only cycles the
+        preference there. Make sure the flash button shows <strong>Auto</strong> (tap it to cycle
+        Auto → On → Off); in Auto mode the torch switches on when the scene is dark, shown by the
+        "Auto flash · low light" chip. Close other apps using the camera/torch and check that camera
+        permission is granted.
+      </p>
+
+      <h3>Q: Smart Count misses items, double-counts, or shows 0 items.</h3>
+      <ul>
+        <li>Use a <strong>plain, contrasting background</strong> (a white sheet for dark items or a dark table for light items).</li>
+        <li>Use <strong>even, soft light</strong> and avoid hard shadows/glare on shiny surfaces.</li>
+        <li><strong>Keep items separate</strong> — stacks and overlapping edges look like one shape to the counter.</li>
+        <li><strong>Fill the frame</strong> and hold the phone flat and steady 20–30 cm above the items.</li>
+        <li>Tap <strong>Notes</strong>-free editing controls: tap the photo to add missed markers, tap a marker to remove extras, or tap the reset button to restore the AI result.</li>
+        <li>For mixed or unusual objects, select <strong>Settings → AI Vision · Gemini</strong> and add your own API key.</li>
+      </ul>
+
+      <h3>Q: AI Vision says "Add a Gemini API key…" or always falls back to Smart Count.</h3>
+      <p>
+        Open <strong>Settings → Gemini API key</strong>, paste a valid key from
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>
+        and tap <strong>Save key</strong>, then select <strong>AI Vision · Gemini</strong> in Counting
+        engine. If the key is invalid, quota-limited (HTTP 429), your device is offline, or the API
+        request fails, CountLens automatically uses Smart Count and shows a short message. Check key
+        restrictions in Google AI Studio and your internet connection. Live count always uses Smart
+        Count (on-device) even when AI Vision is selected, so seeing "Smart Count" on the live
+        viewfinder is expected.
+      </p>
+
+      <h3>Q: Where are my saved counts and Gemini key stored? Do they sync between devices?</h3>
+      <p>
+        Everything is local to the device: saved counts and report images use app documents storage on
+        mobile (browser local storage on web), and settings/keys favourite ids use
+        <code>shared_preferences</code>. There is no cloud sync or backend; uninstalling the app or
+        clearing app data/browser storage removes them. Use <strong>Share</strong> to export a PNG
+        report before clearing data. You can clear saved history in <strong>Settings → Clear saved
+        history</strong>.
+      </p>
+
+      <h3>Q: Share / export does not open a share sheet.</h3>
+      <p>
+        On mobile, <code>share_plus</code> opens the Android/iOS share sheet for the generated
+        annotated PNG; make sure the device has a share target available. On web the file is offered
+        via the browser's download/share capability — if the browser blocks it, use Save to History
+        first and share from the History record's <em>⋯ → Share report</em> menu. On desktop browsers
+        without Web Share API support the PNG is downloaded instead.
+      </p>
+
+      <h3>Q: The result photo looks slightly soft inside the frame on the web build.</h3>
+      <p>
+        On some browsers CanvasKit can render a runtime-decoded preview slightly softer inside the
+        on-screen frame. The saved History record and the shared/exported annotated PNG are rendered at
+        full captured resolution (1280×720 or the camera photo size) and stay crisp. Use Chrome/Edge
+        for the best web preview experience.
+      </p>
+
+      <h3>Q: Build fails with a Dart SDK version error.</h3>
+      <p>
+        CountLens requires Flutter 3.41.0+ with Dart <code>&gt;=3.11.4 &lt;4.0.0</code> (matching
+        <code>pubspec.yaml</code> and <code>pubspec.lock</code>). Run <code>flutter upgrade</code> and
+        check <code>flutter --version</code>; then <code>flutter clean && flutter pub get</code>.
+      </p>
+
+      <h3>Q: Android build fails with SDK or Gradle/NDK errors.</h3>
+      <p>
+        Install Android SDK Platform 36 and use JDK 17 (<code>flutter config --jdk-dir</code> if
+        needed). The project sets <code>compileSdk = 36</code>, <code>targetSdk = 36</code>,
+        <code>minSdk = 24</code>. Run <code>flutter clean</code>, delete <code>android/.gradle</code> if
+        stale, then <code>flutter pub get</code> and rebuild. No NDK/CMake code is required by CountLens
+        itself; plugin requirements are resolved by the Flutter Gradle plugin.
+      </p>
+
+      <h3>Q: iOS build fails on signing or CocoaPods.</h3>
+      <p>
+        Run <code>flutter pub get</code> first so <code>ios/Flutter/Generated.xcconfig</code> exists,
+        then open <code>ios/Runner.xcworkspace</code>, choose your Team under Signing &amp; Capabilities
+        (no team ID is pre-filled), and run <code>pod install</code> inside <code>ios/</code> if
+        needed. Make sure Xcode 15+ and the iOS 13.0+ deployment target are selected.
+      </p>
+
+      <h3>Q: Can I use the app on a device without Google Play Services / offline?</h3>
+      <p>
+        Yes. Smart Count, live count, history, notes and sharing (system share sheet) work fully
+        offline. Only the optional AI Vision · Gemini feature requires internet access.
+      </p>
+
+      <!-- 14 -->
+      <h2 id="ai">14) AI Disclosure</h2>
+      <div class="note">
+        <p>
+          <strong>Development AI assistance:</strong> AI-assisted developer tools were used to support
+          code refactoring, documentation writing, preview-slide layout and project hygiene cleanup.
+          All application logic — Smart Count image analysis, live count loop, auto flash/torch
+          handling, marker editing, notes/metre totals, local history, export and native configuration
+          — was reviewed and verified on real builds with <code>flutter analyze</code> (0 issues),
+          <code>flutter test</code> (7/7 passing) and automated browser flows with a synthetic camera
+          feed.
+        </p>
+        <p>
+          <strong>Runtime AI features:</strong> the default Smart Count engine is deterministic
+          on-device image processing and does not use any generative AI service. The optional
+          <strong>AI Vision · Gemini</strong> feature sends a cropped photo to Google's Gemini API only
+          when the buyer explicitly enables it and supplies their own API key. No API key, quota or
+          subscription is included with this item; usage is governed by Google's terms and any
+          applicable Google billing.
+        </p>
+      </div>
+
+      <!-- 15 -->
+      <h2 id="contents">15) Package Contents &amp; Changelog</h2>
+      <p>When you unzip <code>countlens_flutter.zip</code> you get:</p>
+      <pre><code>countlens_flutter.zip
+├── countlens/          # Clean Flutter source project (lib, android, ios, web, assets, test, pubspec)
+├── documentation/      # This offline documentation
+│   ├── index.html
+│   └── screenshots/    # 8 annotated 1400×900 slides + raw screen states
+├── Changelog.html      # Version history
+└── LICENSES.md         # Dependency licenses, Pexels photo IDs, font licensing</code></pre>
+      <p>
+        Not included in the ZIP (excluded by the packaging script): <code>.git</code>,
+        <code>build/</code>, <code>.dart_tool/</code>, <code>.idea/</code>, <code>*.iml</code>,
+        <code>.flutter-plugins-dependencies</code>, <code>android/local.properties</code>,
+        <code>android/.gradle</code>, <code>android/.kotlin</code>, keystores,
+        <code>ios/Pods</code>, <code>ios/.symlinks</code>, <code>ios/Flutter/ephemeral</code>,
+        <code>Generated.xcconfig</code>, <code>flutter_export_environment.sh</code>,
+        <code>GeneratedPluginRegistrant.*</code>, <code>*.zip</code>, local HTTPS certs and personal
+        helper scripts. Empty directories are pruned recursively.
+      </p>
+      <h3>Version 1.0.0 (build 1) — 19 December 2026</h3>
+      <ul>
+        <li>Initial CodeCanyon release with 38 models across 7 categories, one-screen camera flow, live count overlay, auto flash in low light, built-in scan guidance tips, editable markers, count notes with automatic metre totals, local history, annotated PNG sharing, dark/light themes, onboarding tour, offline documentation and annotated preview slides.</li>
+      </ul>
+
+      <!-- 16 -->
+      <h2 id="support">16) Customer Support</h2>
+      <p>
+        For questions, setup help or support, contact: <a href="mailto:vovokhan@gmail.com">vovokhan@gmail.com</a>.
+      </p>
+
+      <div class="footer">
+        &copy; 2026 Umer Waqas. CountLens — Flutter Object Counting App. Built with Flutter 3.
+      </div>
+    </div>
+  </body>
+</html>

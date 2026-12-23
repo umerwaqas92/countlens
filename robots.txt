@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://umerwaqas92.github.io/countlens/sitemap.xml

@@ -62,18 +62,17 @@ header.site { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.9
 .grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px; margin-top:22px; }
 .post-card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 14px 34px rgba(15,30,70,.06); transition:transform .15s ease, box-shadow .15s ease; color:inherit; }
 .post-card:hover { transform:translateY(-3px); box-shadow:0 20px 44px rgba(15,30,70,.11); text-decoration:none; }
-.thumb { aspect-ratio:16/9; background:#eef3ff; overflow:hidden; border-bottom:1px solid var(--line); }
-.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-.thumb.contain { background:linear-gradient(135deg,#eaf1ff,#f7faff); }
-.thumb.contain img { object-fit:contain; padding:10px 0; }
+.thumb { aspect-ratio:16/9; background:linear-gradient(135deg,#eaf1ff,#f7faff); overflow:hidden; border-bottom:1px solid var(--line); }
+.thumb img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
 .post-card .body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:10px; flex:1; }
 .post-card h2, .post-card h3 { font-family:'SG', sans-serif; font-size:21px; line-height:1.25; letter-spacing:-.3px; margin:0; color:var(--ink); }
 .post-card p { margin:0; color:var(--text); font-size:15px; flex:1; }
 .meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; color:var(--muted); font-size:13px; font-weight:600; }
 .chip { display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; background:var(--soft); border:1px solid var(--line); color:#3c4c65; font-weight:700; font-size:12px; }
-.featured { display:grid; grid-template-columns:1.08fr 1fr; background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 20px 48px rgba(15,30,70,.09); color:inherit; }
+.featured { display:grid; grid-template-columns:1.05fr 1fr; background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 20px 48px rgba(15,30,70,.09); color:inherit; }
 .featured:hover { text-decoration:none; }
-.featured .thumb { aspect-ratio:auto; min-height:300px; border-bottom:0; border-right:1px solid var(--line); }
+.featured .thumb { aspect-ratio:auto; height:400px; min-height:0; border-bottom:0; border-right:1px solid var(--line); }
+.featured .thumb img { object-position:center; }
 .featured .body { padding:30px 32px; display:flex; flex-direction:column; gap:12px; justify-content:center; }
 .featured h2 { font-family:'SG', sans-serif; font-size:30px; line-height:1.15; letter-spacing:-.7px; margin:0; color:var(--ink); }
 .featured p { margin:0; color:var(--text); font-size:16px; }
@@ -137,7 +136,7 @@ footer.site a:hover { color:var(--blue-dark); }
   .navlinks { display:none; }
   .grid { grid-template-columns:1fr; }
   .featured { grid-template-columns:1fr; }
-  .featured .thumb { min-height:0; aspect-ratio:16/9; border-right:0; border-bottom:1px solid var(--line); }
+  .featured .thumb { height:auto; aspect-ratio:16/9; border-right:0; border-bottom:1px solid var(--line); }
   .featured h2 { font-size:25px; }
   .featured .body { padding:22px 22px 26px; }
 }
@@ -183,7 +182,7 @@ footer.site a:hover { color:var(--blue-dark); }
   <section class="blog-list">
     <div class="wrap">
       <a class="featured" href="https://umerwaqas92.github.io/countlens/blog/count-objects-in-a-photo-android/">
-        <div class="thumb contain"><img src="https://umerwaqas92.github.io/countlens/landing/assets/screens/03-model-library.jpg" alt="CountLens on Android showing numbered markers over coins and a running total in the live camera view" /></div>
+        <div class="thumb"><img src="https://umerwaqas92.github.io/countlens/landing/assets/screens/03-model-library.jpg" alt="CountLens on Android showing numbered markers over coins and a running total in the live camera view" /></div>
         <div class="body">
           <div class="meta"><span class="chip">Featured guide</span><span>Dec 23, 2026</span><span>·</span><span>7 min read</span></div>
           <h2>How to Count Objects in a Photo on Android (10-Second Guide)</h2>
@@ -223,7 +222,7 @@ footer.site a:hover { color:var(--blue-dark); }
   </div>
 </a>
 <a class="post-card" href="https://umerwaqas92.github.io/countlens/blog/count-coins-from-photo/">
-  <div class="thumb contain"><img src="https://umerwaqas92.github.io/countlens/landing/assets/screens/04-live-camera.jpg" alt="Saved CountLens result showing 45 numbered coins and the total" loading="lazy" decoding="async" /></div>
+  <div class="thumb"><img src="https://umerwaqas92.github.io/countlens/landing/assets/screens/04-live-camera.jpg" alt="Saved CountLens result showing 45 numbered coins and the total" loading="lazy" decoding="async" /></div>
   <div class="body">
     <div class="meta"><span>Dec 23, 2026</span><span>·</span><span>8 min read</span></div>
     <h3>How to Count Coins From a Photo Without a Coin Sorter</h3>

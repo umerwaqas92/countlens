@@ -56,7 +56,7 @@
     {"@type":"Question","name":"What is CountLens?","acceptedAnswer":{"@type":"Answer","text":"CountLens is a Flutter object counting app for Android, iOS and the web. It turns your camera into a live object counter, marks each item with a numbered pin and creates annotated reports."}},
     {"@type":"Question","name":"Does CountLens work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The default Smart Count engine runs entirely on-device without an API key, account or internet connection. Optional AI Vision with Gemini lets you add your own API key for unusual objects."}},
     {"@type":"Question","name":"Is there a paywall or subscription?","acceptedAnswer":{"@type":"Answer","text":"No. CountLens has no paywall, no subscription, no in-app purchase SDK and no ads. You buy the complete Flutter source code once for $18."}},
-    {"@type":"Question","name":"What is included in the download?","acceptedAnswer":{"@type":"Answer","text":"Complete Flutter source code for Android, iOS and Web, 38 model cover photos, bundled fonts, tests, offline HTML buyer documentation, eight annotated 1400x900 preview slides, a changelog and third-party licenses."}},
+    {"@type":"Question","name":"What is included in the download?","acceptedAnswer":{"@type":"Answer","text":"Complete Flutter source code for Android, iOS and Web, 38 model cover photos, bundled fonts, tests, offline HTML buyer documentation, eight annotated 1280x720 preview slides, a changelog and third-party licenses."}},
     {"@type":"Question","name":"Which platforms are supported?","acceptedAnswer":{"@type":"Answer","text":"Android 7.0+ (API 24+, compileSdk 36, targetSdk 36), iOS 13.0+ and modern web browsers from one Flutter codebase. Requires Flutter 3.41.0+ and Dart >=3.11.4 <4.0.0."}}
   ]
 }
@@ -139,7 +139,7 @@
   /* Screenshots */
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .shotcard { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 16px 36px rgba(15,30,70,.08); cursor: zoom-in; }
-  .shotcard img { width: 100%; height: auto; aspect-ratio: 14 / 9; object-fit: cover; }
+  .shotcard img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   .shotcard figcaption { padding: 11px 15px; font-size: 13.5px; font-weight: 700; color: #33435e; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .shotcard figcaption span { color: var(--blue-dark); font-weight: 800; font-size: 12px; white-space: nowrap; }
   dialog.lightbox { border: none; padding: 0; background: transparent; max-width: min(1200px, 94vw); max-height: 92vh; }
@@ -177,6 +177,14 @@
   details[open] summary::after { content: '–'; }
   details p { margin: 12px 0 0; color: var(--text); font-weight: 500; font-size: 14.8px; }
 
+  /* From the blog */
+  .blog-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .blog-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 34px rgba(15,30,70,.06); transition: transform .15s ease, box-shadow .15s ease; }
+  .blog-card:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(15,30,70,.11); }
+  .blog-card .tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #eef4ff; color: var(--blue-dark); font-size: 11.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+  .blog-card strong { font-family: 'SG', sans-serif; font-size: 19px; line-height: 1.25; letter-spacing: -.3px; color: var(--ink); }
+  .blog-card span:last-child { color: var(--text); font-size: 14.5px; font-weight: 500; }
+
   /* Final CTA + footer */
   .final { padding: 0 0 76px; }
   .final .box { position: relative; overflow: hidden; border-radius: 28px; padding: 48px 42px; text-align: center; background:
@@ -203,7 +211,7 @@
   @media (max-width: 640px) {
     section { padding: 56px 0; }
     .hero { padding: 44px 0 42px; }
-    .grid3, .shots { grid-template-columns: 1fr; }
+    .grid3, .shots, .blog-cards { grid-template-columns: 1fr; }
     .stats .wrap { gap: 10px 4px; padding: 18px 0; }
     .stat b { font-size: 24px; }
     .stat span { font-size: 9.5px; letter-spacing: .25px; line-height: 1.25; }
@@ -228,6 +236,7 @@
       <a href="#included">What's included</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="../blog/">Blog</a>
     </nav>
     <a class="btn btn-amber" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Get CountLens <span class="long">— $18</span></a>
   </div>
@@ -294,17 +303,17 @@
       <div class="section-head">
         <span class="eyebrow"><span class="dot"></span>See it in action</span>
         <h2 id="screenshots-title">Every screen, annotated</h2>
-        <p>Eight high-resolution 1400×900 slides walk through onboarding, the model library, live camera, result editing, notes, history and engines.</p>
+        <p>Eight high-resolution 1280×720 slides walk through onboarding, the model library, live camera, result editing, notes, history and engines.</p>
       </div>
       <div class="shots">
-        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/04-live-camera-count.jpg" alt="CountLens live camera counting steel pipes with numbered markers and live count overlay" width="1400" height="900" /><figcaption>Live camera with live count <span>01</span></figcaption></figure>
-        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/05-result-edit-save.jpg" alt="CountLens result screen with editable numbered markers, total count, notes and save buttons" width="1400" height="900" /><figcaption>Instant result &amp; marker editing <span>02</span></figcaption></figure>
-        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/03-model-library.jpg" alt="CountLens searchable model library with 38 counting presets and categories" width="1400" height="900" /><figcaption>Searchable model library <span>03</span></figcaption></figure>
-        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/02-home-dashboard.jpg" alt="CountLens home dashboard with model categories, start counting button and tips" width="1400" height="900" /><figcaption>Home dashboard &amp; guidance <span>04</span></figcaption></figure>
-        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/06-count-notes.jpg" alt="CountLens count notes sheet with single length, company batch and custom notes for metre totals" width="1400" height="900" /><figcaption>Count notes &amp; metre totals <span>05</span></figcaption></figure>
-        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/07-history-reports.jpg" alt="CountLens saved counts history with annotated thumbnails, search and report actions" width="1400" height="900" /><figcaption>Saved counts &amp; reports <span>06</span></figcaption></figure>
-        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/08-settings-engines.jpg" alt="CountLens settings with appearance themes, Smart Count and AI Vision Gemini engine options" width="1400" height="900" /><figcaption>Settings &amp; counting engines <span>07</span></figcaption></figure>
-        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/01-onboarding.jpg" alt="CountLens first-run onboarding tour introducing scanning, models and saving reports" width="1400" height="900" /><figcaption>First-run onboarding tour <span>08</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/04-live-camera-count.jpg" alt="CountLens live camera counting steel pipes with numbered markers and live count overlay" width="1280" height="720" /><figcaption>Live camera with live count <span>01</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/05-result-edit-save.jpg" alt="CountLens result screen with editable numbered markers, total count, notes and save buttons" width="1280" height="720" /><figcaption>Instant result &amp; marker editing <span>02</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/03-model-library.jpg" alt="CountLens searchable model library with 38 counting presets and categories" width="1280" height="720" /><figcaption>Searchable model library <span>03</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/02-home-dashboard.jpg" alt="CountLens home dashboard with model categories, start counting button and tips" width="1280" height="720" /><figcaption>Home dashboard &amp; guidance <span>04</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/06-count-notes.jpg" alt="CountLens count notes sheet with single length, company batch and custom notes for metre totals" width="1280" height="720" /><figcaption>Count notes &amp; metre totals <span>05</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/07-history-reports.jpg" alt="CountLens saved counts history with annotated thumbnails, search and report actions" width="1280" height="720" /><figcaption>Saved counts &amp; reports <span>06</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/08-settings-engines.jpg" alt="CountLens settings with appearance themes, Smart Count and AI Vision Gemini engine options" width="1280" height="720" /><figcaption>Settings &amp; counting engines <span>07</span></figcaption></figure>
+        <figure class="shotcard"><img loading="lazy" src="assets/screenshots/01-onboarding.jpg" alt="CountLens first-run onboarding tour introducing scanning, models and saving reports" width="1280" height="720" /><figcaption>First-run onboarding tour <span>08</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -324,7 +333,7 @@
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>38 tuned counting presets</strong> with 38 model cover photos and 7 categories</span></li>
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Two counting engines</strong> — offline Smart Count + optional AI Vision · Gemini</span></li>
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Offline HTML buyer documentation</strong> with setup, customization, licensing and FAQ</span></li>
-            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Eight annotated 1400×900 slides</strong>, <code>Changelog.html</code> and <code>LICENSES.md</code></span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Eight annotated 1280×720 slides</strong>, <code>Changelog.html</code> and <code>LICENSES.md</code></span></li>
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Unit &amp; widget tests</strong> — analyzed clean with Flutter 3.41.x</span></li>
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>All future 1.x fixes</strong> for this version, plus friendly email support</span></li>
           </ul>
@@ -365,7 +374,7 @@
         </details>
         <details>
           <summary>What can I count with it?</summary>
-          <p>Use the 38 built-in presets to count steel pipes, rebar, bricks, coins, blueberries, pills, vials, screws, tires, timber, inventory stock and more — or choose an “Anything” preset and add your own photo. It works as an inventory counter, stock-taking tool, construction takeoff helper, pipe counter or coin counter.</p>
+          <p>Use the 38 built-in presets to count steel pipes, rebar, bricks, coins, blueberries, pills, vials, screws, tires, timber, inventory stock and more — or use a Generic preset such as Custom Object and describe your item with optional AI Vision. It works as an inventory counter, stock-taking tool, construction takeoff helper, pipe counter or coin counter.</p>
         </details>
         <details>
           <summary>Does the object counter work offline?</summary>
@@ -381,9 +390,42 @@
         </details>
         <details>
           <summary>What is included in the download?</summary>
-          <p>The complete Flutter source code, 38 model cover photos, bundled Plus Jakarta Sans and Space Grotesk fonts, tests, offline HTML buyer documentation, eight annotated 1400×900 preview slides, Changelog.html and LICENSES.md.</p>
+          <p>The complete Flutter source code, 38 model cover photos, bundled Plus Jakarta Sans and Space Grotesk fonts, tests, offline HTML buyer documentation, eight annotated 1280×720 preview slides, Changelog.html and LICENSES.md.</p>
         </details>
       </div>
+    </div>
+  </section>
+
+  <section id="blog" aria-labelledby="blog-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span>From the blog</span>
+        <h2 id="blog-title">Guides for counting, building &amp; launching</h2>
+        <p>Practical camera counting how-tos, a look inside the Flutter source code and honest notes from selling CountLens on CodeCanyon.</p>
+      </div>
+      <div class="blog-cards">
+        <a class="blog-card" href="../blog/count-objects-in-a-photo-android/">
+          <span class="tag">How-to</span>
+          <strong>How to Count Objects in a Photo on Android (10-Second Guide)</strong>
+          <span>Pick a preset, count with your camera and fix any missed markers in a few taps.</span>
+        </a>
+        <a class="blog-card" href="../blog/why-chatgpt-miscounts-objects/">
+          <span class="tag">AI counting</span>
+          <strong>Why ChatGPT Miscounts Objects in Photos (and What to Use Instead)</strong>
+          <span>Why vision chatbots estimate, when that is fine, and how numbered markers keep counts honest.</span>
+        </a>
+        <a class="blog-card" href="../blog/flutter-object-counting-app-source-code/">
+          <span class="tag">Flutter</span>
+          <strong>Flutter Object Counting App Source Code: What's Inside CountLens</strong>
+          <span>The architecture, customization points, tests and license details before you buy.</span>
+        </a>
+        <a class="blog-card" href="../blog/sell-flutter-app-on-codecanyon/">
+          <span class="tag">CodeCanyon</span>
+          <strong>How to Sell a Flutter App on CodeCanyon: Approval, Pricing and Listing Lessons</strong>
+          <span>What reviewers check, how the $18 price was chosen, and what changed after approval.</span>
+        </a>
+      </div>
+      <p style="text-align:center;margin:28px 0 0"><a class="btn btn-ghost" href="../blog/">Browse all 10 articles →</a></p>
     </div>
   </section>
 
@@ -412,6 +454,7 @@
       <a href="https://github.com/umerwaqas92/countlens" target="_blank" rel="noopener">GitHub</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="../blog/">Blog</a>
       <a href="mailto:vovokhan@gmail.com">Support</a>
     </nav>
     <div class="pf-badge"><a href="https://productsfarm.com/product/countlens" target="_blank"><img src="https://productsfarm.com/api/badge/countlens" alt="CountLens on ProductsFarm" width="220" height="48" loading="lazy" /></a></div>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>CountLens Blog</title>
+    <link>https://umerwaqas92.github.io/countlens/blog/</link>
+    <atom:link href="https://umerwaqas92.github.io/countlens/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Guides on camera object counting, Flutter development and selling source code.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 23 Dec 2026 04:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How to Count Objects in a Photo on Android (10-Second Guide)</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/count-objects-in-a-photo-android/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/count-objects-in-a-photo-android/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>Count objects in a photo on Android in seconds with CountLens: live numbered markers, quick manual fixes and a shareable annotated count report, no sign-up.</description>
+    </item>
+    <item>
+      <title>Why ChatGPT Miscounts Objects in Photos (and What to Use Instead)</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/why-chatgpt-miscounts-objects/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/why-chatgpt-miscounts-objects/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>See why ChatGPT often miscounts objects in a photo, when a chatbot estimate is fine, and how editable numbered markers give you a count you can verify.</description>
+    </item>
+    <item>
+      <title>38 Things You Can Count With Your Camera: Coins, Pipes, Pills and More</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/things-you-can-count-with-your-camera/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/things-you-can-count-with-your-camera/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>Explore 38 things you can count with your camera and learn how to get a clearer count, correct missed items, and share a photo report from your phone.</description>
+    </item>
+    <item>
+      <title>I Built a Flutter Object Counting App With No Paywall, No Sign-Up and No Ads</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/countlens-flutter-object-counting-app/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/countlens-flutter-object-counting-app/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>CountLens is a Flutter object counting app that lets you count items with your camera, correct the results, and share a report without creating an account.</description>
+    </item>
+    <item>
+      <title>How to Count Coins From a Photo Without a Coin Sorter</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/count-coins-from-photo/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/count-coins-from-photo/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>Use your phone to count coins from photo scans, check each numbered marker, and save a shareable total without buying a sorter or counting by hand again.</description>
+    </item>
+    <item>
+      <title>Flutter Object Counting App Source Code: What's Inside CountLens</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/flutter-object-counting-app-source-code/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/flutter-object-counting-app-source-code/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>See what comes with the CountLens Flutter object counting app source code so you can plan your build, rebrand the app, and choose a license before buying.</description>
+    </item>
+    <item>
+      <title>How CountLens Counts Objects Without TensorFlow: Hough Circles, Otsu and Pure-Dart Vision</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>Learn how CountLens handles object counting without TensorFlow so you can build an offline Flutter counter with live camera feedback and editable markers.</description>
+    </item>
+    <item>
+      <title>How to Store a Gemini API Key Safely in Flutter (flutter_secure_storage)</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>Store a Gemini API key in Flutter safely with flutter_secure_storage: protect it from SharedPreferences, clean up old plaintext, and prove it with a test.</description>
+    </item>
+    <item>
+      <title>How to Sell a Flutter App on CodeCanyon: Approval, Pricing and Listing Lessons</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/sell-flutter-app-on-codecanyon/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/sell-flutter-app-on-codecanyon/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>Learn how to sell Flutter app on CodeCanyon, prepare your source code for review, choose a price, and build a listing that answers buyers' questions up front.</description>
+    </item>
+    <item>
+      <title>CodeCanyon Soft Rejection: What Reviewers Flagged and How CountLens Got Approved</title>
+      <link>https://umerwaqas92.github.io/countlens/blog/codecanyon-soft-rejection-fixes/</link>
+      <guid isPermaLink="true">https://umerwaqas92.github.io/countlens/blog/codecanyon-soft-rejection-fixes/</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 +0000</pubDate>
+      <dc:creator>Umer Waqas</dc:creator>
+      <description>Learn how I fixed five issues after a CodeCanyon soft rejection, verified my Flutter release package, and tracked the resubmission until CountLens was approved.</description>
+    </item>
+  </channel>
+</rss>

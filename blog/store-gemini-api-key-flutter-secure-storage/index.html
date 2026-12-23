@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How to Store a Gemini API Key Safely in Flutter (flutter_secure_storage)</title>
+<meta name="description" content="Store a Gemini API key in Flutter safely with flutter_secure_storage: protect it from SharedPreferences, clean up old plaintext, and prove it with a test." />
+<meta name="author" content="Umer Waqas" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/" />
+<link rel="icon" type="image/png" href="https://umerwaqas92.github.io/countlens/landing/assets/icon.png" />
+<link rel="apple-touch-icon" href="https://umerwaqas92.github.io/countlens/landing/assets/icon.png" />
+<link rel="alternate" type="application/rss+xml" title="CountLens Blog" href="https://umerwaqas92.github.io/countlens/blog/feed.xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CountLens Blog" />
+<meta property="og:title" content="How to Store a Gemini API Key Safely in Flutter (flutter_secure_storage)" />
+<meta property="og:description" content="Store a Gemini API key in Flutter safely with flutter_secure_storage: protect it from SharedPreferences, clean up old plaintext, and prove it with a test." />
+<meta property="og:url" content="https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/" />
+<meta property="og:image" content="https://umerwaqas92.github.io/countlens/blog/assets/api-key-security.png" />
+<meta property="og:image:alt" content="Diagram showing how CountLens stores the Gemini API key through SecureKeyStore using Android Keystore or iOS Keychain" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-23T09:00:00+05:00" />
+<meta property="article:modified_time" content="2026-12-23T09:00:00+05:00" />
+<meta property="article:author" content="Umer Waqas" />
+<meta property="article:section" content="CountLens Guides" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to Store a Gemini API Key Safely in Flutter (flutter_secure_storage)" />
+<meta name="twitter:description" content="Store a Gemini API key in Flutter safely with flutter_secure_storage: protect it from SharedPreferences, clean up old plaintext, and prove it with a test." />
+<meta name="twitter:image" content="https://umerwaqas92.github.io/countlens/blog/assets/api-key-security.png" />
+<meta property="article:tag" content="flutter" />
+<meta property="article:tag" content="dart" />
+<meta property="article:tag" content="security" />
+<meta property="article:tag" content="tutorial" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Store a Gemini API Key Safely in Flutter (flutter_secure_storage)", "description": "Store a Gemini API key in Flutter safely with flutter_secure_storage: protect it from SharedPreferences, clean up old plaintext, and prove it with a test.", "image": ["https://umerwaqas92.github.io/countlens/blog/assets/api-key-security.png"], "datePublished": "2026-12-23T09:00:00+05:00", "dateModified": "2026-12-23T09:00:00+05:00", "inLanguage": "en-US", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/"}, "url": "https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/", "wordCount": 1206, "keywords": ["store Gemini API key Flutter", "flutter_secure_storage example", "hide API key Flutter", "Android Keystore", "iOS Keychain"], "articleSection": "CountLens Guides", "author": {"@type": "Person", "name": "Umer Waqas", "url": "https://umerwaqas92.github.io/countlens/"}, "publisher": {"@type": "Organization", "name": "CountLens", "logo": {"@type": "ImageObject", "url": "https://umerwaqas92.github.io/countlens/landing/assets/icon.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CountLens", "item": "https://umerwaqas92.github.io/countlens/landing/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://umerwaqas92.github.io/countlens/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to Store a Gemini API Key Safely in Flutter (flutter_secure_storage)", "item": "https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I store an API key in SharedPreferences?", "acceptedAnswer": {"@type": "Answer", "text": "Use a credential store for API keys. SharedPreferences is suitable for settings such as whether the AI feature is enabled, since that flag can be read without exposing the user's credential."}}, {"@type": "Question", "name": "Is flutter_secure_storage safe on Android and iOS?", "acceptedAnswer": {"@type": "Answer", "text": "It's an appropriate way to store a Gemini API key in Flutter on Android and iOS. It uses platform protections for data at rest, but your app still handles the key in memory when it makes an authenticated request. Keep the value out of logs and crash reports."}}, {"@type": "Question", "name": "How do I hide a Gemini API key in a Flutter web app?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the app's credential on a server and send requests through an authenticated backend endpoint. A key that the browser can use directly is accessible to the client, even if you encrypt its stored copy."}}, {"@type": "Question", "name": "How do I delete a saved API key?", "acceptedAnswer": {"@type": "Answer", "text": "Call setGeminiKey('') and await it, then update the UI to show that the device has no saved key. To invalidate the credential itself, manage it in Google AI Studio. Try the live CountLens web demo or explore the CountLens product page. The full Flutter source code is $18 with a CodeCanyon Regular License or $18 as a one-time Gumroad purchase. Google AI Studio's free tier is subject to quotas, paid usage tiers may apply, and optional Gemini usage may cost extra beyond the CountLens purchase price. Gemini API pricing"}}]}</script>
+<style>
+@font-face { font-family: 'PJS'; src: url('https://umerwaqas92.github.io/countlens/landing/assets/fonts/PlusJakartaSans.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'SG'; src: url('https://umerwaqas92.github.io/countlens/landing/assets/fonts/SpaceGrotesk.ttf') format('truetype'); font-weight: 300 700; font-display: swap; }
+:root { --ink:#0b1220; --text:#3b4b64; --muted:#5f708a; --line:#dbe4f6; --blue:#2F6BFF; --blue-dark:#1d4ed8; --amber:#FFB020; --green:#0E9F6E; --bg:#ffffff; --soft:#f4f8ff; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; font-family:'PJS', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
+a { color:var(--blue-dark); text-decoration:none; }
+a:hover { text-decoration:underline; }
+img { max-width:100%; }
+.wrap { width:min(1120px, calc(100% - 40px)); margin:0 auto; }
+.narrow { width:min(780px, calc(100% - 40px)); margin:0 auto; }
+header.site { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.9); backdrop-filter:blur(14px); border-bottom:1px solid rgba(219,228,246,.8); }
+.nav { display:flex; align-items:center; justify-content:space-between; gap:18px; height:68px; }
+.brand { display:flex; align-items:center; gap:11px; font-family:'SG', sans-serif; font-weight:700; font-size:21px; letter-spacing:-.4px; color:var(--ink); }
+.brand:hover { text-decoration:none; }
+.brand img { width:38px; height:38px; border-radius:10px; box-shadow:0 7px 16px rgba(47,107,255,.25); }
+.navlinks { display:flex; align-items:center; gap:24px; font-weight:700; font-size:14px; color:#3c4c65; }
+.navlinks a { color:inherit; }
+.navlinks a:hover { color:var(--blue-dark); text-decoration:none; }
+.navlinks a[aria-current="page"] { color:var(--blue-dark); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 21px; border-radius:14px; font-weight:800; font-size:15px; line-height:1.1; border:1px solid transparent; transition:transform .15s ease; }
+.btn:hover { transform:translateY(-2px); text-decoration:none; }
+.btn-primary { color:#fff; background:linear-gradient(180deg,#3b82f6 0%,#1d4ed8 100%); box-shadow:0 12px 24px rgba(47,107,255,.30), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn-amber { color:#251302; background:linear-gradient(140deg,#FFD166,#FFA51F); box-shadow:0 12px 24px rgba(255,165,31,.28), inset 0 1px 0 rgba(255,255,255,.6); }
+.btn-ghost { color:var(--ink); background:#fff; border-color:var(--line); box-shadow:0 8px 18px rgba(15,30,70,.06); }
+.nav .btn { padding:11px 17px; font-size:14px; }
+
+/* Blog index */
+.blog-hero { padding:56px 0 30px; background:radial-gradient(46% 82% at 92% 8%, rgba(47,107,255,.16), rgba(47,107,255,0) 62%), radial-gradient(42% 66% at 0% 100%, rgba(255,176,32,.14), rgba(255,176,32,0) 62%), var(--soft); border-bottom:1px solid var(--line); }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px; background:linear-gradient(135deg,#3b82f6,#1d4ed8); color:#fff; font-weight:800; font-size:11.5px; letter-spacing:1.1px; text-transform:uppercase; box-shadow:0 8px 18px rgba(47,107,255,.25); }
+.blog-hero h1 { font-family:'SG', sans-serif; font-size:clamp(32px, 5vw, 48px); line-height:1.08; letter-spacing:-1.4px; margin:16px 0 12px; }
+.blog-hero p { max-width:720px; margin:0; color:var(--text); font-size:18px; }
+.blog-list { padding:36px 0 10px; }
+.grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px; margin-top:22px; }
+.post-card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 14px 34px rgba(15,30,70,.06); transition:transform .15s ease, box-shadow .15s ease; color:inherit; }
+.post-card:hover { transform:translateY(-3px); box-shadow:0 20px 44px rgba(15,30,70,.11); text-decoration:none; }
+.thumb { aspect-ratio:16/9; background:#eef3ff; overflow:hidden; border-bottom:1px solid var(--line); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb.contain { background:linear-gradient(135deg,#eaf1ff,#f7faff); }
+.thumb.contain img { object-fit:contain; padding:10px 0; }
+.post-card .body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.post-card h2, .post-card h3 { font-family:'SG', sans-serif; font-size:21px; line-height:1.25; letter-spacing:-.3px; margin:0; color:var(--ink); }
+.post-card p { margin:0; color:var(--text); font-size:15px; flex:1; }
+.meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; color:var(--muted); font-size:13px; font-weight:600; }
+.chip { display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; background:var(--soft); border:1px solid var(--line); color:#3c4c65; font-weight:700; font-size:12px; }
+.featured { display:grid; grid-template-columns:1.08fr 1fr; background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 20px 48px rgba(15,30,70,.09); color:inherit; }
+.featured:hover { text-decoration:none; }
+.featured .thumb { aspect-ratio:auto; min-height:300px; border-bottom:0; border-right:1px solid var(--line); }
+.featured .body { padding:30px 32px; display:flex; flex-direction:column; gap:12px; justify-content:center; }
+.featured h2 { font-family:'SG', sans-serif; font-size:30px; line-height:1.15; letter-spacing:-.7px; margin:0; color:var(--ink); }
+.featured p { margin:0; color:var(--text); font-size:16px; }
+.pill-row { display:flex; flex-wrap:wrap; gap:8px; }
+.section-title { font-family:'SG', sans-serif; font-size:24px; letter-spacing:-.4px; margin:40px 0 4px; }
+.sub { color:var(--muted); font-size:15px; margin:0; }
+
+/* Post page */
+.post-head { padding:34px 0 10px; background:linear-gradient(180deg, var(--soft), #fff); border-bottom:1px solid var(--line); }
+.crumbs { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:18px; }
+.crumbs a { color:var(--muted); }
+.crumbs span.sep { opacity:.5; }
+.post-head h1 { font-family:'SG', sans-serif; font-size:clamp(30px, 4.6vw, 44px); line-height:1.1; letter-spacing:-1.2px; margin:0 0 14px; }
+.dek { font-size:19px; color:var(--text); margin:0 0 20px; }
+.byline { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:16px 0 22px; color:var(--muted); font-size:14px; font-weight:600; }
+.avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#3b82f6,#1d4ed8); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+.byline strong { color:var(--ink); }
+.article-wrap { padding:26px 0 30px; }
+.prose { font-size:18px; line-height:1.78; color:#26354d; }
+.prose > *:first-child { margin-top:0; }
+.prose p { margin:0 0 20px; }
+.prose h2 { font-family:'SG', sans-serif; font-size:29px; line-height:1.2; letter-spacing:-.6px; color:var(--ink); margin:44px 0 14px; }
+.prose h3 { font-family:'SG', sans-serif; font-size:21px; line-height:1.3; letter-spacing:-.2px; color:var(--ink); margin:30px 0 10px; }
+.prose ul, .prose ol { margin:0 0 22px; padding-left:24px; }
+.prose li { margin:8px 0; }
+.prose li::marker { color:var(--blue); font-weight:700; }
+.prose strong { color:var(--ink); }
+.prose a { font-weight:700; text-decoration:underline; text-decoration-color:rgba(47,107,255,.35); text-underline-offset:3px; }
+.prose a:hover { text-decoration-color:var(--blue-dark); }
+.prose figure { margin:30px 0; padding:16px; border:1px solid var(--line); border-radius:20px; background:#fbfdff; box-shadow:0 16px 36px rgba(15,30,70,.07); }
+.prose figure img { display:block; max-width:100%; max-height:680px; width:auto; height:auto; margin:0 auto; border-radius:14px; }
+.prose figcaption { margin-top:12px; text-align:center; color:var(--muted); font-size:14px; font-weight:600; line-height:1.5; }
+.prose code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.88em; background:#eef3ff; color:#17347a; padding:2px 6px; border-radius:6px; }
+.prose pre { background:#0b1220; color:#e6edf7; border-radius:16px; padding:20px 22px; overflow-x:auto; margin:26px 0; font-size:14.5px; line-height:1.6; box-shadow:0 16px 34px rgba(11,18,32,.16); }
+.prose pre code { background:transparent; color:inherit; padding:0; font-size:inherit; }
+.table-wrap { overflow-x:auto; margin:26px 0; border:1px solid var(--line); border-radius:16px; background:#fff; }
+.prose table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.5; min-width:520px; }
+.prose th { text-align:left; background:var(--soft); color:var(--ink); font-weight:800; padding:12px 16px; border-bottom:1px solid var(--line); }
+.prose td { padding:12px 16px; border-bottom:1px solid #e9effb; vertical-align:top; }
+.prose tr:last-child td { border-bottom:0; }
+.prose blockquote { margin:24px 0; padding:4px 20px; border-left:4px solid var(--blue); color:var(--text); font-style:italic; }
+
+/* CTA + related */
+.cta-box { margin:38px 0 10px; padding:28px 30px; border-radius:22px; background:linear-gradient(135deg,#0b1220 0%,#15264a 100%); color:#dbe6ff; box-shadow:0 22px 50px rgba(11,18,32,.20); }
+.cta-box h2 { font-family:'SG', sans-serif; color:#fff; font-size:26px; letter-spacing:-.5px; margin:0 0 8px; }
+.cta-box p { margin:0 0 18px; font-size:15.5px; color:#c6d5f5; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; }
+.cta-box .btn-ghost { background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.22); box-shadow:none; }
+.cta-note { margin:16px 0 0; font-size:12.5px; color:#9fb2d9; }
+.related { margin:44px 0 10px; }
+.related h2 { font-family:'SG', sans-serif; font-size:24px; letter-spacing:-.4px; margin:0 0 6px; color:var(--ink); }
+.related .grid { margin-top:18px; }
+
+footer.site { margin-top:46px; padding:28px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px; font-weight:600; background:#fbfdff; }
+footer.site .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+footer.site nav { display:flex; flex-wrap:wrap; gap:18px; }
+footer.site a { color:var(--muted); }
+footer.site a:hover { color:var(--blue-dark); }
+
+@media (max-width: 860px) {
+  .navlinks { display:none; }
+  .grid { grid-template-columns:1fr; }
+  .featured { grid-template-columns:1fr; }
+  .featured .thumb { min-height:0; aspect-ratio:16/9; border-right:0; border-bottom:1px solid var(--line); }
+  .featured h2 { font-size:25px; }
+  .featured .body { padding:22px 22px 26px; }
+}
+@media (max-width: 640px) {
+  .nav .btn span.long { display:none; }
+  .post-head { padding-top:24px; }
+  .prose { font-size:17px; }
+  .prose h2 { font-size:25px; margin-top:36px; }
+  .cta-box { padding:22px 20px; }
+  .prose figure { padding:10px; }
+  .byline { padding-bottom:18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="https://umerwaqas92.github.io/countlens/landing/" aria-label="CountLens home">
+      <img src="https://umerwaqas92.github.io/countlens/landing/assets/icon.png" alt="CountLens app icon" width="38" height="38" />
+      <span>CountLens</span>
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="https://umerwaqas92.github.io/countlens/landing/">Home</a>
+      <a href="https://umerwaqas92.github.io/countlens/landing/#features">Features</a>
+      <a href="https://umerwaqas92.github.io/countlens/landing/#screenshots">Screenshots</a>
+      <a href="https://umerwaqas92.github.io/countlens/landing/#pricing">Pricing</a>
+      <a href="https://umerwaqas92.github.io/countlens/blog/" aria-current="page">Blog</a>
+      <a href="https://umerwaqas92.github.io/countlens/">Live demo</a>
+    </nav>
+    <a class="btn btn-amber" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Get CountLens <span class="long">— $18</span></a>
+  </div>
+</header>
+
+<main>
+  <article>
+    <header class="post-head">
+      <div class="narrow">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="https://umerwaqas92.github.io/countlens/blog/">Blog</a><span class="sep">/</span>
+          <a href="https://umerwaqas92.github.io/countlens/blog/#articles">Guides</a><span class="sep">/</span>
+          <span>store Gemini API key Flutter</span>
+        </nav>
+        <h1>How to Store a Gemini API Key Safely in Flutter (flutter_secure_storage)</h1>
+        <p class="dek">Store a Gemini API key in Flutter safely with flutter_secure_storage: protect it from SharedPreferences, clean up old plaintext, and prove it with a test.</p>
+      </div>
+      <div class="narrow">
+        <div class="byline">
+          <span class="avatar" aria-hidden="true">UW</span>
+          <span>By <strong>Umer Waqas</strong></span>
+          <span>·</span>
+          <time datetime="2026-12-23">December 23, 2026</time>
+          <span>·</span>
+          <span>7 min read</span>
+          <span class="chip">flutter</span><span class="chip">dart</span><span class="chip">security</span><span class="chip">tutorial</span>
+        </div>
+      </div>
+    </header>
+    <div class="article-wrap">
+      <div class="narrow">
+        <div class="prose">
+<p>Your Flutter app has an optional AI feature, and the user pastes their own Google AI Studio key into Settings. Saving it with SharedPreferences works in testing, but the key is sitting in plaintext. To store the Gemini API key safely in Flutter, use <code>flutter_secure_storage</code> and delete any old copy from preferences. CountLens uses that pattern for its optional AI Vision · Gemini engine.</p>
+<h2>Why SharedPreferences is the wrong place for an API key</h2>
+<p>SharedPreferences is designed for ordinary settings like a theme, an onboarding flag, or the selected counting engine. The legacy API uses app-private XML preferences on Android and user defaults backed by a preferences plist on iOS. App-private storage limits routine access from other apps. The preference values themselves are unencrypted and may be exposed through backups, debugging tools with access to app data, or a rooted or jailbroken device. Keep API keys and access tokens in a credential store.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Where to save it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theme, haptics, selected engine</td>
+<td>SharedPreferences</td>
+</tr>
+<tr>
+<td>User-provided Gemini API key</td>
+<td>SecureKeyStore</td>
+</tr>
+</tbody>
+</table></div>
+<figure>
+  <img src="https://umerwaqas92.github.io/countlens/blog/assets/api-key-security.png" alt="How to store a Gemini API key in Flutter through SecureKeyStore, Android Keystore, and iOS Keychain" loading="lazy" decoding="async" />
+  <figcaption>SecureKeyStore routes the credential to platform secure storage.</figcaption>
+</figure>
+
+<h2>Add flutter_secure_storage to your project</h2>
+<p>Run <code>flutter pub add flutter_secure_storage</code> from your project root. CountLens specifies <code>flutter_secure_storage: ^11.2.0</code> in its pubspec. On Android, the default options use Keystore-backed encrypted storage with AES-GCM for the stored data and RSA-OAEP to wrap the encryption key. On iOS, the plugin uses Keychain. If you instantiate the controller before <code>runApp</code>, initialize Flutter bindings first so the plugin can use its platform channels. <a href="https://pub.dev/packages/flutter_secure_storage">flutter_secure_storage package documentation</a></p>
+<h2>Step 1. Put secure storage behind a small interface</h2>
+<p>Put the three operations your controller needs in <code>lib/services/secure_key_store.dart</code>. The platform implementation forwards them to the plugin. The in-memory implementation gives tests a fresh store per test and exposes a read-only snapshot for assertions.</p>
+<pre><code class="language-dart">import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+abstract class SecureKeyStore {
+  Future&lt;String?&gt; read(String key);
+  Future&lt;void&gt; write(String key, String value);
+  Future&lt;void&gt; delete(String key);
+}
+
+class PlatformSecureKeyStore implements SecureKeyStore {
+  const PlatformSecureKeyStore();
+
+  static const FlutterSecureStorage _storage = FlutterSecureStorage(
+    aOptions: AndroidOptions(),
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.first_unlock_this_device,
+    ),
+  );
+
+  @override
+  Future&lt;String?&gt; read(String key) =&gt; _storage.read(key: key);
+
+  @override
+  Future&lt;void&gt; write(String key, String value) =&gt;
+      _storage.write(key: key, value: value);
+
+  @override
+  Future&lt;void&gt; delete(String key) =&gt; _storage.delete(key: key);
+}
+
+class InMemorySecureKeyStore implements SecureKeyStore {
+  final Map&lt;String, String&gt; _values = {};
+
+  @visibleForTesting
+  Map&lt;String, String&gt; get values =&gt; Map.unmodifiable(_values);
+
+  @override
+  Future&lt;String?&gt; read(String key) async =&gt; _values[key];
+
+  @override
+  Future&lt;void&gt; write(String key, String value) async {
+    _values[key] = value;
+  }
+
+  @override
+  Future&lt;void&gt; delete(String key) async {
+    _values.remove(key);
+  }
+}
+</code></pre>
+<h2>Step 2. Use it from your settings controller</h2>
+<p>The controller starts reading the key when it is created. Settings can listen for changes and use <code>hasGeminiKey</code> to show whether a credential is configured without displaying the value. Saving trims whitespace from the pasted text. A blank input deletes the entry, so the same method can handle both Save and Clear. Await the write or delete before showing a success message.</p>
+<p>Here is a shortened version of <code>lib/services/settings_controller.dart</code> for this tutorial. It omits unrelated settings and exposes <code>geminiKeyLoaded</code> so the test can await startup explicitly. The setter awaits that same future so a pending startup read cannot overwrite the key the user just entered.</p>
+<pre><code class="language-dart">import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'secure_key_store.dart';
+
+class SettingsController extends ChangeNotifier {
+  SettingsController(
+    this._prefs, {
+    SecureKeyStore secureStore = const PlatformSecureKeyStore(),
+  }) : _secureStore = secureStore {
+    geminiKeyLoaded = _loadGeminiKey();
+  }
+
+  static const _kGeminiKey = 'countlens.geminiKey';
+
+  final SharedPreferences _prefs;
+  final SecureKeyStore _secureStore;
+  late final Future&lt;void&gt; geminiKeyLoaded;
+  String _geminiKey = '';
+  bool _disposed = false;
+
+  String get geminiKey =&gt; _geminiKey;
+  bool get hasGeminiKey =&gt; _geminiKey.isNotEmpty;
+
+  Future&lt;void&gt; _loadGeminiKey() async {
+    try {
+      _geminiKey = (await _secureStore.read(_kGeminiKey))?.trim() ?? '';
+    } catch (_) {
+      // The optional feature can remain unconfigured.
+    }
+    try {
+      if (_prefs.getString(_kGeminiKey) != null) {
+        await _prefs.remove(_kGeminiKey);
+      }
+    } catch (_) {
+      // Best-effort cleanup of the old plaintext entry.
+    }
+    if (!_disposed) notifyListeners();
+  }
+
+  Future&lt;void&gt; setGeminiKey(String key) async {
+    await geminiKeyLoaded;
+    final trimmed = key.trim();
+    if (trimmed.isEmpty) {
+      await _secureStore.delete(_kGeminiKey);
+    } else {
+      await _secureStore.write(_kGeminiKey, trimmed);
+    }
+    _geminiKey = trimmed;
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}
+</code></pre>
+<h2>Step 3. Clean up any legacy plaintext copy</h2>
+<p>Older versions used the same key name in SharedPreferences. Adding a secure store only changes where subsequent writes go. An upgrading user could keep the original plaintext entry indefinitely unless the app removes it. In <code>_loadGeminiKey</code>, read the secure store first, then check preferences and remove the legacy entry inside its own try/catch. That lets cleanup proceed even if secure storage is temporarily unavailable.</p>
+<p>CountLens discards the old value. If a user has only the plaintext copy, they can paste their key again to set up the optional engine. Removing the entry clears the current preferences record. A backup made before the upgrade can still contain that credential.</p>
+<h2>Step 4. Prove it with a test</h2>
+<p>Start with empty mock preferences to verify that a fresh save writes only to the injected store. Then seed mock preferences with an old key and await startup to verify that the app removes it.</p>
+<pre><code class="language-dart">import 'package:countlens/services/secure_key_store.dart';
+import 'package:countlens/services/settings_controller.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const name = 'countlens.geminiKey';
+
+  test('saves and clears the key only in secure storage', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final secure = InMemorySecureKeyStore();
+    final controller = SettingsController(prefs, secureStore: secure);
+    addTearDown(controller.dispose);
+
+    await controller.setGeminiKey('AIza-test-key');
+    expect(prefs.getString(name), isNull);
+    expect(secure.values[name], 'AIza-test-key');
+    expect(controller.hasGeminiKey, isTrue);
+    await controller.setGeminiKey(' ');
+    expect(secure.values[name], isNull);
+    expect(controller.hasGeminiKey, isFalse);
+  });
+
+  test('deletes the legacy plaintext key on startup', () async {
+    SharedPreferences.setMockInitialValues({name: 'legacy-key'});
+    final prefs = await SharedPreferences.getInstance();
+    final secure = InMemorySecureKeyStore();
+    final controller = SettingsController(prefs, secureStore: secure);
+    addTearDown(controller.dispose);
+    await controller.geminiKeyLoaded;
+    expect(prefs.getString(name), isNull);
+    expect(secure.values[name], isNull);
+  });
+}
+</code></pre>
+<h2>Platform notes</h2>
+<ul>
+<li><strong>Android</strong> uses encrypted storage backed by Android Keystore. Review the plugin's backup configuration for your app so restored encrypted data does not depend on unavailable Keystore keys.</li>
+<li><strong>iOS</strong> uses Keychain with <code>first_unlock_this_device</code>. After a restart, the app can read the item once the user has unlocked the device for the first time. The item is tied to that device.</li>
+<li><strong>Web and desktop</strong> have different storage and access models. Keep long-lived keys out of production web clients and proxy calls through your server. Where direct calls are appropriate, use a restricted key and treat it as visible to the client. Keep your own key out of the app bundle. <a href="https://ai.google.dev/gemini-api/docs/api-key">Google's Gemini API key guidance</a></li>
+</ul>
+<h2>How CountLens uses this</h2>
+<p>CountLens defaults to Smart Count, which runs on-device without an API key. Buyers who want to use AI Vision · Gemini can create a key on the <a href="https://aistudio.google.com/apikey">Google AI Studio API key page</a> and paste it into Settings. CountLens stores it via <code>SecureKeyStore</code>. The saved key stays on the device and is sent to Google's Gemini API over HTTPS only when the optional engine runs.</p>
+<figure>
+  <img src="https://umerwaqas92.github.io/countlens/landing/assets/screenshots/08-settings-engines.jpg" alt="CountLens settings slide showing Smart Count and optional AI Vision with Gemini" loading="lazy" decoding="async" />
+  <figcaption>Settings offers Smart Count and optional AI Vision · Gemini.</figcaption>
+</figure>
+
+<p>The engine sends the cropped photo to <code>gemini-2.5-flash</code> and tries <code>gemini-2.0-flash</code> if the first model is unavailable. It requests strict JSON marker coordinates <code>(x, y, r)</code> at temperature 0, with up to 300 markers. When a key is missing or a request fails, CountLens falls back to on-device Smart Count.</p>
+<p>See <a href="https://umerwaqas92.github.io/countlens/blog/flutter-object-counting-app-source-code/">what's inside the CountLens source code</a>, <a href="https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/">how Smart Count works without TensorFlow</a>, and <a href="https://umerwaqas92.github.io/countlens/blog/countlens-flutter-object-counting-app/">why CountLens has no paywall, sign-up or ads</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I store an API key in SharedPreferences?</h3>
+<p>Use a credential store for API keys. SharedPreferences is suitable for settings such as whether the AI feature is enabled, since that flag can be read without exposing the user's credential.</p>
+<h3>Is flutter_secure_storage safe on Android and iOS?</h3>
+<p>It's an appropriate way to store a Gemini API key in Flutter on Android and iOS. It uses platform protections for data at rest, but your app still handles the key in memory when it makes an authenticated request. Keep the value out of logs and crash reports.</p>
+<h3>How do I hide a Gemini API key in a Flutter web app?</h3>
+<p>Keep the app's credential on a server and send requests through an authenticated backend endpoint. A key that the browser can use directly is accessible to the client, even if you encrypt its stored copy.</p>
+<h3>How do I delete a saved API key?</h3>
+<p>Call <code>setGeminiKey('')</code> and await it, then update the UI to show that the device has no saved key. To invalidate the credential itself, manage it in Google AI Studio.</p>
+<p>Try the <a href="https://umerwaqas92.github.io/countlens/">live CountLens web demo</a> or explore the <a href="https://umerwaqas92.github.io/countlens/landing/">CountLens product page</a>. The full Flutter source code is $18 with a <a href="https://codecanyon.net/item/countlens-flutter-ai-object-counting-app/66494292">CodeCanyon Regular License</a> or $18 as a <a href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app">one-time Gumroad purchase</a>.</p>
+<p>Google AI Studio's free tier is subject to quotas, paid usage tiers may apply, and optional Gemini usage may cost extra beyond the CountLens purchase price. <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing</a></p>
+        </div>
+        
+<section class="cta-box" aria-label="Try CountLens">
+  <h2>Count anything in one shot</h2>
+  <p>Try a live count in your browser for free, or get the complete Flutter source code (Android, iOS &amp; Web), buyer docs and annotated slides for $18 one-time.</p>
+  <div class="cta-row">
+    <a class="btn btn-amber" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Buy source code — $18</a>
+    <a class="btn btn-ghost" href="https://umerwaqas92.github.io/countlens/" target="_blank" rel="noopener">Try the live web demo →</a>
+    <a class="btn btn-ghost" href="https://github.com/umerwaqas92/countlens/releases/latest/download/CountLens.apk" target="_blank" rel="noopener">Download Android APK</a>
+  </div>
+  <p class="cta-note">Also on <a href="https://codecanyon.net/item/countlens-flutter-ai-object-counting-app/66494292" target="_blank" rel="noopener" style="color:#dbe6ff;text-decoration:underline">CodeCanyon</a> (Regular License $18) · No paywall, no ads, no sign-up · Optional Gemini AI usage may add costs beyond the purchase price.</p>
+</section>
+        
+<section class="related" aria-label="Related articles">
+  <h2>Keep reading</h2>
+  <div class="grid">
+    
+<a class="post-card" href="https://umerwaqas92.github.io/countlens/blog/flutter-object-counting-app-source-code/">
+  <div class="thumb"><img src="https://umerwaqas92.github.io/countlens/landing/assets/screenshots/02-home-dashboard.jpg" alt="CountLens codebase map showing Flutter screens, controllers, services, models, and data" loading="lazy" decoding="async" /></div>
+  <div class="body">
+    <div class="meta"><span>Dec 23, 2026</span><span>·</span><span>8 min read</span></div>
+    <h3>Flutter Object Counting App Source Code: What&#x27;s Inside CountLens</h3>
+    <p>See what comes with the CountLens Flutter object counting app source code so you can plan your build, rebrand the app, and choose a license before buying.</p>
+    <div class="pill-row"><span class="chip">flutter</span><span class="chip">dart</span><span class="chip">android</span></div>
+  </div>
+</a>
+<a class="post-card" href="https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/">
+  <div class="thumb"><img src="https://umerwaqas92.github.io/countlens/blog/assets/smart-count-pipeline.png" alt="CountLens diagram showing the Hough circle and Otsu distance-peak pipelines and the optional Gemini path" loading="lazy" decoding="async" /></div>
+  <div class="body">
+    <div class="meta"><span>Dec 23, 2026</span><span>·</span><span>8 min read</span></div>
+    <h3>How CountLens Counts Objects Without TensorFlow: Hough Circles, Otsu and Pure-Dart Vision</h3>
+    <p>Learn how CountLens handles object counting without TensorFlow so you can build an offline Flutter counter with live camera feedback and editable markers.</p>
+    <div class="pill-row"><span class="chip">flutter</span><span class="chip">dart</span><span class="chip">ai</span></div>
+  </div>
+</a>
+<a class="post-card" href="https://umerwaqas92.github.io/countlens/blog/codecanyon-soft-rejection-fixes/">
+  <div class="thumb"><img src="https://umerwaqas92.github.io/countlens/blog/assets/codecanyon-approval-timeline.png" alt="CountLens review timeline from the first submission through soft rejection, December 21 resubmission, and December 23 approval" loading="lazy" decoding="async" /></div>
+  <div class="body">
+    <div class="meta"><span>Dec 23, 2026</span><span>·</span><span>8 min read</span></div>
+    <h3>CodeCanyon Soft Rejection: What Reviewers Flagged and How CountLens Got Approved</h3>
+    <p>Learn how I fixed five issues after a CodeCanyon soft rejection, verified my Flutter release package, and tracked the resubmission until CountLens was approved.</p>
+    <div class="pill-row"><span class="chip">showdev</span><span class="chip">flutter</span><span class="chip">webdev</span></div>
+  </div>
+</a>
+  </div>
+</section>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 CountLens · Built with Flutter for Android, iOS &amp; Web</span>
+    <nav aria-label="Footer links">
+      <a href="https://umerwaqas92.github.io/countlens/landing/">CountLens home</a>
+      <a href="https://umerwaqas92.github.io/countlens/blog/">Blog</a>
+      <a href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://codecanyon.net/item/countlens-flutter-ai-object-counting-app/66494292" target="_blank" rel="noopener">CodeCanyon</a>
+      <a href="https://umerwaqas92.github.io/countlens/" target="_blank" rel="noopener">Web demo</a>
+      <a href="https://github.com/umerwaqas92/countlens/releases/latest/download/CountLens.apk" target="_blank" rel="noopener">Android APK</a>
+      <a href="mailto:vovokhan@gmail.com">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

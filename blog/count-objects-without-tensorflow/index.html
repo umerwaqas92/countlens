@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How CountLens Counts Objects Without TensorFlow: Hough Circles, Otsu and Pure-Dart Vision</title>
+<meta name="description" content="Learn how CountLens handles object counting without TensorFlow so you can build an offline Flutter counter with live camera feedback and editable markers." />
+<meta name="author" content="Umer Waqas" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/" />
+<link rel="icon" type="image/png" href="https://umerwaqas92.github.io/countlens/landing/assets/icon.png" />
+<link rel="apple-touch-icon" href="https://umerwaqas92.github.io/countlens/landing/assets/icon.png" />
+<link rel="alternate" type="application/rss+xml" title="CountLens Blog" href="https://umerwaqas92.github.io/countlens/blog/feed.xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CountLens Blog" />
+<meta property="og:title" content="How CountLens Counts Objects Without TensorFlow: Hough Circles, Otsu and Pure-Dart Vision" />
+<meta property="og:description" content="Learn how CountLens handles object counting without TensorFlow so you can build an offline Flutter counter with live camera feedback and editable markers." />
+<meta property="og:url" content="https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/" />
+<meta property="og:image" content="https://umerwaqas92.github.io/countlens/blog/assets/smart-count-pipeline.png" />
+<meta property="og:image:alt" content="CountLens diagram showing the Hough circle and Otsu distance-peak pipelines and the optional Gemini path" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-12-23T09:00:00+05:00" />
+<meta property="article:modified_time" content="2026-12-23T09:00:00+05:00" />
+<meta property="article:author" content="Umer Waqas" />
+<meta property="article:section" content="CountLens Guides" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How CountLens Counts Objects Without TensorFlow: Hough Circles, Otsu and Pure-Dart Vision" />
+<meta name="twitter:description" content="Learn how CountLens handles object counting without TensorFlow so you can build an offline Flutter counter with live camera feedback and editable markers." />
+<meta name="twitter:image" content="https://umerwaqas92.github.io/countlens/blog/assets/smart-count-pipeline.png" />
+<meta property="article:tag" content="flutter" />
+<meta property="article:tag" content="dart" />
+<meta property="article:tag" content="ai" />
+<meta property="article:tag" content="programming" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How CountLens Counts Objects Without TensorFlow: Hough Circles, Otsu and Pure-Dart Vision", "description": "Learn how CountLens handles object counting without TensorFlow so you can build an offline Flutter counter with live camera feedback and editable markers.", "image": ["https://umerwaqas92.github.io/countlens/blog/assets/smart-count-pipeline.png"], "datePublished": "2026-12-23T09:00:00+05:00", "dateModified": "2026-12-23T09:00:00+05:00", "inLanguage": "en-US", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/"}, "url": "https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/", "wordCount": 1497, "keywords": ["object counting without TensorFlow", "Flutter object detection without TensorFlow", "Hough circle transform", "Otsu thresholding", "pure Dart image processing"], "articleSection": "CountLens Guides", "author": {"@type": "Person", "name": "Umer Waqas", "url": "https://umerwaqas92.github.io/countlens/"}, "publisher": {"@type": "Organization", "name": "CountLens", "logo": {"@type": "ImageObject", "url": "https://umerwaqas92.github.io/countlens/landing/assets/icon.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CountLens", "item": "https://umerwaqas92.github.io/countlens/landing/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://umerwaqas92.github.io/countlens/blog/"}, {"@type": "ListItem", "position": 3, "name": "How CountLens Counts Objects Without TensorFlow: Hough Circles, Otsu and Pure-Dart Vision", "item": "https://umerwaqas92.github.io/countlens/blog/count-objects-without-tensorflow/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I count objects without machine learning in Flutter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For object counting without TensorFlow, start with a visual cue that repeats across the scene, such as circular rims or compact foreground regions. CountLens turns those cues into markers using deterministic image processing."}}, {"@type": "Question", "name": "How accurate is Hough circle detection for counting?", "acceptedAnswer": {"@type": "Answer", "text": "Results depend on rim contrast, visibility, and how closely each rim projects as a circle. A tilted pipe end or a partially covered coin may produce too few consistent votes to pass verification."}}, {"@type": "Question", "name": "Why does the distance transform help with touching objects?", "acceptedAnswer": {"@type": "Answer", "text": "Two items can share a connected foreground region and still have distinct peaks in their interiors. Counting the peaks lets the app place a marker on each item when that separation is visible."}}, {"@type": "Question", "name": "Does Smart Count work offline and on the web?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Smart Count processes photos locally without an API key. Browser camera access requires HTTPS or localhost, and gallery import is available when the camera is unavailable."}}, {"@type": "Question", "name": "When should I use Gemini AI Vision instead?", "acceptedAnswer": {"@type": "Answer", "text": "Try it for unusual shapes or mixed scenes that need visual recognition. Review the markers afterward and correct any missed or extra detections. Try the live web demo or download the Android APK demo. The CountLens product page shows what's included with the full Flutter source code, available for $18 under the CodeCanyon Regular License or as a one-time Gumroad purchase. Google AI Studio's free tier is subject to quotas, and paid usage tiers may apply; using the optional Gemini AI feature may cause additional usage costs beyond the CountLens purchase price."}}]}</script>
+<style>
+@font-face { font-family: 'PJS'; src: url('https://umerwaqas92.github.io/countlens/landing/assets/fonts/PlusJakartaSans.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'SG'; src: url('https://umerwaqas92.github.io/countlens/landing/assets/fonts/SpaceGrotesk.ttf') format('truetype'); font-weight: 300 700; font-display: swap; }
+:root { --ink:#0b1220; --text:#3b4b64; --muted:#5f708a; --line:#dbe4f6; --blue:#2F6BFF; --blue-dark:#1d4ed8; --amber:#FFB020; --green:#0E9F6E; --bg:#ffffff; --soft:#f4f8ff; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; font-family:'PJS', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; -webkit-font-smoothing:antialiased; }
+a { color:var(--blue-dark); text-decoration:none; }
+a:hover { text-decoration:underline; }
+img { max-width:100%; }
+.wrap { width:min(1120px, calc(100% - 40px)); margin:0 auto; }
+.narrow { width:min(780px, calc(100% - 40px)); margin:0 auto; }
+header.site { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.9); backdrop-filter:blur(14px); border-bottom:1px solid rgba(219,228,246,.8); }
+.nav { display:flex; align-items:center; justify-content:space-between; gap:18px; height:68px; }
+.brand { display:flex; align-items:center; gap:11px; font-family:'SG', sans-serif; font-weight:700; font-size:21px; letter-spacing:-.4px; color:var(--ink); }
+.brand:hover { text-decoration:none; }
+.brand img { width:38px; height:38px; border-radius:10px; box-shadow:0 7px 16px rgba(47,107,255,.25); }
+.navlinks { display:flex; align-items:center; gap:24px; font-weight:700; font-size:14px; color:#3c4c65; }
+.navlinks a { color:inherit; }
+.navlinks a:hover { color:var(--blue-dark); text-decoration:none; }
+.navlinks a[aria-current="page"] { color:var(--blue-dark); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 21px; border-radius:14px; font-weight:800; font-size:15px; line-height:1.1; border:1px solid transparent; transition:transform .15s ease; }
+.btn:hover { transform:translateY(-2px); text-decoration:none; }
+.btn-primary { color:#fff; background:linear-gradient(180deg,#3b82f6 0%,#1d4ed8 100%); box-shadow:0 12px 24px rgba(47,107,255,.30), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn-amber { color:#251302; background:linear-gradient(140deg,#FFD166,#FFA51F); box-shadow:0 12px 24px rgba(255,165,31,.28), inset 0 1px 0 rgba(255,255,255,.6); }
+.btn-ghost { color:var(--ink); background:#fff; border-color:var(--line); box-shadow:0 8px 18px rgba(15,30,70,.06); }
+.nav .btn { padding:11px 17px; font-size:14px; }
+
+/* Blog index */
+.blog-hero { padding:56px 0 30px; background:radial-gradient(46% 82% at 92% 8%, rgba(47,107,255,.16), rgba(47,107,255,0) 62%), radial-gradient(42% 66% at 0% 100%, rgba(255,176,32,.14), rgba(255,176,32,0) 62%), var(--soft); border-bottom:1px solid var(--line); }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px; background:linear-gradient(135deg,#3b82f6,#1d4ed8); color:#fff; font-weight:800; font-size:11.5px; letter-spacing:1.1px; text-transform:uppercase; box-shadow:0 8px 18px rgba(47,107,255,.25); }
+.blog-hero h1 { font-family:'SG', sans-serif; font-size:clamp(32px, 5vw, 48px); line-height:1.08; letter-spacing:-1.4px; margin:16px 0 12px; }
+.blog-hero p { max-width:720px; margin:0; color:var(--text); font-size:18px; }
+.blog-list { padding:36px 0 10px; }
+.grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px; margin-top:22px; }
+.post-card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 14px 34px rgba(15,30,70,.06); transition:transform .15s ease, box-shadow .15s ease; color:inherit; }
+.post-card:hover { transform:translateY(-3px); box-shadow:0 20px 44px rgba(15,30,70,.11); text-decoration:none; }
+.thumb { aspect-ratio:16/9; background:#eef3ff; overflow:hidden; border-bottom:1px solid var(--line); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb.contain { background:linear-gradient(135deg,#eaf1ff,#f7faff); }
+.thumb.contain img { object-fit:contain; padding:10px 0; }
+.post-card .body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.post-card h2, .post-card h3 { font-family:'SG', sans-serif; font-size:21px; line-height:1.25; letter-spacing:-.3px; margin:0; color:var(--ink); }
+.post-card p { margin:0; color:var(--text); font-size:15px; flex:1; }
+.meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; color:var(--muted); font-size:13px; font-weight:600; }
+.chip { display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; background:var(--soft); border:1px solid var(--line); color:#3c4c65; font-weight:700; font-size:12px; }
+.featured { display:grid; grid-template-columns:1.08fr 1fr; background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 20px 48px rgba(15,30,70,.09); color:inherit; }
+.featured:hover { text-decoration:none; }
+.featured .thumb { aspect-ratio:auto; min-height:300px; border-bottom:0; border-right:1px solid var(--line); }
+.featured .body { padding:30px 32px; display:flex; flex-direction:column; gap:12px; justify-content:center; }
+.featured h2 { font-family:'SG', sans-serif; font-size:30px; line-height:1.15; letter-spacing:-.7px; margin:0; color:var(--ink); }
+.featured p { margin:0; color:var(--text); font-size:16px; }
+.pill-row { display:flex; flex-wrap:wrap; gap:8px; }
+.section-title { font-family:'SG', sans-serif; font-size:24px; letter-spacing:-.4px; margin:40px 0 4px; }
+.sub { color:var(--muted); font-size:15px; margin:0; }
+
+/* Post page */
+.post-head { padding:34px 0 10px; background:linear-gradient(180deg, var(--soft), #fff); border-bottom:1px solid var(--line); }
+.crumbs { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:18px; }
+.crumbs a { color:var(--muted); }
+.crumbs span.sep { opacity:.5; }
+.post-head h1 { font-family:'SG', sans-serif; font-size:clamp(30px, 4.6vw, 44px); line-height:1.1; letter-spacing:-1.2px; margin:0 0 14px; }
+.dek { font-size:19px; color:var(--text); margin:0 0 20px; }
+.byline { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:16px 0 22px; color:var(--muted); font-size:14px; font-weight:600; }
+.avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#3b82f6,#1d4ed8); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+.byline strong { color:var(--ink); }
+.article-wrap { padding:26px 0 30px; }
+.prose { font-size:18px; line-height:1.78; color:#26354d; }
+.prose > *:first-child { margin-top:0; }
+.prose p { margin:0 0 20px; }
+.prose h2 { font-family:'SG', sans-serif; font-size:29px; line-height:1.2; letter-spacing:-.6px; color:var(--ink); margin:44px 0 14px; }
+.prose h3 { font-family:'SG', sans-serif; font-size:21px; line-height:1.3; letter-spacing:-.2px; color:var(--ink); margin:30px 0 10px; }
+.prose ul, .prose ol { margin:0 0 22px; padding-left:24px; }
+.prose li { margin:8px 0; }
+.prose li::marker { color:var(--blue); font-weight:700; }
+.prose strong { color:var(--ink); }
+.prose a { font-weight:700; text-decoration:underline; text-decoration-color:rgba(47,107,255,.35); text-underline-offset:3px; }
+.prose a:hover { text-decoration-color:var(--blue-dark); }
+.prose figure { margin:30px 0; padding:16px; border:1px solid var(--line); border-radius:20px; background:#fbfdff; box-shadow:0 16px 36px rgba(15,30,70,.07); }
+.prose figure img { display:block; max-width:100%; max-height:680px; width:auto; height:auto; margin:0 auto; border-radius:14px; }
+.prose figcaption { margin-top:12px; text-align:center; color:var(--muted); font-size:14px; font-weight:600; line-height:1.5; }
+.prose code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.88em; background:#eef3ff; color:#17347a; padding:2px 6px; border-radius:6px; }
+.prose pre { background:#0b1220; color:#e6edf7; border-radius:16px; padding:20px 22px; overflow-x:auto; margin:26px 0; font-size:14.5px; line-height:1.6; box-shadow:0 16px 34px rgba(11,18,32,.16); }
+.prose pre code { background:transparent; color:inherit; padding:0; font-size:inherit; }
+.table-wrap { overflow-x:auto; margin:26px 0; border:1px solid var(--line); border-radius:16px; background:#fff; }
+.prose table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.5; min-width:520px; }
+.prose th { text-align:left; background:var(--soft); color:var(--ink); font-weight:800; padding:12px 16px; border-bottom:1px solid var(--line); }
+.prose td { padding:12px 16px; border-bottom:1px solid #e9effb; vertical-align:top; }
+.prose tr:last-child td { border-bottom:0; }
+.prose blockquote { margin:24px 0; padding:4px 20px; border-left:4px solid var(--blue); color:var(--text); font-style:italic; }
+
+/* CTA + related */
+.cta-box { margin:38px 0 10px; padding:28px 30px; border-radius:22px; background:linear-gradient(135deg,#0b1220 0%,#15264a 100%); color:#dbe6ff; box-shadow:0 22px 50px rgba(11,18,32,.20); }
+.cta-box h2 { font-family:'SG', sans-serif; color:#fff; font-size:26px; letter-spacing:-.5px; margin:0 0 8px; }
+.cta-box p { margin:0 0 18px; font-size:15.5px; color:#c6d5f5; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; }
+.cta-box .btn-ghost { background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.22); box-shadow:none; }
+.cta-note { margin:16px 0 0; font-size:12.5px; color:#9fb2d9; }
+.related { margin:44px 0 10px; }
+.related h2 { font-family:'SG', sans-serif; font-size:24px; letter-spacing:-.4px; margin:0 0 6px; color:var(--ink); }
+.related .grid { margin-top:18px; }
+
+footer.site { margin-top:46px; padding:28px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px; font-weight:600; background:#fbfdff; }
+footer.site .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+footer.site nav { display:flex; flex-wrap:wrap; gap:18px; }
+footer.site a { color:var(--muted); }
+footer.site a:hover { color:var(--blue-dark); }
+
+@media (max-width: 860px) {
+  .navlinks { display:none; }
+  .grid { grid-template-columns:1fr; }
+  .featured { grid-template-columns:1fr; }
+  .featured .thumb { min-height:0; aspect-ratio:16/9; border-right:0; border-bottom:1px solid var(--line); }
+  .featured h2 { font-size:25px; }
+  .featured .body { padding:22px 22px 26px; }
+}
+@media (max-width: 640px) {
+  .nav .btn span.long { display:none; }
+  .post-head { padding-top:24px; }
+  .prose { font-size:17px; }
+  .prose h2 { font-size:25px; margin-top:36px; }
+  .cta-box { padding:22px 20px; }
+  .prose figure { padding:10px; }
+  .byline { padding-bottom:18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="https://umerwaqas92.github.io/countlens/landing/" aria-label="CountLens home">
+      <img src="https://umerwaqas92.github.io/countlens/landing/assets/icon.png" alt="CountLens app icon" width="38" height="38" />
+      <span>CountLens</span>
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="https://umerwaqas92.github.io/countlens/landing/">Home</a>
+      <a href="https://umerwaqas92.github.io/countlens/landing/#features">Features</a>
+      <a href="https://umerwaqas92.github.io/countlens/landing/#screenshots">Screenshots</a>
+      <a href="https://umerwaqas92.github.io/countlens/landing/#pricing">Pricing</a>
+      <a href="https://umerwaqas92.github.io/countlens/blog/" aria-current="page">Blog</a>
+      <a href="https://umerwaqas92.github.io/countlens/">Live demo</a>
+    </nav>
+    <a class="btn btn-amber" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Get CountLens <span class="long">— $18</span></a>
+  </div>
+</header>
+
+<main>
+  <article>
+    <header class="post-head">
+      <div class="narrow">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="https://umerwaqas92.github.io/countlens/blog/">Blog</a><span class="sep">/</span>
+          <a href="https://umerwaqas92.github.io/countlens/blog/#articles">Guides</a><span class="sep">/</span>
+          <span>object counting without TensorFlow</span>
+        </nav>
+        <h1>How CountLens Counts Objects Without TensorFlow: Hough Circles, Otsu and Pure-Dart Vision</h1>
+        <p class="dek">Learn how CountLens handles object counting without TensorFlow so you can build an offline Flutter counter with live camera feedback and editable markers.</p>
+      </div>
+      <div class="narrow">
+        <div class="byline">
+          <span class="avatar" aria-hidden="true">UW</span>
+          <span>By <strong>Umer Waqas</strong></span>
+          <span>·</span>
+          <time datetime="2026-12-23">December 23, 2026</time>
+          <span>·</span>
+          <span>8 min read</span>
+          <span class="chip">flutter</span><span class="chip">dart</span><span class="chip">ai</span><span class="chip">programming</span>
+        </div>
+      </div>
+    </header>
+    <div class="article-wrap">
+      <div class="narrow">
+        <div class="prose">
+<p>It's natural to assume that counting objects in a Flutter camera app means bundling TensorFlow Lite or training a custom model. CountLens does object counting without TensorFlow using Smart Count, its default engine, built in pure Dart on the <code>image</code> package. It runs on-device and offline on Android, iOS, and the web, and returns a center and radius for every numbered marker the user can review.</p>
+<h2>Why use object counting without TensorFlow?</h2>
+<p>If the user already knows what they're counting, a preset can narrow the job to estimating where each item sits. Pipe ends have circular rims, and beans against a contrasting surface form compact regions.</p>
+<p>Smart Count ships without model weights or a native ML runtime. That saves package space and avoids a source of platform-specific build problems. The same counting code can run in a Dart isolate on mobile or in the browser. Because processing stays local, Smart Count uploads no images, and small camera frames let it refresh the viewfinder count about once per second.</p>
+<p>Machine learning is a better fit for complex scenes where the app needs to recognize or classify different objects. CountLens offers an optional AI Vision · Gemini engine for unusual items or mixed scenes, with automatic fallback to Smart Count when the API key is missing or a request fails.</p>
+<figure>
+  <img src="https://umerwaqas92.github.io/countlens/blog/assets/smart-count-pipeline.png" alt="Pipeline for counting objects without TensorFlow using Hough circles or Otsu distance peaks, alongside the optional Gemini path" loading="lazy" decoding="async" />
+  <figcaption>The selected preset guides Smart Count&#x27;s strategy. AI Vision is available as an optional engine.</figcaption>
+</figure>
+
+<h2>The two Smart Count strategies and when each runs</h2>
+<p>Every preset in <code>lib/data/model_catalog.dart</code> specifies a counting strategy.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>First pass</th>
+<th>Example items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round Objects</td>
+<td>Gradient Hough circle transform</td>
+<td>Pipe ends, coins, bottle caps, round timber</td>
+</tr>
+<tr>
+<td>Scattered Objects</td>
+<td>Otsu thresholding and distance-transform peaks</td>
+<td>Berries, beans, tablets, boxes</td>
+</tr>
+<tr>
+<td>Auto</td>
+<td>Run both detectors and choose a result</td>
+<td>Scenes where either visual cue could work</td>
+</tr>
+</tbody>
+</table></div>
+<p>The circle strategy tries the blob detector if it finds fewer than two circles and uses the blobs if that produces more detections. The blob strategy tries circles if it comes up empty. Auto normally prefers a nonempty blob result. It picks circles when there are at least two and their count is more than 12% higher than the blob count, or when the blob pass finds nothing.</p>
+<h2>Round objects with a gradient Hough transform in plain Dart</h2>
+<p>The circle pass caps the longest side of its working image at 520 pixels. It converts the image to grayscale and applies Sobel filters to measure how brightness changes horizontally and vertically. Those two measurements give each pixel a gradient magnitude and direction. An adaptive magnitude threshold keeps strong edges while limiting the amount of voting work in a busy image.</p>
+<p>A strong edge on a circular rim points roughly along the line between the rim and its center. For each radius being tested, the edge pixel votes for possible centers along its gradient direction. Each radius has its own two-dimensional accumulator, so several rim pixels can reinforce the same proposed center and radius. A small box filter smooths each accumulator plane so nearby votes can support one another.</p>
+<p>The detector keeps vote peaks in each 3×3 neighborhood and checks the same center at adjacent radii. Non-maximum suppression then collapses concentric rings and nearby duplicates. To verify the remaining candidates against the image, it samples 36 positions around each ring. At least 28% of the samples must hit an edge with sufficient gradient strength and a radial alignment score above 0.55.</p>
+<p>Once at least five circles pass verification, the detector drops rings smaller than 0.55 times the median radius. This helps reject little rings in a scene with similarly sized objects. The circle pass works best on clearly defined rims with decent contrast. In a pile of irregular objects, the edge directions may give it little evidence for a center.</p>
+<h2>Scattered objects with Otsu thresholding and distance peaks</h2>
+<p>The scattered-object pass resizes the longest side to at most 680 pixels, computes grayscale luminance, and builds a brightness histogram. Otsu thresholding finds the split that best separates two brightness groups by maximizing the variance between them. Smart Count also estimates the dominant background brightness from the mode of the smoothed histogram.</p>
+<p>The actual cutoff sits just outside normal background variation, using a margin derived from the difference between the Otsu split and the background mode, with a minimum of eight luminance levels. That margin helps keep background highlights and contact shadows from joining the foreground mask. Depending on the background, the binary mask selects either dark or light objects.</p>
+<p>A two-pass chamfer distance transform estimates how far each foreground pixel sits from the nearest background pixel, using weights of 3 for straight steps and 4 for diagonals. The resulting map tends to be highest near the middle of a compact object. A local maximum supplies a candidate center, and its distance value provides a radius estimate. The detector suppresses duplicate peaks on flat plateaus and skips overlapping candidates whose centers are closer than about 0.8 times their combined radii.</p>
+<p>Plain connected components would count two touching blueberries as one region. The distance map can still have a separate peak inside each berry because the narrow contact between them is closer to background pixels than either center. Heavy overlap can flatten that distinction and leave a single peak.</p>
+<h2>From detections to editable markers</h2>
+<p>Before either engine runs, <code>lib/services/counting_service.dart</code> applies the crop rectangle and remaps any exclude-brush masks into cropped coordinates. In <code>lib/services/local_counting_engine.dart</code>, each detector works at its own image size and returns normalized coordinates.</p>
+<pre><code class="language-dart">List&lt;Detection&gt; count(bytes, strategy) {
+  final image = decodeAndOrient(bytes);
+  if (image == null) return [];
+  final candidates = runStrategy(
+    strategy,
+    circles: () =&gt; detectCircles(resizeMax(image, 520)),
+    blobs: () =&gt; detectBlobs(resizeMax(image, 680)),
+  );
+  return finalizeDetections(candidates);
+}
+</code></pre>
+<p>Finalization clamps the marker radius, sorts detections in reading order, and caps the local result at 900 markers. The live loop calls the same engine on small camera frames. Pressing the shutter captures a full-resolution photo for the final pass, which still uses the detector's working-size limit. On that photo, tap empty space to add a marker or tap an existing marker to remove it. See how the services and camera controllers fit together <a href="https://umerwaqas92.github.io/countlens/blog/flutter-object-counting-app-source-code/">inside the CountLens source code</a>.</p>
+<figure>
+  <img src="https://umerwaqas92.github.io/countlens/landing/assets/screens/04-live-camera.jpg" alt="Live CountLens camera screen with numbered markers over coins" loading="lazy" decoding="async" />
+  <figcaption>Numbered markers and a running total appear over the live image.</figcaption>
+</figure>
+
+<figure>
+  <img src="https://umerwaqas92.github.io/countlens/landing/assets/screenshots/04-live-camera-count.jpg" alt="Annotated CountLens viewfinder preview showing 45 counted coins" loading="lazy" decoding="async" />
+  <figcaption>The live total previews the scene before the shutter captures the editable result.</figcaption>
+</figure>
+
+<h2>When to switch from pure Dart to AI Vision</h2>
+<p>Mixed piles, low contrast, unusual shapes, and weak edges can leave Smart Count with too few reliable candidates. In those cases, switch to the Custom Object preset and select AI Vision · Gemini, or correct the markers manually. With your own key configured, <code>lib/services/gemini_counting_engine.dart</code> sends the cropped photo to <code>gemini-2.5-flash</code>, then tries <code>gemini-2.0-flash</code> if the first model is unavailable. It requests a strict JSON schema for marker coordinates <code>x</code>, <code>y</code>, and <code>r</code> at temperature 0, with up to 300 markers.</p>
+<p>Setup details are covered in <a href="https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/">storing a Gemini API key safely in Flutter</a>. There are several reasons <a href="https://umerwaqas92.github.io/countlens/blog/why-chatgpt-miscounts-objects/">why vision chatbots miscount objects</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I count objects without machine learning in Flutter?</h3>
+<p>Yes. For object counting without TensorFlow, start with a visual cue that repeats across the scene, such as circular rims or compact foreground regions. CountLens turns those cues into markers using deterministic image processing.</p>
+<h3>How accurate is Hough circle detection for counting?</h3>
+<p>Results depend on rim contrast, visibility, and how closely each rim projects as a circle. A tilted pipe end or a partially covered coin may produce too few consistent votes to pass verification.</p>
+<h3>Why does the distance transform help with touching objects?</h3>
+<p>Two items can share a connected foreground region and still have distinct peaks in their interiors. Counting the peaks lets the app place a marker on each item when that separation is visible.</p>
+<h3>Does Smart Count work offline and on the web?</h3>
+<p>Yes. Smart Count processes photos locally without an API key. Browser camera access requires HTTPS or localhost, and gallery import is available when the camera is unavailable.</p>
+<h3>When should I use Gemini AI Vision instead?</h3>
+<p>Try it for unusual shapes or mixed scenes that need visual recognition. Review the markers afterward and correct any missed or extra detections.</p>
+<p>Try the <a href="https://umerwaqas92.github.io/countlens/">live web demo</a> or download the <a href="https://github.com/umerwaqas92/countlens/releases/latest/download/CountLens.apk">Android APK demo</a>. The <a href="https://umerwaqas92.github.io/countlens/landing/">CountLens product page</a> shows what's included with the full Flutter source code, available for $18 under the <a href="https://codecanyon.net/item/countlens-flutter-ai-object-counting-app/66494292">CodeCanyon Regular License</a> or as a <a href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app">one-time Gumroad purchase</a>.</p>
+<p>Google AI Studio's free tier is subject to quotas, and paid usage tiers may apply; using the optional Gemini AI feature may cause additional usage costs beyond the CountLens purchase price.</p>
+        </div>
+        
+<section class="cta-box" aria-label="Try CountLens">
+  <h2>Count anything in one shot</h2>
+  <p>Try a live count in your browser for free, or get the complete Flutter source code (Android, iOS &amp; Web), buyer docs and annotated slides for $18 one-time.</p>
+  <div class="cta-row">
+    <a class="btn btn-amber" href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Buy source code — $18</a>
+    <a class="btn btn-ghost" href="https://umerwaqas92.github.io/countlens/" target="_blank" rel="noopener">Try the live web demo →</a>
+    <a class="btn btn-ghost" href="https://github.com/umerwaqas92/countlens/releases/latest/download/CountLens.apk" target="_blank" rel="noopener">Download Android APK</a>
+  </div>
+  <p class="cta-note">Also on <a href="https://codecanyon.net/item/countlens-flutter-ai-object-counting-app/66494292" target="_blank" rel="noopener" style="color:#dbe6ff;text-decoration:underline">CodeCanyon</a> (Regular License $18) · No paywall, no ads, no sign-up · Optional Gemini AI usage may add costs beyond the purchase price.</p>
+</section>
+        
+<section class="related" aria-label="Related articles">
+  <h2>Keep reading</h2>
+  <div class="grid">
+    
+<a class="post-card" href="https://umerwaqas92.github.io/countlens/blog/flutter-object-counting-app-source-code/">
+  <div class="thumb"><img src="https://umerwaqas92.github.io/countlens/landing/assets/screenshots/02-home-dashboard.jpg" alt="CountLens codebase map showing Flutter screens, controllers, services, models, and data" loading="lazy" decoding="async" /></div>
+  <div class="body">
+    <div class="meta"><span>Dec 23, 2026</span><span>·</span><span>8 min read</span></div>
+    <h3>Flutter Object Counting App Source Code: What&#x27;s Inside CountLens</h3>
+    <p>See what comes with the CountLens Flutter object counting app source code so you can plan your build, rebrand the app, and choose a license before buying.</p>
+    <div class="pill-row"><span class="chip">flutter</span><span class="chip">dart</span><span class="chip">android</span></div>
+  </div>
+</a>
+<a class="post-card" href="https://umerwaqas92.github.io/countlens/blog/store-gemini-api-key-flutter-secure-storage/">
+  <div class="thumb"><img src="https://umerwaqas92.github.io/countlens/blog/assets/api-key-security.png" alt="Diagram showing how CountLens stores the Gemini API key through SecureKeyStore using Android Keystore or iOS Keychain" loading="lazy" decoding="async" /></div>
+  <div class="body">
+    <div class="meta"><span>Dec 23, 2026</span><span>·</span><span>7 min read</span></div>
+    <h3>How to Store a Gemini API Key Safely in Flutter (flutter_secure_storage)</h3>
+    <p>Store a Gemini API key in Flutter safely with flutter_secure_storage: protect it from SharedPreferences, clean up old plaintext, and prove it with a test.</p>
+    <div class="pill-row"><span class="chip">flutter</span><span class="chip">dart</span><span class="chip">security</span></div>
+  </div>
+</a>
+<a class="post-card" href="https://umerwaqas92.github.io/countlens/blog/why-chatgpt-miscounts-objects/">
+  <div class="thumb"><img src="https://umerwaqas92.github.io/countlens/landing/assets/screenshots/04-live-camera-count.jpg" alt="CountLens live camera preview showing 45 coins with numbered markers and a running total" loading="lazy" decoding="async" /></div>
+  <div class="body">
+    <div class="meta"><span>Dec 23, 2026</span><span>·</span><span>8 min read</span></div>
+    <h3>Why ChatGPT Miscounts Objects in Photos (and What to Use Instead)</h3>
+    <p>See why ChatGPT often miscounts objects in a photo, when a chatbot estimate is fine, and how editable numbered markers give you a count you can verify.</p>
+    <div class="pill-row"><span class="chip">ai</span><span class="chip">chatgpt</span><span class="chip">productivity</span></div>
+  </div>
+</a>
+  </div>
+</section>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 CountLens · Built with Flutter for Android, iOS &amp; Web</span>
+    <nav aria-label="Footer links">
+      <a href="https://umerwaqas92.github.io/countlens/landing/">CountLens home</a>
+      <a href="https://umerwaqas92.github.io/countlens/blog/">Blog</a>
+      <a href="https://quickaidev.gumroad.com/l/countlens-flutter-object-counting-app" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://codecanyon.net/item/countlens-flutter-ai-object-counting-app/66494292" target="_blank" rel="noopener">CodeCanyon</a>
+      <a href="https://umerwaqas92.github.io/countlens/" target="_blank" rel="noopener">Web demo</a>
+      <a href="https://github.com/umerwaqas92/countlens/releases/latest/download/CountLens.apk" target="_blank" rel="noopener">Android APK</a>
+      <a href="mailto:vovokhan@gmail.com">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

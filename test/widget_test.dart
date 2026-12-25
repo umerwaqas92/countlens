@@ -8,13 +8,15 @@ import 'package:provider/provider.dart';
 import 'package:countlens/app.dart';
 import 'package:countlens/services/history_controller.dart';
 import 'package:countlens/services/image_store.dart';
+import 'package:countlens/services/secure_key_store.dart';
 import 'package:countlens/services/settings_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {
   SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
-  final settings = SettingsController(sp);
+  final settings =
+      SettingsController(sp, secureStore: InMemorySecureKeyStore());
   final history = HistoryController(sp, createImageStore());
   await tester.pumpWidget(
     MultiProvider(

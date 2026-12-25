@@ -15,8 +15,17 @@
   </style>
 </head>
 <body>
-  <h1>CountLens | Flutter Object Counting App — Changelog</h1>
+  <h1>CountLens | Flutter AI Object Counting App — Changelog</h1>
   <p class="muted">Version history for the CountLens Flutter source package.</p>
+
+  <h2>v1.0.1 — 21 December 2026 <span class="muted">(build 2 · version 1.0.1+2)</span></h2>
+  <ul>
+    <li><strong>Camera flow refactor:</strong> the 1,400-line camera widget state was split into <code>CameraSessionController</code> (camera lifecycle, flash/torch, live-count loop), <code>CountSessionController</code> (counting, markers, notes, save/share) and small camera widgets under <code>lib/widgets/camera/</code>.</li>
+    <li><strong>Secure Gemini API key:</strong> the optional Gemini key is now stored with <code>flutter_secure_storage</code> (Android Keystore / iOS Keychain) instead of SharedPreferences. Any legacy plaintext copy is removed on startup. New test covers secure storage.</li>
+    <li><strong>Preview slides:</strong> the eight annotated preview slides are now 1280×720 (16:9) to meet CodeCanyon screenshot requirements; offline documentation and packaging copy updated.</li>
+    <li><strong>Gemini usage cost disclosure:</strong> the item description and in-app Settings copy now state clearly that using the optional Gemini AI feature may cause additional usage costs beyond the purchase price.</li>
+    <li>Flutter analyze clean; 8/8 tests passing.</li>
+  </ul>
 
   <h2>v1.0.0 — 19 December 2026 <span class="muted">(build 1 · version 1.0.0+1)</span></h2>
   <ul>

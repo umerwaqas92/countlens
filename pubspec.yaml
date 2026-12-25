@@ -2,7 +2,7 @@ name: countlens
 description: "CountLens — fast, accurate object counting from live camera or gallery photos, built with Flutter."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ">=3.11.4 <4.0.0"
@@ -22,6 +22,8 @@ dependencies:
   share_plus: ^13.3.1
   http: ^1.7.0
   intl: ^0.20.3
+  flutter_secure_storage: ^11.2.0
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

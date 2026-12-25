@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — CountLens</title>
+  <meta name="description" content="Privacy Policy for CountLens: AI Object Counter. Photos stay on your device unless you choose to use optional AI Vision." />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #12213f;
+      background: linear-gradient(180deg, #f7faff 0%, #eaf2ff 100%);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 22px 72px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #dbe6fb;
+      border-radius: 20px;
+      padding: 38px 34px 44px;
+      box-shadow: 0 18px 50px rgba(25, 64, 140, 0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; }
+    .brand strong { font-size: 20px; letter-spacing: -0.01em; }
+    h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .muted { color: #5d7194; font-size: 14px; margin: 0 0 28px; }
+    h2 { font-size: 19px; margin: 30px 0 8px; letter-spacing: -0.01em; }
+    p, li { font-size: 15.5px; color: #2b3d5e; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 5px 0; }
+    a { color: #1d4ed8; }
+    .note {
+      background: #f2f7ff;
+      border: 1px solid #cfe0ff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 14.5px;
+    }
+    footer { text-align: center; color: #6a7d9d; font-size: 13px; margin-top: 26px; }
+    @media (max-width: 560px) { .card { padding: 26px 20px 32px; } h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="brand">
+      <img src="assets/icon.png" alt="CountLens icon" />
+      <strong>CountLens</strong>
+    </div>
+    <h1>Privacy Policy</h1>
+    <p class="muted">Effective date: December 25, 2026</p>
+
+    <p>
+      This Privacy Policy explains how <strong>CountLens: AI Object Counter</strong>
+      (package name <code>com.countlens.app</code>), published by Quickai.dev,
+      handles information when you use the app. CountLens is a photo-based
+      object-counting utility. It does not require an account, does not show
+      ads, and does not include analytics or advertising SDKs.
+    </p>
+
+    <div class="note">
+      <strong>Short version:</strong> Photos you count stay on your device.
+      The only time a photo leaves your device is when you choose to use the
+      optional AI Vision feature, which sends the cropped photo directly from
+      your device to Google's Gemini API using your own API key.
+    </div>
+
+    <h2>Information processed on your device</h2>
+    <ul>
+      <li><strong>Camera and gallery photos</strong> you choose to count. Images are processed on your device by the default Smart Count engine.</li>
+      <li><strong>Count results</strong>, including detection markers, totals, optional notes, item lengths and saved report images.</li>
+      <li><strong>History</strong> of saved counts, and app preferences such as theme, favorite models and counting engine.</li>
+    </ul>
+    <p>
+      This information is stored locally on your device. The developer does not
+      receive it, and it is not uploaded to any developer-operated server.
+    </p>
+
+    <h2>Optional AI Vision (Google Gemini)</h2>
+    <p>
+      AI Vision is off by default. If you turn it on in Settings and enter your
+      own Google AI Studio (Gemini) API key, the cropped photo you are counting
+      and a short counting instruction are sent directly from your device to
+      Google's Gemini API so that Google can return object locations and a count.
+      The request is made over HTTPS.
+    </p>
+    <ul>
+      <li>The developer does not operate an intermediary server and does not receive or store your photos or your API key.</li>
+      <li>Your API key is stored in your device's secure storage (Android Keystore / iOS Keychain), not in plain preferences.</li>
+      <li>Google's handling of the request is governed by Google's Privacy Policy and the terms that apply to the Gemini API.</li>
+      <li>Using the Gemini API may incur charges on your Google account. You can remove the key at any time in Settings, and Smart Count continues to work without it.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Camera:</strong> to photograph items for counting and to show the live viewfinder with markers.</li>
+      <li><strong>Photos / media selection:</strong> to let you choose an existing photo to count.</li>
+      <li><strong>Internet:</strong> only for the optional AI Vision feature. Smart Count works offline.</li>
+    </ul>
+
+    <h2>Sharing and disclosure</h2>
+    <p>
+      We do not sell your information, show advertising, or use analytics or
+      tracking technologies. Results are shared only when you choose to export
+      or share a report through your device's share sheet. The optional AI Vision
+      request is sent directly to Google as described above.
+    </p>
+
+    <h2>Data retention and deletion</h2>
+    <ul>
+      <li>Saved counts and local app data remain on your device until you delete them.</li>
+      <li>You can delete individual counts in History, or clear all saved history in Settings.</li>
+      <li>You can remove your Gemini API key in Settings at any time.</li>
+      <li>Uninstalling the app removes its locally stored data from your device.</li>
+    </ul>
+
+    <h2>Children's privacy</h2>
+    <p>
+      CountLens is not directed to children under 13. We do not knowingly
+      collect personal information from children.
+    </p>
+
+    <h2>Security</h2>
+    <p>
+      We use reasonable measures to protect information handled by the app,
+      including secure on-device storage for the optional API key and HTTPS for
+      optional AI Vision requests. No method of transmission or storage is
+      completely secure.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      We may update this policy from time to time. Changes will be posted on
+      this page with a new effective date.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy or the app? Email
+      <a href="mailto:vovokhan@gmail.com">vovokhan@gmail.com</a>.
+    </p>
+  </div>
+  <footer>© 2026 CountLens · Quickai.dev</footer>
+</main>
+</body>
+</html>

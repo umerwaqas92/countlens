@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../services/history_controller.dart';
 import '../services/settings_controller.dart';
@@ -43,12 +44,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _saveKey() async {
     FocusScope.of(context).unfocus();
-    await context.read<SettingsController>().setGeminiKey(_keyController.text);
+    try {
+      await context.read<SettingsController>().setGeminiKey(_keyController.text);
+    } catch (_) {
+      if (!mounted) return;
+      _snack('Could not save the key in secure storage on this device.');
+      return;
+    }
     if (!mounted) return;
     HapticFeedback.selectionClick();
     _snack(_keyController.text.trim().isEmpty
         ? 'Gemini key removed. Smart Count will be used.'
-        : 'Gemini key saved on this device.');
+        : 'Gemini key saved securely on this device.');
+  }
+
+  static final Uri _privacyPolicyUri = Uri.parse(
+    'https://umerwaqas92.github.io/countlens/landing/privacy.html',
+  );
+
+  Future<void> _openPrivacyPolicy() async {
+    var opened = false;
+    try {
+      opened = await launchUrl(_privacyPolicyUri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      opened = false;
+    }
+    if (!opened && mounted) {
+      _snack('Could not open the privacy policy link.');
+    }
   }
 
   Future<void> _clearHistory(HistoryController history) async {
@@ -209,7 +232,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           children: [
                             Expanded(
                               child: Text(
-                                'Create a free key at aistudio.google.com/apikey. The key is stored only on this device and sent directly to Google.',
+                                'Create a key at aistudio.google.com/apikey. Stored in this device\'s secure storage (Keystore / Keychain) and sent directly to Google. Google Gemini API usage may incur charges.',
                                 style: context.text.bodySmall?.copyWith(
                                   color: context.mutedColor,
                                   height: 1.4,
@@ -286,10 +309,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Divider(height: 1, color: context.lineColor),
                         ListTile(
                           contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                          leading: const _RowIcon(icon: Icons.privacy_tip_outlined),
+                          title: Text('Privacy policy', style: context.text.titleMedium),
+                          subtitle: Text(
+                            'How CountLens handles your photos and data.',
+                            style: context.text.bodySmall?.copyWith(color: context.mutedColor),
+                          ),
+                          trailing: Icon(Icons.open_in_new_rounded, size: 18, color: context.mutedColor),
+                          onTap: _openPrivacyPolicy,
+                        ),
+                        Divider(height: 1, color: context.lineColor),
+                        ListTile(
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
                           leading: const _RowIcon(icon: Icons.info_outline_rounded),
                           title: Text('CountLens', style: context.text.titleMedium),
                           subtitle: Text(
-                            'Version 1.0.0 · 38 models · 7 categories',
+                            'Version 1.0.1 · 38 models · 7 categories',
                             style: context.text.bodySmall?.copyWith(color: context.mutedColor),
                           ),
                           trailing: Text(

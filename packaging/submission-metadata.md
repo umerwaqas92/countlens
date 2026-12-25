@@ -8,7 +8,7 @@ submit for review.
 ## 1. Item Title (39 characters, pipe format, no "Pro/Plus")
 
 ```
-CountLens | Flutter Object Counting App
+CountLens | Flutter AI Object Counting App
 ```
 
 - Uses the required `BrandName | Item Classification` format with the pipe `|`
@@ -109,15 +109,14 @@ Flutter 3.41.x (Dart >=3.11.4 <4.0.0)
 countlens_flutter.zip
 ```
 
-**Inline Preview Image (590×300 JPEG):**
+**Listing Upload Assets (not bundled inside the release ZIP):**
 
-```
-packaging/inline-preview-590x300.jpg
-```
+- **Thumbnail (80×80 PNG):** `packaging/thumbnail-80x80.png`
+- **Inline Preview Image (590×300 JPEG):** `packaging/inline-preview-590x300.jpg`
+- **Preview Screenshots (ZIP of 8 × 1280×720 JPG slides):** `packaging/preview-screenshots.zip`
 
-Also copied to `dist/inline-preview-590x300.jpg` for convenient uploading.
-It is 590×300 px, RGB JPEG (about 68 KB) and is not bundled inside the
-release ZIP — upload it in the CodeCanyon form's **Inline Preview Image** field.
+Also copied to `dist/` for convenient uploading. None of these assets are bundled inside the
+release ZIP — upload each in its matching CodeCanyon form field.
 
 Built by `packaging/build-package.sh` into `dist/countlens_flutter.zip`.
 
@@ -128,7 +127,7 @@ countlens_flutter.zip
 ├── countlens/                 # Clean Flutter source project
 ├── documentation/             # Offline buyer documentation
 │   ├── index.html
-│   └── screenshots/           # 8 annotated 1400×900 slides + raw states
+│   └── screenshots/           # 8 annotated 1280×720 slides + raw states
 ├── Changelog.html
 └── LICENSES.md
 ```
@@ -140,17 +139,17 @@ countlens_flutter.zip
 ```text
 Hello Envato Review Team,
 
-CountLens | Flutter Object Counting App is submitted as a complete, ready-to-run Flutter item. All CodeCanyon Flutter approval requirements have been checked before submission:
+CountLens | Flutter AI Object Counting App is submitted as a complete, ready-to-run Flutter item. All CodeCanyon Flutter approval requirements have been checked before submission:
 
-1. TITLE & BRANDING: "CountLens | Flutter Object Counting App" uses the pipe format, is 39 characters (no truncation), contains no Pro/Plus/Premium terms and no other brand's name. The word "Clone" appears nowhere in the code, UI, description or screenshots. All branding is original CountLens.
+1. TITLE & BRANDING: "CountLens | Flutter AI Object Counting App" uses the pipe format, is 42 characters (no truncation), contains no Pro/Plus/Premium terms and no other brand's name. No other product names or third-party brand names appear anywhere in the code, UI, description or screenshots. All branding is original CountLens.
 
 2. SDKs & BUILD CONFIG: pubspec.yaml sdk constraint is ">=3.11.4 <4.0.0", matching pubspec.lock (dart ">=3.11.4 <4.0.0", flutter ">=3.41.0"). android/app/build.gradle.kts uses explicit compileSdk = 36, targetSdk = 36, minSdk = 24 (no flutter.compileSdkVersion placeholders). ios/Runner.xcodeproj/project.pbxproj has DEVELOPMENT_TEAM = "" everywhere (no personal team ID). Podfile declares platform :ios, '13.0'. No google_mobile_ads / AdMob SDK is bundled. No dead C++/NDK code exists.
 
-3. ANALYZER & TESTS: flutter analyze reports "No issues found!" and flutter test passes 7/7 tests. No deprecated .withOpacity() calls; .withValues() is used.
+3. ANALYZER & TESTS: flutter analyze reports "No issues found!" and flutter test passes 8/8 tests. No deprecated .withOpacity() calls; .withValues() is used.
 
-4. SCREENSHOTS: The listing screenshots are eight 1400×900 annotated slides with numbered category badges, titles, subtitles, numbered pointer callouts on interactive controls, and bottom feature cards explaining each control in plain English. Every slide shows the app in active use (live camera with "Live · 45 counted" markers, populated result, saved History record, active settings) — no disabled or empty states.
+4. SCREENSHOTS: The listing screenshots are eight 1280×720 (16:9) annotated slides with numbered category badges, titles, subtitles, numbered pointer callouts on interactive controls, and bottom feature cards explaining each control in plain English. Every slide shows the app in active use (live camera with "Live · 45 counted" markers, populated result, saved History record, active settings) — no disabled or empty states.
 
-5. LISTING DESCRIPTION: Natural, non-repetitive wording (no keyword stuffing). Contains a dedicated <h3>Demo Instructions</h3> section with the working demo APK link, HTTPS web preview, demo credentials and Instant Guest Access note. The top notice explains there is no paywall / no in-app purchase SDK / no ads, and that optional AI Vision uses the buyer's own Gemini key. Store fees (Google Play $25 one-time, Apple Developer $99/year), optional Gemini API costs and buyer AdMob responsibility are disclosed, along with an AI Disclosure section.
+5. LISTING DESCRIPTION: Natural, non-repetitive wording (no keyword stuffing). Contains a dedicated <h3>Demo Instructions</h3> section with the working demo APK link, HTTPS web preview, demo credentials and Instant Guest Access note. The top notice explains there is no paywall / no in-app purchase SDK / no ads, and that optional AI Vision uses the buyer's own Gemini key. The description states clearly that using the optional Google Gemini AI feature may cause additional usage costs for the buyer or end user beyond the purchase price. Store fees (Google Play $25 one-time, Apple Developer $99/year), optional Gemini API costs and buyer AdMob responsibility are disclosed, along with an AI Disclosure section.
 
 6. TAGS: Exactly 10 unique, high-intent tags with no filler or overlapping variations.
 
@@ -168,7 +167,7 @@ Thank you for reviewing CountLens.
 | # | Rule | Status | Evidence |
 |---|---|---|---|
 | 1 | Title `BrandName \| Item Classification`, no Pro/Plus | ✅ | `CountLens \| Flutter Object Counting App` |
-| 2 | Title under 80–90 chars, no truncation | ✅ | 38 characters |
+| 2 | Title under 80–90 chars, no truncation | ✅ | 39 characters |
 | 3 | Zero "Clone" mentions | ✅ | `grep -rniI "clone"` returns no matches in source, docs, description, screenshots |
 | 4 | `pubspec.yaml` SDK matches `pubspec.lock` | ✅ | `sdk: ">=3.11.4 <4.0.0"`; lock `dart: ">=3.11.4 <4.0.0"`, `flutter: ">=3.41.0"` |
 | 5 | Explicit Android SDKs (36 / 36 / 24) | ✅ | `android/app/build.gradle.kts` |
@@ -192,3 +191,27 @@ Thank you for reviewing CountLens.
 | 23 | Customization code snippets + icon workflows | ✅ | `documentation/index.html` Section 10 |
 | 24 | Zero desktop symlinks / ephemerals in ZIP | ✅ | `packaging/build-package.sh` excludes `*ephemeral*`, `*symlinks*`, `swiftpm`, `Pods` |
 | 25 | Recursive empty-dir pruning + copyright headers | ✅ | `while` prune loop in build script; headers on all Dart/Kotlin/Swift files |
+
+---
+
+## 10. Resubmission Notes After CodeCanyon Soft Reject
+
+The item was soft rejected with four required fixes. All four are addressed:
+
+1. REFACTOR CAMERA SCREEN: `_CameraScreenState` in `lib/screens/camera_screen.dart` was split into focused controllers and widgets.
+   - `lib/controllers/camera_session_controller.dart` owns camera lifecycle, flash/torch, live-count loop and capture/pick.
+   - `lib/controllers/count_session_controller.dart` owns the counting request, editable markers, notes, save and share.
+   - `lib/widgets/camera/` contains `camera_header.dart`, `camera_live_frame.dart`, `camera_result_frame.dart`, `camera_bottom_panel.dart`, `camera_stage_body.dart`, `camera_overlays.dart` and `camera_frame_shell.dart`.
+   - `camera_screen.dart` is now a thin composition/navigation layer.
+   - Shared enums live in `lib/models/scan_state.dart`.
+
+2. SECURE GEMINI API KEY: added `flutter_secure_storage ^11.2.0` and `lib/services/secure_key_store.dart`.
+   - `SettingsController` reads/writes the Gemini API key only through `SecureKeyStore` (Android Keystore AES-GCM storage on Android, Keychain `first_unlock_this_device` on iOS).
+   - The key is never written to SharedPreferences; any legacy plaintext copy is removed on startup.
+   - Added `test/settings_controller_test.dart` proving the key goes to secure storage and not SharedPreferences.
+
+3. PREVIEW SCREENSHOTS 1280×720: all eight annotated slides were regenerated at exactly 1280×720 (16:9) in `documentation/screenshots/*.png`; `packaging/preview-screenshots.zip` now contains eight 1280×720 JPGs. References in the documentation and packaging copy were updated to 1280×720.
+
+4. GEMINI USAGE COST DISCLOSURE: the item description now states explicitly near the top, in the AI Vision feature bullet and in the Important Warning block that using the optional Google Gemini AI feature may cause additional usage costs for the buyer or end user, beyond the CountLens purchase price. The in-app Settings copy also notes that Google Gemini API usage may incur charges.
+
+VERIFICATION: `flutter analyze` -> No issues found; `flutter test` -> 8/8 passing; release ZIP rebuilt with `packaging/build-package.sh`.

@@ -1,0 +1,95 @@
+{
+  "duration": 54.209999999999994,
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 4.33,
+      "audio_start": 0.1,
+      "audio_duration": 4.01,
+      "audio_file": "scene01.wav",
+      "caption": "Still counting pipes, bricks, or stock\u2026 by hand?"
+    },
+    {
+      "id": 2,
+      "start": 4.33,
+      "end": 7.92,
+      "audio_start": 4.43,
+      "audio_duration": 3.27,
+      "audio_file": "scene02.wav",
+      "caption": "One missed item, and your whole count is wrong."
+    },
+    {
+      "id": 3,
+      "start": 7.92,
+      "end": 13.0,
+      "audio_start": 8.02,
+      "audio_duration": 4.76,
+      "audio_file": "scene03.wav",
+      "caption": "Meet CountLens. Take a photo, and let CountLens do the counting."
+    },
+    {
+      "id": 4,
+      "start": 13.0,
+      "end": 18.35,
+      "audio_start": 13.1,
+      "audio_duration": 5.03,
+      "audio_file": "scene04.wav",
+      "caption": "Choose a model, snap a photo, and watch every item get marked."
+    },
+    {
+      "id": 5,
+      "start": 18.35,
+      "end": 22.97,
+      "audio_start": 18.45,
+      "audio_duration": 4.3,
+      "audio_file": "scene05.wav",
+      "caption": "67 steel pipes. Counted in seconds."
+    },
+    {
+      "id": 6,
+      "start": 22.97,
+      "end": 31.22,
+      "audio_start": 23.07,
+      "audio_duration": 7.93,
+      "audio_file": "scene06.wav",
+      "caption": "38 tuned models across 7 categories \u2014 pipes, rebar, timber, bricks, and more."
+    },
+    {
+      "id": 7,
+      "start": 31.22,
+      "end": 36.47,
+      "audio_start": 31.32,
+      "audio_duration": 4.93,
+      "audio_file": "scene07.wav",
+      "caption": "Zoom in, add or remove markers, and verify every single item."
+    },
+    {
+      "id": 8,
+      "start": 36.47,
+      "end": 42.37,
+      "audio_start": 36.57,
+      "audio_duration": 5.58,
+      "audio_file": "scene08.wav",
+      "caption": "Count coins, produce, inventory, or almost anything with AI Vision."
+    },
+    {
+      "id": 9,
+      "start": 42.37,
+      "end": 46.88,
+      "audio_start": 42.47,
+      "audio_duration": 4.19,
+      "audio_file": "scene09.wav",
+      "caption": "Save every count to a searchable history, ready to share."
+    },
+    {
+      "id": 10,
+      "start": 46.88,
+      "end": 54.21,
+      "audio_start": 46.98,
+      "audio_duration": 5.76,
+      "audio_file": "scene10.wav",
+      "caption": "CountLens. Count anything in one shot. Download free on Google Play."
+    }
+  ]
+}

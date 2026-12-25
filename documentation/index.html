@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CountLens | Flutter Object Counting App - Documentation</title>
+    <title>CountLens | Flutter AI Object Counting App - Documentation</title>
     <style>
       :root {
         --bg: #070d18;
@@ -96,7 +96,7 @@
   <body>
     <div class="wrap">
       <div class="hero">
-        <h1>CountLens | Flutter Object Counting App</h1>
+        <h1>CountLens | Flutter AI Object Counting App</h1>
         <p class="muted" style="margin-top: 4px; font-size: 16px;">
           Complete Buyer Documentation, Setup Guide, Customization Reference &amp; FAQ
         </p>
@@ -111,8 +111,8 @@
         </div>
         <p class="muted" style="margin: 0; font-size: 13.5px;">
           Package: <code>countlens</code> &middot; Android applicationId / iOS bundle ID:
-          <code>com.countlens.app</code> &middot; Version: <strong>1.0.0+1</strong> &middot;
-          Item title: <strong>CountLens | Flutter Object Counting App</strong>
+          <code>com.countlens.app</code> &middot; Version: <strong>1.0.1+2</strong> &middot;
+          Item title: <strong>CountLens | Flutter AI Object Counting App</strong>
         </p>
       </div>
 
@@ -151,10 +151,10 @@
       <ul>
         <li><strong>No paywall, no subscriptions, no ads, no sign-up:</strong> every feature is unlocked at launch.</li>
         <li><strong>Smart Count (default, on-device):</strong> pure Dart image processing — gradient Hough circles for round objects (pipe ends, coins, bottle caps, tires) and Otsu threshold + distance-transform peaks for scattered blobs, with automatic fallback. Works offline and never uploads photos.</li>
-        <li><strong>AI Vision · Gemini (optional):</strong> bring your own Google AI Studio API key (stored only on the device). Best for mixed or unusual items. Automatically falls back to Smart Count when the key is missing or a request fails.</li>
+        <li><strong>AI Vision · Gemini (optional):</strong> bring your own Google AI Studio API key, stored in platform secure storage (Android Keystore / iOS Keychain). Using Gemini may incur Google API usage costs beyond this purchase. Best for mixed or unusual items. Automatically falls back to Smart Count when the key is missing or a request fails.</li>
         <li><strong>Live count:</strong> while framing, small camera frames are analysed about once per second with the on-device Smart Count engine and drawn as numbered markers + a running total over the live preview. Toggle ON/OFF with the pill on the viewfinder; the shutter still takes a full-resolution photo for the final editable count.</li>
         <li><strong>Auto flash:</strong> the flash button cycles Auto → On → Off. In Auto, frame luminance is measured on each live tick and the phone torch switches on automatically when the scene is dark. Web browsers do not expose a torch.</li>
-        <li><strong>Local only:</strong> settings, favourites, recents, saved history and any Gemini key are stored on the device (<code>shared_preferences</code>; images via <code>path_provider</code> on mobile and browser local storage on web). No Firebase or backend server is used.</li>
+        <li><strong>Local only:</strong> settings, favourites, recents and saved history are stored on the device (<code>shared_preferences</code>; images via <code>path_provider</code> on mobile and browser local storage on web). The optional Gemini API key is stored separately in platform secure storage via <code>flutter_secure_storage</code> (Android Keystore / iOS Keychain) and is never written to <code>shared_preferences</code>. No Firebase or backend server is used.</li>
       </ul>
 
       <h3>Project Structure</h3>
@@ -165,7 +165,8 @@
 │   ├── models/
 │   │   ├── count_model.dart          # CountModel, CountingStrategy, ArtStyle
 │   │   ├── count_record.dart         # Saved history record + notes fields
-│   │   └── detection.dart            # Marker coordinates, radius, manual flag
+│   │   ├── detection.dart            # Marker coordinates, radius, manual flag
+│   │   └── scan_state.dart           # ScanStage + CameraFlashMode enums
 │   ├── data/
 │   │   └── model_catalog.dart        # 38 tuned models across 7 categories
 │   ├── screens/
@@ -174,20 +175,25 @@
 │   │   ├── home_screen.dart          # Dashboard, categories, model cards, tips card
 │   │   ├── model_picker.dart         # Bottom-sheet model picker
 │   │   ├── model_manager_screen.dart # Full-screen searchable model library
-│   │   ├── camera_screen.dart        # Single-screen live camera, live count, result, notes
+│   │   ├── camera_screen.dart        # Thin screen composing the camera widgets + controllers
 │   │   ├── result_screen.dart        # Saved-result viewer with same edit/save/share panel
 │   │   ├── history_screen.dart       # Searchable saved counts list
 │   │   └── settings_screen.dart      # Theme, engine, Gemini key, haptics, data, about
+│   ├── controllers/
+│   │   ├── camera_session_controller.dart  # Camera lifecycle, flash/torch, live-count loop
+│   │   └── count_session_controller.dart   # Counting request, markers, notes, save/share
 │   ├── services/
 │   │   ├── local_counting_engine.dart   # Smart Count (Hough circles + blob peaks)
 │   │   ├── gemini_counting_engine.dart  # Optional AI Vision via Gemini REST API
 │   │   ├── counting_service.dart        # Engine selection, crop, mask, fallback
 │   │   ├── image_utils.dart             # Decode/rotate/crop, prepareImage, luminance, report renderer
-│   │   ├── settings_controller.dart     # Persisted settings (ChangeNotifier)
+│   │   ├── settings_controller.dart     # Preferences + Gemini key via secure storage
+│   │   ├── secure_key_store.dart        # SecureKeyStore boundary + platform implementation
 │   │   ├── history_controller.dart      # Saved records + image store
 │   │   ├── image_store.dart / _io / _web / _stub.dart  # Platform storage
 │   ├── theme/app_theme.dart          # AppPalette colors, typography, component themes
 │   └── widgets/
+│       ├── camera/                   # Header, live frame, result frame, bottom panel, overlays
 │       ├── ui_kit.dart               # Buttons, chips, cards, page top bars
 │       ├── brand_logo.dart           # BrandMark + wordmark
 │       ├── model_art.dart            # Generated model artwork (fallback art)
@@ -301,13 +307,13 @@
         <li><strong>Haptic feedback:</strong> toggle the light tap when adding, removing or saving markers (mobile devices).</li>
         <li><strong>Clear saved history:</strong> shows how many saved counts are stored; tap to confirm and clear all saved records and report images.</li>
         <li><strong>Replay intro:</strong> re-opens the 3-page onboarding tour.</li>
-        <li><strong>About row:</strong> "CountLens · Version 1.0.0 · 38 models · 7 categories" with a "No paywall" badge.</li>
+        <li><strong>About row:</strong> "CountLens · Version 1.0.1 · 38 models · 7 categories" with a "No paywall" badge.</li>
       </ul>
 
       <!-- 3 -->
       <h2 id="screens">3) Key App Screens (Annotated Screenshots)</h2>
       <p>
-        The eight 1400×900 annotated slides below (also in <code>documentation/screenshots/</code>)
+        The eight 1280×720 annotated slides below (also in <code>documentation/screenshots/</code>)
         use numbered callouts that match the orange numbers on each phone, plus bottom feature cards
         explaining each control in plain English. Every screenshot shows the app in active use.
       </p>
@@ -549,7 +555,8 @@ flutter build web --release --base-href /countlens/</code></pre>
           <tr><td><code>image_picker ^1.2.4</code></td><td><code>image_picker_android</code></td><td><code>image_picker_ios</code></td><td><code>image_picker_for_web</code></td><td>Gallery / camera-roll photo import</td></tr>
           <tr><td><code>share_plus ^13.3.1</code></td><td><code>share_plus</code></td><td><code>share_plus</code></td><td><code>share_plus</code></td><td>System share sheet for annotated PNG reports</td></tr>
           <tr><td><code>path_provider ^2.1.6</code></td><td><code>path_provider_android</code></td><td><code>path_provider_foundation</code></td><td>(not used)</td><td>App documents directory for saved report images</td></tr>
-          <tr><td><code>shared_preferences ^2.5.6</code></td><td><code>shared_preferences_android</code></td><td><code>shared_preferences_foundation</code></td><td><code>shared_preferences_web</code></td><td>Settings, engine choice, Gemini key, favourites, saved record metadata</td></tr>
+          <tr><td><code>shared_preferences ^2.5.6</code></td><td><code>shared_preferences_android</code></td><td><code>shared_preferences_foundation</code></td><td><code>shared_preferences_web</code></td><td>Settings, engine choice, favourites, saved record metadata (never the Gemini API key)</td></tr>
+          <tr><td><code>flutter_secure_storage ^11.2.0</code></td><td><code>flutter_secure_storage</code> (Keystore, AES-GCM)</td><td><code>flutter_secure_storage_darwin</code> (Keychain)</td><td><code>flutter_secure_storage_web</code></td><td>Optional Gemini API key only — encrypted at rest in platform secure storage</td></tr>
         </tbody>
       </table>
       <p class="muted" style="font-size:13px;">
@@ -696,10 +703,11 @@ static const List&lt;String&gt; _models = [
         <code>r</code>) unchanged so marker rendering continues to work.
       </p>
 
-      <h3>10.7 Camera &amp; Live Count Tuning</h3>
+      <h3>10.7 Camera, Live Count &amp; Secure Key Storage</h3>
       <ul>
-        <li>Live count runs inside <code>lib/screens/camera_screen.dart</code> (periodic small-frame capture using the on-device Smart Count engine). The live marker overlay scales normalised marker coordinates from the small frame onto the preview using <code>BoxFit.cover</code> math.</li>
-        <li>The live count interval, marker style and flash preference enum are all defined in the same file; the numbered marker painter lives in <code>lib/widgets/marker_painter.dart</code>.</li>
+        <li>The camera screen is split into focused pieces: <code>lib/screens/camera_screen.dart</code> only composes UI; <code>lib/controllers/camera_session_controller.dart</code> owns camera lifecycle, flash/torch and the live-count loop; <code>lib/controllers/count_session_controller.dart</code> owns counting, marker editing, notes, save and share; and <code>lib/widgets/camera/</code> holds the header, live frame, result frame, bottom panel and overlays.</li>
+        <li>The live count interval (550 ms first tick, 120 ms between frames, 512 px / quality 74 working frame) and flash preference enum live in <code>camera_session_controller.dart</code> / <code>lib/models/scan_state.dart</code>; the numbered marker painter is in <code>lib/widgets/marker_painter.dart</code>.</li>
+        <li>The optional Gemini API key is saved through <code>SecureKeyStore</code> in <code>lib/services/secure_key_store.dart</code> using <code>flutter_secure_storage</code> (Android Keystore, iOS Keychain). <code>SettingsController</code> never writes the key to <code>shared_preferences</code> and removes any legacy plaintext copy on startup.</li>
         <li>Scan tips text lives in <code>lib/widgets/scan_tips.dart</code> (<code>kScanTips</code> list and <code>ScanTipsCard</code> / <code>ScanTipTicker</code> / <code>showScanTipsSheet</code>) so wording can be edited in one place.</li>
       </ul>
 
@@ -810,8 +818,10 @@ static const List&lt;String&gt; _models = [
       <h3>Q: Where are my saved counts and Gemini key stored? Do they sync between devices?</h3>
       <p>
         Everything is local to the device: saved counts and report images use app documents storage on
-        mobile (browser local storage on web), and settings/keys favourite ids use
-        <code>shared_preferences</code>. There is no cloud sync or backend; uninstalling the app or
+        mobile (browser local storage on web), settings and favourite ids use
+        <code>shared_preferences</code>, and the optional Gemini API key is kept separately in
+        platform secure storage (<code>flutter_secure_storage</code>: Android Keystore / iOS Keychain).
+        There is no cloud sync or backend; uninstalling the app or
         clearing app data/browser storage removes them. Use <strong>Share</strong> to export a PNG
         report before clearing data. You can clear saved history in <strong>Settings → Clear saved
         history</strong>.
@@ -873,7 +883,7 @@ static const List&lt;String&gt; _models = [
           All application logic — Smart Count image analysis, live count loop, auto flash/torch
           handling, marker editing, notes/metre totals, local history, export and native configuration
           — was reviewed and verified on real builds with <code>flutter analyze</code> (0 issues),
-          <code>flutter test</code> (7/7 passing) and automated browser flows with a synthetic camera
+          <code>flutter test</code> (8/8 passing) and automated browser flows with a synthetic camera
           feed.
         </p>
         <p>
@@ -893,7 +903,7 @@ static const List&lt;String&gt; _models = [
 ├── countlens/          # Clean Flutter source project (lib, android, ios, web, assets, test, pubspec)
 ├── documentation/      # This offline documentation
 │   ├── index.html
-│   └── screenshots/    # 8 annotated 1400×900 slides + raw screen states
+│   └── screenshots/    # 8 annotated 1280×720 slides + raw screen states
 ├── Changelog.html      # Version history
 └── LICENSES.md         # Dependency licenses, Pexels photo IDs, font licensing</code></pre>
       <p>
@@ -906,6 +916,14 @@ static const List&lt;String&gt; _models = [
         <code>GeneratedPluginRegistrant.*</code>, <code>*.zip</code>, local HTTPS certs and personal
         helper scripts. Empty directories are pruned recursively.
       </p>
+      <h3>Version 1.0.1 (build 2) — 21 December 2026</h3>
+      <ul>
+        <li>Refactored the camera flow into <code>CameraSessionController</code>, <code>CountSessionController</code> and focused widgets under <code>lib/widgets/camera/</code>.</li>
+        <li>Moved the optional Gemini API key to platform secure storage via <code>flutter_secure_storage</code> (Android Keystore / iOS Keychain); legacy plaintext copies are removed on startup.</li>
+        <li>Regenerated the eight annotated preview slides at 1280×720 (16:9) and updated packaging documentation.</li>
+        <li>Clarified in the description and Settings that optional Google Gemini AI usage may incur additional costs beyond the purchase price.</li>
+        <li>Flutter analyze clean; 8/8 tests passing.</li>
+      </ul>
       <h3>Version 1.0.0 (build 1) — 19 December 2026</h3>
       <ul>
         <li>Initial CodeCanyon release with 38 models across 7 categories, one-screen camera flow, live count overlay, auto flash in low light, built-in scan guidance tips, editable markers, count notes with automatic metre totals, local history, annotated PNG sharing, dark/light themes, onboarding tour, offline documentation and annotated preview slides.</li>

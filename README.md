@@ -66,23 +66,30 @@ for the live inline camera.
 
 - Flutter 3.41.0+ (Dart SDK `>=3.11.4 <4.0.0`), `provider` for state.
 - `camera` + `image_picker` for capture, `image` for on-device processing and
-  report rendering, `shared_preferences` + `path_provider` for local storage,
-  `share_plus` for export, `http` + `intl`.
+  report rendering, `shared_preferences` + `path_provider` for local data,
+  `flutter_secure_storage` for the optional Gemini API key (Android Keystore /
+  iOS Keychain), `share_plus` for export, `http` + `intl`.
 
 ```
 lib/
   data/model_catalog.dart        # 38 models, 7 categories
-  models/                        # CountModel, Detection, CountRecord
+  models/                        # CountModel, Detection, CountRecord, ScanStage
+  controllers/
+    camera_session_controller.dart  # camera lifecycle, flash/torch, live-count loop
+    count_session_controller.dart   # counting flow, markers, notes, save/share
   services/
     local_counting_engine.dart   # Smart Count (Hough circles + blob peaks)
     gemini_counting_engine.dart  # AI Vision (Gemini, optional)
     counting_service.dart        # engine selection, crop, mask, fallback
     image_utils.dart             # decode/rotate/crop + report renderer
-    settings_controller.dart     # engine, key, theme, recents, favourites
+    settings_controller.dart     # preferences + Gemini key via secure storage
+    secure_key_store.dart        # SecureKeyStore + platform implementation
     history_controller.dart      # saved counts + image store
   screens/                       # onboarding, home, camera (single-screen flow), history, settings…
   theme/app_theme.dart           # palette, fonts, component themes
-  widgets/                       # ui kit, marker painter, count result panel, scan tips, model artwork…
+  widgets/
+    camera/                      # header, live frame, result frame, controls, overlays
+    …                            # ui kit, marker painter, count result panel, scan tips, model artwork…
 assets/
   models/                        # 38 model card photos
   branding/                      # app icon
@@ -102,13 +109,17 @@ flutter build web --release    # web build in build/web
 
 Android permissions (`CAMERA`, `INTERNET`) and iOS usage strings (camera,
 photo library) are already configured. No other setup is required. For the
-optional AI Vision engine, create a free Google AI Studio API key and paste it
-in **Settings → Gemini API key**.
+optional AI Vision engine, create a Google AI Studio API key (Google's free
+tier is subject to quotas and paid usage tiers may apply — using Gemini may
+cost extra beyond this purchase) and paste it in **Settings → Gemini API key**.
+The key is stored in platform secure storage (Android Keystore / iOS Keychain)
+via `flutter_secure_storage` and is never written to `shared_preferences`.
 
 ## Tests
 
 `test/` contains unit tests for the on-device Smart Count engine (using the
-three sample photos in `test/fixtures/`) and widget tests for the app shell.
+three sample photos in `test/fixtures/`), widget tests for the app shell, and
+a secure-storage test confirming the Gemini key is never kept in preferences.
 Run them with `flutter test`.
 
 ## Documentation & Licensing
